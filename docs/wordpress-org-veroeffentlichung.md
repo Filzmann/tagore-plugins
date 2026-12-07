@@ -9,7 +9,7 @@ wordpress.org-Konto des Betreibers** — das ist die einzige manuelle Freigabe i
 
 **Track A — Bundle auf eigener Downloadseite (sofort vertriebbar):**
 `build/pub-ready-20261207/bundle/flz-elternsprechtag-bundle-1.2.0.zip`, SHA-256
-`d85587d5e5202470b54f0db74fbf7b9b53f4cb0bdbdee7aa4cc1177b209ae41b`
+`63a8fb27fb1dbba6cf82db14766759429602f5052f6470121bd40bb435eaf822`
 (rebuild vom 2026-12-07 nach dem Rename flz_wpdb_objects → flz_db_objects aus den
 PCP-bereinigten ZIPs; ältere Bundles unter
 `build/pub-ready-20261206/bundle/`, SHA-256 `60bfd933…de33c2`, ist damit überholt —
@@ -107,6 +107,40 @@ Tags, gepixelte Dotfiles/PHPUnit-Artefakte im Release-ZIP (Builder angepasst,
   Code), Markenrechtsverstöße im Namen, fehlende GPL-kompatible Lizenz.
 - Nach Freigabe: SVN-Repo unter `https://plugins.svn.wordpress.org/<slug>/`, Commits
   nur mit dem eigenen wordpress.org-Konto.
+
+## 0b. Konkreter erster Schritt (Reihenfolge fest beschlossen)
+
+**Ja — pro Einreichung genau ein Plugin.** Das Formular auf
+https://wordpress.org/plugins/developers/add/ nimmt ein Plugin samt öffentlicher
+Repo-URL entgegen; jede Einreichung landet in der eigenen Review-Warteschlange
+(typisch wenige Tage bis ~10 Werktage). Mehrere Einreichungen sind parallel möglich,
+werden aber unabhängig geprüft.
+
+**Reihenfolge (Abhängigkeiten zuerst):**
+
+1. **FLZ DB Objects** — Repo `https://github.com/Filzmann/flz_db_objects`
+   (erwarteter Slug `flz-db-objects`). PCP: 0 ERRORs, keine Requires-Plugins.
+2. **FLZ UI Components** — Repo `https://github.com/Filzmann/flz_ui_components`
+   (Slug `flz-ui-components`). PCP: 0 ERRORs.
+3. **FLZ Elternsprechtag** — Repo `https://github.com/Filzmann/flz_elternsprechtag`
+   (Slug `flz-elternsprechtag`, Tag `v1.2.0`, release_gate=ready). Erst nach 1+2
+   einreichen, damit `Requires Plugins: flz-db-objects, flz-ui-components` im
+   Verzeichnis auflösbar ist.
+4. Dann `flz-probeunterricht`, `flz-ags`, `flz-shortcode-redirect` (Repos
+   `Filzmann/flz_probeunterricht`, `Filzmann/flz_ags`, `Filzmann/flz_shortcode_redirect`).
+
+**Wichtig — Slug-Format:** wordpress.org-Slugs werden aus dem Plugin-Namen abgeleitet
+und verwenden **Bindestriche, nie Unterstriche** („FLZ DB Objects" → `flz-db-objects`).
+Der `Requires Plugins`-Header muss exakt diese Verzeichnis-Slugs referenzieren —
+die Header in EST/PU/AGS wurden deshalb am 2026-12-07 auf
+`Requires Plugins: flz-db-objects, flz-ui-components` korrigiert (zuvor Underscore,
+wäre nach Freigabe nicht auflösbar gewesen). Lokale Verzeichnisnamen bleiben
+`flz_db_objects` (Underscore) — das ist nur lokal relevant; im Verzeichnis zählt der Slug.
+
+Beim Einreichen im Formular: Plugin-Name, kurze Beschreibung, GPL-Lizenz bestätigen,
+öffentliche Repo-URL (GitHub) angeben. Nach Freigabe: SVN-Checkout
+`https://plugins.svn.wordpress.org/<slug>/`, Release-ZIP-Inhalt nach `trunk/`,
+Assets aus `build/wordpress-org-assets/<slug>/` nach `assets/` (Abschnitt 2–5).
 
 ## 1. Konto & Plugin-Slug beantragen
 
