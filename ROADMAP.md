@@ -160,6 +160,15 @@ den tatsaechlichen Tag v1.2.0 abgestimmt (Warteliste/REST/i18n als 1.3.0-in-Vorb
 markiert). SVN-Einreichung durch das Betreiberkonto steht aus.
    Voraussetzung, kein Releaseurteil.
 
+**Zwischenstand 2026-12-07 (DDEV-Abnahme Theme + Fachseiten, automatisiert):**
+Referenzseiten (Start/Seite/Beitrag/Archiv/Suche/404) alle 200 bzw. 404 mit Theme-Template;
+Plugin-Seiten EST/PU/AGS 200 mit gelabelten Formularen; Skip-Link, Landmarks,
+`:focus-visible`, Flyouts (4/4), Menüebene 3 (8 Submenüs), Footer-Menü (Term-ID 7),
+keine Deepcore/Megamenu-Referenzen (beide inaktiv); REST `flz/v1` live (200/400 mit
+Validierung). In `repositories/flz-tagore/docs/manual-acceptance.md` dokumentiert und
+gepusht (`81b330c`). Offen bleiben manuell: Screenreader, Kontrastmessung, interaktives
+Tab-/Maus-Verhalten, 320/768/1440-Rendering.
+
 **Zwischenstand 2026-12-07 (Theme flz-tagore aufgeräumt):** Die 5 fremden uncommitteten
 Änderungen wurden mit Freigabe übernommen. Dabei stellte sich heraus, dass das lokale
 Repo eine wurzelfremde Lineage hatte (kein gemeinsamer Merge-Base mit `origin/main`):
