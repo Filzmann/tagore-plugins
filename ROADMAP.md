@@ -100,7 +100,7 @@ Basierend auf der Marktanalyse in `docs/market-analysis/` (Stand 2026-12-06,
 Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
 `flz_elternsprechtag` zuerst, dann `flz_ags` (nach Generalisierung),
 `flz_probeunterricht` nur als Bundle/Nische. Die gemeinsame Infrastruktur
-(`flz_wpdb_objects`, `flz_ui_components`, `flz_shortcode_redirect`) und das Theme
+(`flz_db_objects`, `flz_ui_components`, `flz_shortcode_redirect`) und das Theme
 `flz-tagore` werden nicht separat vertrieben.
 
 1. **Saubere Repositories herstellen (Voraussetzung für `--release`):** Das
@@ -113,7 +113,7 @@ Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
    `scripts/verify-component-release`. Zwischenstand 2026-12-06:
    `build/pub-ready-20261206/` enthält verifizierte ZIPs für
    `flz_elternsprechtag-1.2.0-rc.16`, `flz_probeunterricht-1.1.3`,
-   `flz_ags-0.7.8`, `flz_wpdb_objects-2.1.0`, `flz_ui_components-0.2.1-rc.3`,
+   `flz_ags-0.7.8`, `flz_db_objects-2.1.0`, `flz_ui_components-0.2.1-rc.3`,
    `flz_shortcode_redirect-2.0.0`.
 3. **Abnahmeprotokoll auf den exakten Ziel-Commit fortschreiben:** Die Protokolle
    decken derzeit rc.2/rc.14 (EST), 1.1.1 (PU) bzw. 0.6.2 (AGS) ab; Installation,
@@ -128,7 +128,7 @@ Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
    Slug-Entscheidung, Plugin-Assets (Icon/Banner), Guideline-Selfcheck
    (GPL-2.0-or-later kompatibel, kein Trialware, kein Phoning-home, lesbarer Code).
 7. **Abhängigkeiten öffentlich verfügbar machen:** `Requires Plugins` verweist auf
-   `flz_wpdb_objects` und `flz_ui_components`; diese müssen entweder ebenfalls im
+   `flz_db_objects` und `flz_ui_components`; diese müssen entweder ebenfalls im
    Verzeichnis erscheinen (deren Gates sind derzeit `blocked`, Phase 2) oder als
    Bundle-ZIP auf einer eigenen Downloadseite liegen.
 8. **Rechtliches/Organisatorisches vor Vertrieb klären:** Impressum,
@@ -155,7 +155,7 @@ Abhängigkeits-Verfügbarkeit, PU/AGS-Readmes.
 Bundle-ZIP `build/pub-ready-20261206/bundle/flz-elternsprechtag-bundle-1.2.0.zip`
 (SHA-256 `60bfd933…de33c2`) gebaut und in DDEV verifiziert (manuelle Extraktion nach
 `wp-content/plugins/`, alle drei Plugins aktiv, Seite 200); `readme.txt` fuer
-`flz_wpdb_objects` und `flz_ui_components` vorbereitet und gepusht; EST-readme.txt auf
+`flz_db_objects` und `flz_ui_components` vorbereitet und gepusht; EST-readme.txt auf
 den tatsaechlichen Tag v1.2.0 abgestimmt (Warteliste/REST/i18n als 1.3.0-in-Vorbereitung
 markiert). SVN-Einreichung durch das Betreiberkonto steht aus.
    Voraussetzung, kein Releaseurteil.
@@ -167,7 +167,7 @@ ausgeführt (`ddev wp plugin check <slug> --format=json`); alle ERROR-Findings b
 Header-Bindestrich/Code-Underscore, englische readme.txt mit Stable tag/License/
 Tested up to 7.1, Short Description <=150 Zeichen, max 5 Tags, keine Dotfiles/
 PHPUnit-Artefakte im ZIP — Builder und Release-Contract-Test angepasst). Ergebnis:
-`flz_wpdb_objects`, `flz_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs**;
+`flz_db_objects`, `flz_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs**;
 die drei Fachplugins nur noch mit `plugin_header_invalid_requires_plugins` ×2, das
 erst nach Freigabe der beiden Infrastruktur-Plugins im Verzeichnis verschwindet
 (Einreichungsreihenfolge in `docs/wordpress-org-veroeffentlichung.md`). Alle sechs
@@ -176,11 +176,11 @@ Repos gate-grün committet und gepusht; neue verifizierte ZIPs unter
 `build/pub-ready-20261207/bundle/flz-elternsprechtag-bundle-1.2.0.zip` (SHA-256
 `cf6ff871…bcf58`), in DDEV gegen die neuen ZIPs abgenommen (Seiten 200), DDEV danach
 zurückgerollt. Offen: SVN-Einreichung durch das Betreiberkonto (manuell, Reihenfolge
-wpdb_objects → ui_components → elternsprechtag), Plugin-Assets (Icon/Banner).
+db_objects → ui_components → elternsprechtag), Plugin-Assets (Icon/Banner).
 
 ## Reihenfolge und Abhängigkeiten
 
-1. `flz_wpdb_objects` 2.0.0 und danach `flz_ui_components` 0.2.0.
+1. `flz_db_objects` 2.0.0 und danach `flz_ui_components` 0.2.0.
 2. `flz_shortcode_redirect` 2.0.0 als unabhängige Breaking-Änderung.
 3. `flz_ags` 0.6.0, `flz_elternsprechtag` 1.1.0 und
    `flz_probeunterricht` 1.1.0 nach den Shared-Plugins.

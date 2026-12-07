@@ -6,7 +6,7 @@
     },
     {
       "name": "Plugin: wpdb objects",
-      "path": "repositories/flz_wpdb_objects"
+      "path": "repositories/flz_db_objects"
     },
     {
       "name": "Plugin: UI components",

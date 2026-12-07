@@ -11,12 +11,12 @@ Status-Labels: **implementiert** (Code vorhanden), **getestet** (Smoke/Contract/
 | `flz_elternsprechtag` | Plugin | 1.2.0-rc.16 (c39c573) | v1.2.0-rc.15 | **ready** (Phase 5) | Fachanwendung: Elternsprechtag-Buchung |
 | `flz_probeunterricht` | Plugin | 1.1.3 (db07ce7) | v1.1.3 | **ready** (Phase 5) | Fachanwendung: Probeunterricht-Anmeldung |
 | `flz_ags` | Plugin | 0.7.8 (06bde17) | v0.7.8 | **ready** (Phase 5) | Fachanwendung: AG-Verwaltung/-Anmeldung |
-| `flz_wpdb_objects` | Plugin | 2.1.0 (946f346) | keine | blocked (Phase 2) | gemeinsame DB-/CSV-Infrastruktur |
+| `flz_db_objects` | Plugin | 2.1.0 (946f346) | keine | blocked (Phase 2) | gemeinsame DB-/CSV-Infrastruktur |
 | `flz_ui_components` | Plugin | 0.2.1-rc.3 (af863b3) | keine | blocked (Phase 2) | gemeinsame UI-/Block-Infrastruktur |
 | `flz_shortcode_redirect` | Plugin | 2.0.0 (0508158) | keine | blocked (Phase 2) | Utility: signierte Shortcode-Redirects |
 | `flz-tagore` | Theme (classic) | 0.2.1 (2974a21, 5 Dateien uncommitted) | keine | blocked (Phase 2, acceptance=prepared) | interne Website-Präsentation |
 
-Alle sieben Komponenten: Lizenz **GPL-2.0-or-later** (`LICENSE`-Dateien, composer.json) [REPO]. Alle Fachplugins deklarieren `Requires Plugins: flz_wpdb_objects, flz_ui_components` **und** prüfen zur Laufzeit defensiv Version + Symbole; bei Fehlen nur Admin-Notice, kein Fatal [REPO: z. B. `flz_ags/flz_ags.php:24-33`, `tests/dependency-contract-smoke.php`].
+Alle sieben Komponenten: Lizenz **GPL-2.0-or-later** (`LICENSE`-Dateien, composer.json) [REPO]. Alle Fachplugins deklarieren `Requires Plugins: flz_db_objects, flz_ui_components` **und** prüfen zur Laufzeit defensiv Version + Symbole; bei Fehlen nur Admin-Notice, kein Fatal [REPO: z. B. `flz_ags/flz_ags.php:24-33`, `tests/dependency-contract-smoke.php`].
 
 Wichtig zur Einordnung von „freigegeben“: `release_gate=ready` bedeutet laut `docs/quality-rollout.md` (Phase 5), dass Commit-/CI-/Coverage-/Abnahme-/Artefakt-Gates bestanden sind — **Tag, Push, Veröffentlichung, Signatur, Staging und Produktion benötigen weiterhin jeweils eine ausdrückliche Freigabe** [REPO]. Es gibt keine wordpress.org-Einreichung, keinen öffentlichen Download-Kanal und keine Marketingseite [REPO: grep „wordpress.org“ in READMEs/AGENTS.md ohne Treffer]. Vertriebsartefakte in `dist/`: `elternsprechtag-demo-kandidat-2026-09-08.zip` (neutrale Demo, Stand rc.2, explizit „keine Produktionsfreigabe“ in der enthaltenen `ABNAHME.md`), `flz_ags-0.6.1-final` / `flz_ags-0.6.2-final` (reproduzierbare Ein-Wurzel-ZIPs) und `flz-tagore-0.2.1/` (Theme-Artefakt) [REPO].
 
@@ -81,10 +81,10 @@ Umfang: 4.012 PHP-Zeilen gesamt (inkl. 904 Testzeilen), 3.171 Zeilen ohne `tests
 
 Umfang: 9.456 PHP-Zeilen + 694 JS; PHP-Baseline **16,47 %**, JS-Baseline **41,46 %** [REPO]. Größte Datei: `includes/class-flz-ags.php` (2.484 Zeilen) — Refactoring in dünne Services geplant (ROADMAP P2.3) [REPO].
 
-## 4. flz_wpdb_objects — gemeinsame DB-Infrastruktur
+## 4. flz_db_objects — gemeinsame DB-Infrastruktur
 
-- **Zweck:** CRUD-Basismodelle (`FlzWpdbObject`: `create_table` via `dbDelta`, `get_by_id/get_by_fields/get_all_by/count_by/save/delete`, `validated_identifier`), `FlzPerson`, `FlzZeitraum`, `FlzWpdbTransaction::run`, `FlzCsvImportStage` (Transients, TTL 900 s, einmalig konsumierbar), `FlzWpdbObjectsException::log_error`, CSV-Helfer (`_send_csv_download`, `_read_uploaded_csv` mit 2 MiB/10.000 Zeilen/100 Spalten, `_csv_safe_cell`) [REPO: `flz_wpdb_objects.php` v2.1.0, 6 Klassen].
-- **Verbraucher:** alle drei Fachplugins (Modelle erben `FlzWpdbObject`; Transaktionen, CSV-Staging, CSV-Helfer) [REPO: grep-Matrix]. `FlzZeitraum` wird von keinem Fachplugin genutzt.
+- **Zweck:** CRUD-Basismodelle (`FlzDbObject`: `create_table` via `dbDelta`, `get_by_id/get_by_fields/get_all_by/count_by/save/delete`, `validated_identifier`), `FlzPerson`, `FlzZeitraum`, `FlzDbTransaction::run`, `FlzCsvImportStage` (Transients, TTL 900 s, einmalig konsumierbar), `FlzDbObjectsException::log_error`, CSV-Helfer (`_send_csv_download`, `_read_uploaded_csv` mit 2 MiB/10.000 Zeilen/100 Spalten, `_csv_safe_cell`) [REPO: `flz_db_objects.php` v2.1.0, 6 Klassen].
+- **Verbraucher:** alle drei Fachplugins (Modelle erben `FlzDbObject`; Transaktionen, CSV-Staging, CSV-Helfer) [REPO: grep-Matrix]. `FlzZeitraum` wird von keinem Fachplugin genutzt.
 - **Status:** implementiert, getestet (4 Smokes + CI inkl. Verbrauchertests), dokumentiert (README „Öffentliche API“), **nicht released** (keine Tags, release_gate=blocked, Phase 2), PHP-Baseline 58,18 % [REPO].
 - **Marktfähigkeit:** reine Infrastruktur, README nennt Verbraucher explizit; als eigenständiges Produkt **nicht sinnvoll** (wordpress.org-Einreichung würde Support-Last erzeugen ohne Produktnutzen); GPL erlaubt Weitergabe ohnehin [REPO + S04].
 
@@ -116,6 +116,6 @@ Umfang: 9.456 PHP-Zeilen + 694 JS; PHP-Baseline **16,47 %**, JS-Baseline **41,46
 | `flz_elternsprechtag` | **ja** (Kandidat Nr. 1) | weißer Wettbewerbsraum, neutrale Variante existiert, release_gate=ready [REPO+S01] |
 | `flz_ags` | **ja, nach Generalisierung** | stärkste Schulkopplung; für Vereine/Bildungsträger attraktiv [REPO] |
 | `flz_probeunterricht` | **nischenhaft** | staatliche Anmeldeverfahren in BE/BB begrenzen offiziellen Markt [S39] |
-| `flz_wpdb_objects`, `flz_ui_components` | **nein** (Infrastruktur) | harte `Requires Plugins` der Fachplugins; GPL-Weitergabe ohnehin frei [REPO+S04] |
+| `flz_db_objects`, `flz_ui_components` | **nein** (Infrastruktur) | harte `Requires Plugins` der Fachplugins; GPL-Weitergabe ohnehin frei [REPO+S04] |
 | `flz_shortcode_redirect` | **optional** (kleines GPL-Utility) | geringer Produktumfang [REPO] |
 | `flz-tagore` | **nein** | schulgebranded, interne Präsentation [REPO] |

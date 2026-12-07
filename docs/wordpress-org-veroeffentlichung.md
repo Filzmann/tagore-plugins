@@ -13,7 +13,7 @@ wordpress.org-Konto des Betreibers** — das ist die einzige manuelle Freigabe i
 (rebuild vom 2026-12-07 aus den PCP-bereinigten ZIPs; das ältere Bundle unter
 `build/pub-ready-20261206/bundle/`, SHA-256 `60bfd933…de33c2`, ist damit überholt —
 es enthielt noch `phpunit.xml.dist` im EST-Ordner).
-Enthält `flz_elternsprechtag` 1.2.0 + `flz_wpdb_objects` 2.1.0 + `flz_ui_components`
+Enthält `flz_elternsprechtag` 1.2.0 + `flz_db_objects` 2.1.0 + `flz_ui_components`
 0.2.1-rc.3 (entpackte, verifizierte Release-ZIP-Inhalte). **In DDEV verifiziert:**
 WordPress' Installer akzeptiert Mehr-Plugin-ZIPs nicht (`wp plugin install` schlägt
 fehl), daher manuelle Installation: ZIP entpacken, die drei Ordner nach
@@ -22,7 +22,7 @@ dann EST) — getestet: alle drei aktiv, Seiten `/elternsprechtag/`, `/probeunte
 `/ags/` HTTP 200. Installationshinweis liegt als `README.txt` im Bundle.
 
 **Track B — offizielles Verzeichnis (parallel vorbereiten):**
-Einreichungsreihenfolge: 1) `flz_wpdb_objects` (2.1.0), 2) `flz_ui_components`
+Einreichungsreihenfolge: 1) `flz_db_objects` (2.1.0), 2) `flz_ui_components`
 (0.2.1-rc.3), 3) `flz_elternsprechtag` (`v1.2.0`) — danach sind die
 `Requires Plugins`-Header in EST erfüllt. Optional folgen `flz_probeunterricht` (1.1.3),
 `flz_ags` (0.7.8) und `flz_shortcode_redirect` (2.0.0), deren `Requires Plugins` sich
@@ -43,7 +43,7 @@ Ergebnis nach den Fixes (nur noch ERRORs, WARNINGs sind advisory):
 
 | Plugin | Version | PCP ERRORs | verbleibende ERRORs |
 |---|---|---|---|
-| flz_wpdb_objects | 2.1.0 | 0 | — |
+| flz_db_objects | 2.1.0 | 0 | — |
 | flz_ui_components | 0.2.1-rc.3 | 0 | — |
 | flz_shortcode_redirect | 2.0.0 | 0 | — |
 | flz_elternsprechtag | 1.2.0 | 2 | `plugin_header_invalid_requires_plugins` ×2 |
@@ -53,10 +53,10 @@ Ergebnis nach den Fixes (nur noch ERRORs, WARNINGs sind advisory):
 Die verbleibenden ERRORs in den drei Fachplugins sind erwartet: `Requires Plugins` darf
 erst auf **bereits im Verzeichnis freigegebene** Slugs zeigen — die Einreichungsreihenfolge
 (oben) löst das. PCP-WARNINGs, die bewusst in Kauf genommen werden: `DirectDB`/`DirectQuery`
-(bewusste `$wpdb`-Nutzung mit `prepare()`, siehe `flz_wpdb_objects`), `NonceVerification.Recommended`
+(bewusste `$wpdb`-Nutzung mit `prepare()`, siehe `flz_db_objects`), `NonceVerification.Recommended`
 (GET-Lesezugriffe ohne Nonce), `textdomain_mismatch` (Header-Slug mit Bindestrich
 `flz-elternsprechtag`, Code-Textdomain mit Underscore `flz_elternsprechtag` — beides so
-von PCP/PHPCS gefordert), `trademarked_term` bei `flz_wpdb_objects` („wp" im Slug — laut
+von PCP/PHPCS gefordert), `trademarked_term` bei `flz_db_objects` („wp" im Slug — laut
 PCP-Quellen `Trademarks_Check::TRADEMARK_SLUGS` **erlaubt, nur ein Warning**, keine
 Ablehnung).
 
@@ -151,7 +151,7 @@ aus dem Tag erzeugt.
 
 ## 6. Besonderheiten unseres Falls
 
-- **Requires Plugins:** `flz_wpdb_objects` und `flz_ui_components` müssen zuerst selbst
+- **Requires Plugins:** `flz_db_objects` und `flz_ui_components` müssen zuerst selbst
   eingereicht und freigegeben werden (eigene Slugs, eigene Reviews) — oder wir liefern
   ein Bundle-ZIP auf eigener Seite und nehmen den Header raus. Empfehlung: Bundle-Seite
   zuerst (schneller), Verzeichnis-Einreichung der Shared-Komponenten parallel vorbereiten,

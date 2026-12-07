@@ -17,7 +17,7 @@ tagore-plugins/
 |   `-- parent-governance-contract.md # kanonische Governance-Projektion
 |-- scripts/                        # Prüf- und Laufzeitharness
 `-- repositories/                  # ignorierter Container eigenständiger Repos
-    |-- flz_wpdb_objects/.git/
+    |-- flz_db_objects/.git/
     `-- ...
 
 ../tagore-local/                    # getrennte DDEV-/WordPress-Laufzeit

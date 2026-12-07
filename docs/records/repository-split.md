@@ -8,12 +8,12 @@ liegt in sechs unabhängigen Git-Repositories im ignorierten Container
 
 | Repository | Typ | Harte Laufzeitabhängigkeiten |
 | --- | --- | --- |
-| `flz_wpdb_objects` | Shared-Plugin | keine |
+| `flz_db_objects` | Shared-Plugin | keine |
 | `flz_ui_components` | Shared-Plugin | keine |
-| `flz_shortcode_redirect` | Fachplugin | keine; Logging über `flz_wpdb_objects` optional |
-| `flz_elternsprechtag` | Fachplugin | `flz_wpdb_objects`, `flz_ui_components` |
-| `flz_probeunterricht` | Fachplugin | `flz_wpdb_objects`, `flz_ui_components` |
-| `flz_ags` | Fachplugin | `flz_wpdb_objects`, `flz_ui_components` |
+| `flz_shortcode_redirect` | Fachplugin | keine; Logging über `flz_db_objects` optional |
+| `flz_elternsprechtag` | Fachplugin | `flz_db_objects`, `flz_ui_components` |
+| `flz_probeunterricht` | Fachplugin | `flz_db_objects`, `flz_ui_components` |
+| `flz_ags` | Fachplugin | `flz_db_objects`, `flz_ui_components` |
 | `flz-tagore` | Theme | keine harte Plugin-Abhängigkeit |
 
 Das Theme-Repository wird erst nach Abschluss der Plugin-Trennung erzeugt. Die
@@ -80,7 +80,7 @@ personenbezogene Datei im öffentlichen Upload-Verzeichnis.
 | AGs | Anmeldungen | fehlt | vorhanden | Import mit Duplikat-, Slot- und Kapazitätsprüfung |
 | AGs | Einstellungen | fehlt | fehlt | Portabilitätsentscheidung und Umsetzung |
 
-`flz_wpdb_objects`, `flz_ui_components` und `flz_shortcode_redirect` erzeugen
+`flz_db_objects`, `flz_ui_components` und `flz_shortcode_redirect` erzeugen
 keine eigenen fachlichen Datensätze. Ihre CSV-Helfer beziehungsweise
 Darstellungskomponenten sind Infrastruktur, kein eigener Import-/Exportbedarf.
 

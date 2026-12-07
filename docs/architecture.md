@@ -5,7 +5,7 @@
 | Ebene | Verantwortung | Nicht hier ablegen |
 | --- | --- | --- |
 | Fachplugin | Verhalten, persistente Fachmodelle, Berechtigungen, Workflows | globale Theme-Darstellung |
-| `flz_wpdb_objects` | kleine gemeinsame Datenbankverträge | fachliche UI oder fremde Tabellenhoheit |
+| `flz_db_objects` | kleine gemeinsame Datenbankverträge | fachliche UI oder fremde Tabellenhoheit |
 | `flz_ui_components` | wiederverwendbare Rendering-/Blockverträge | Fachlogik oder Berechtigungsentscheidungen |
 | Theme | Templates, Styles, Patterns, Präsentation | geschäftskritische Daten und Rollen |
 | WordPress-Core | Benutzer, Rollen, Settings, REST, HTTP, Cron, Filesystem | parallele Eigenimplementierungen ohne Entscheidung |

@@ -113,7 +113,7 @@ for slug in flz_ui_components flz_ags; do
 	fi
 done
 
-for slug in flz_wpdb_objects flz_shortcode_redirect flz_elternsprechtag flz_probeunterricht; do
+for slug in flz_db_objects flz_shortcode_redirect flz_elternsprechtag flz_probeunterricht; do
 	if [[ -f "$workspace/repositories/$slug/tests/run-js.mjs" ]]; then
 		fail "Komponente ohne Produkt-JavaScript hat einen künstlichen JS-Coverage-Runner: $slug"
 	fi

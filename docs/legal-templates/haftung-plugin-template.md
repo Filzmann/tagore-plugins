@@ -6,7 +6,7 @@ GPL-lizenzierten FLZ-Plugins.
 ---
 
 Die Software **FLZ Elternsprechtag**, **FLZ Probeunterricht**, **FLZ AGs** und
-**FLZ WPDB Objects / FLZ UI Components** wird unter der GNU General Public
+**FLZ DB Objects / FLZ UI Components** wird unter der GNU General Public
 License v2 or later (GPLv2+) veröffentlicht. Die Software wird **„wie sie ist“**
 („as is“) ohne jegliche Gewährleistung bereitgestellt, einschließlich, aber
 nicht beschränkt auf der Gewährleistung der Marktgängigkeit, der Eignung für

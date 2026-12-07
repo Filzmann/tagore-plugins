@@ -1,5 +1,5 @@
 path	kind	slug	runtime_link
-repositories/flz_wpdb_objects	plugin	flz_wpdb_objects	plugins/flz_wpdb_objects
+repositories/flz_db_objects	plugin	flz_db_objects	plugins/flz_db_objects
 repositories/flz_ui_components	plugin	flz_ui_components	plugins/flz_ui_components
 repositories/flz_shortcode_redirect	plugin	flz_shortcode_redirect	plugins/flz_shortcode_redirect
 repositories/flz_elternsprechtag	plugin	flz_elternsprechtag	plugins/flz_elternsprechtag

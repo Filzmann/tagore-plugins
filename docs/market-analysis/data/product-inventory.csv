@@ -2,7 +2,7 @@ komponente,typ,version_head,git_head,git_datum,tags,release_gate,adoption_phase,
 flz_elternsprechtag,plugin,1.2.0-rc.16,c39c573,2026-11-12,v1.2.0-rc.15,ready,5,11.35,n/a,GPL-2.0-or-later,Fachanwendung Elternsprechtag-Buchung,ja (Kandidat 1),2026-12-06
 flz_probeunterricht,plugin,1.1.3,db07ce7,2026-11-12,v1.1.3,ready,5,8.16,n/a,GPL-2.0-or-later,Fachanwendung Probeunterricht-Anmeldung,nischenhaft,2026-12-06
 flz_ags,plugin,0.7.8,06bde17,2026-11-12,v0.7.8,ready,5,16.47,41.46,GPL-2.0-or-later,Fachanwendung AG-Verwaltung/Anmeldung,ja nach Generalisierung,2026-12-06
-flz_wpdb_objects,plugin,2.1.0,946f346,2026-11-12,keine,blocked,2,58.18,n/a,GPL-2.0-or-later,DB-/CSV-Infrastruktur,nein (Infrastruktur),2026-12-06
+flz_db_objects,plugin,2.1.0,946f346,2026-11-12,keine,blocked,2,58.18,n/a,GPL-2.0-or-later,DB-/CSV-Infrastruktur,nein (Infrastruktur),2026-12-06
 flz_ui_components,plugin,0.2.1-rc.3,af863b3,2026-11-12,keine,blocked,2,54.34,54.05,GPL-2.0-or-later,UI-/Block-Infrastruktur,nein (Infrastruktur),2026-12-06
 flz_shortcode_redirect,plugin,2.0.0,0508158,2026-10-19,keine,blocked,2,99.06,n/a,GPL-2.0-or-later,Utility signierte Redirects,optional (kleines GPL-Utility),2026-12-06
 flz-tagore,theme (classic),0.2.1,2974a21,2026-10-25,keine,blocked,2,7.87,92.24,GPL-2.0-or-later,interne Website-Präsentation (5 uncommittete Dateien),nein,2026-12-06

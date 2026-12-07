@@ -36,7 +36,7 @@ jeweiligen Komponenten-Repository.
 | --- | --- |
 | [`records/demo-data-audit.md`](records/demo-data-audit.md) | nachvollziehbarer Nachweis der Demo- und Beispieldatenprüfung vom 22. August 2026 |
 | [`records/repository-split.md`](records/repository-split.md) | Entscheidungs- und Umsetzungsprotokoll der abgeschlossenen Repository-Trennung |
-| [`flz_wpdb_objects: Härtung 2.0.0`](../repositories/flz_wpdb_objects/docs/records/2.0.0-hardening-migration.md) | historische API-Härtung und Migration des Shared-Plugins 2.0.0 |
+| [`flz_db_objects: Härtung 2.0.0`](../repositories/flz_db_objects/docs/records/2.0.0-hardening-migration.md) | historische API-Härtung und Migration des Shared-Plugins 2.0.0 |
 
 Records beschreiben den damaligen Befund oder Entscheid. Sie ändern keine
 laufenden Verträge und sind keine aktuelle Handlungsanweisung.

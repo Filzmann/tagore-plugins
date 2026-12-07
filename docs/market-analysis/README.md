@@ -6,7 +6,7 @@
 
 ## Management Summary
 
-Das Portfolio besteht aus **drei fachlichen WordPress-Plugins** (Elternsprechtag-Buchung, Probeunterricht-Anmeldung, AG-Verwaltung), **zwei gemeinsamen Infrastruktur-Plugins** (`flz_wpdb_objects`, `flz_ui_components`), **einem Utility-Plugin** (`flz_shortcode_redirect`) und **einem internen Theme** (`flz-tagore`). Alle Komponenten sind **GPL-2.0-or-later** lizenziert.
+Das Portfolio besteht aus **drei fachlichen WordPress-Plugins** (Elternsprechtag-Buchung, Probeunterricht-Anmeldung, AG-Verwaltung), **zwei gemeinsamen Infrastruktur-Plugins** (`flz_db_objects`, `flz_ui_components`), **einem Utility-Plugin** (`flz_shortcode_redirect`) und **einem internen Theme** (`flz-tagore`). Alle Komponenten sind **GPL-2.0-or-later** lizenziert.
 
 Kernaussagen:
 

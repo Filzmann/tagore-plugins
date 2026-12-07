@@ -90,21 +90,21 @@ bestehenden Autorisierungs-, Sandbox- oder Plattformgrenzen.
   Schreibende Browser-Requests brauchen Capability-Prüfung und Nonce; REST
   braucht einen echten `permission_callback`.
 - SQL-Werte werden über `$wpdb->prepare()` oder kontrollierte Helper aus
-  `flz_wpdb_objects` gebunden. Tabellen- und Spaltennamen stammen niemals aus
+  `flz_db_objects` gebunden. Tabellen- und Spaltennamen stammen niemals aus
   ungeprüften Requestdaten.
 - Externe Requests verwenden die WordPress HTTP API, definierte Timeouts und
   sichere Fehlerbehandlung. Neue externe Ziele, Telemetrie oder Übertragung
   personenbezogener Daten brauchen vorherige Freigabe.
 - Fehler werden diagnostizierbar, datensparsam und ohne Secrets protokolliert.
   Fachplugins verwenden vorhandene zentrale Fehlermechanismen, derzeit
-  `FlzWpdbObjectsException::log_error()`, soweit passend. Nutzermeldungen
+  `FlzDbObjectsException::log_error()`, soweit passend. Nutzermeldungen
   enthalten keine internen Details.
 - Für jede relevante Information wird eine kanonische Quelle bestimmt.
   Konfiguration, Rollen, Status, Schema, Versionen, Slugs und Komponentenlisten
   werden nicht unabhängig doppelt gepflegt.
 - Gemeinsamer Code wird nur extrahiert, wenn mindestens zwei Komponenten
   denselben semantischen Vertrag benötigen und dieser testbar ist.
-  `flz_ui_components` und `flz_wpdb_objects` bleiben kleine, stabile Grenzen;
+  `flz_ui_components` und `flz_db_objects` bleiben kleine, stabile Grenzen;
   Fachkomponenten greifen nicht direkt auf interne Dateien anderer
   Fachkomponenten zu.
 

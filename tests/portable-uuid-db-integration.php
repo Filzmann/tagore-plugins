@@ -55,7 +55,7 @@ try {
 		$wpdb->suppress_errors(false);
 		if (false !== $duplicate) { throw new RuntimeException('Der Eindeutigkeitsindex hat ein Duplikat zugelassen.'); }
 	}
-	require_once $root . '/repositories/flz_wpdb_objects/flz_wpdb_objects.php';
+	require_once $root . '/repositories/flz_db_objects/flz_db_objects.php';
 	require_once $root . '/repositories/flz_ags/includes/helpers.php';
 	require_once $root . '/repositories/flz_ags/includes/models/class-flz-ags-model.php';
 	require_once $root . '/repositories/flz_ags/includes/models/class-flz-ags-course.php';

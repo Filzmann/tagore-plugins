@@ -35,12 +35,12 @@ jobs:
               echo "$repository=main" >> "$GITHUB_OUTPUT"
             fi
           done < workspace/config/workspace-components.tsv
-      - name: flz_wpdb_objects auschecken
+      - name: flz_db_objects auschecken
         uses: actions/checkout@v7
         with:
-          repository: Filzmann/flz_wpdb_objects
-          ref: ${{ steps.component-refs.outputs.flz_wpdb_objects }}
-          path: workspace/repositories/flz_wpdb_objects
+          repository: Filzmann/flz_db_objects
+          ref: ${{ steps.component-refs.outputs.flz_db_objects }}
+          path: workspace/repositories/flz_db_objects
       - name: flz_ui_components auschecken
         uses: actions/checkout@v7
         with:

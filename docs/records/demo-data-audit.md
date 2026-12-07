@@ -8,7 +8,7 @@ Konkrete Personenwerte wurden im Prüfbericht nicht ausgegeben.
 
 | Komponente | Ergebnis |
 | --- | --- |
-| `flz_wpdb_objects` | Keine eigenen Fach- oder Demo-Datensätze; Tests verwenden technische, synthetische Werte. |
+| `flz_db_objects` | Keine eigenen Fach- oder Demo-Datensätze; Tests verwenden technische, synthetische Werte. |
 | `flz_ui_components` | Nichtpersistente Admin-Demo. Reale Schuladresse und -URL wurden durch reservierte `example.test`-Werte ersetzt und per Smoke-Test abgesichert. |
 | `flz_shortcode_redirect` | Keine Demo-Datensätze. Klartext-Secrets werden nicht mehr akzeptiert; Links verwenden eine kurzlebige, seitengebundene HMAC-Signatur. Das Legacy-Attribut wurde aus der vorhandenen lokalen Inhaltsseite entfernt. |
 | `flz_elternsprechtag` | Demo-Personen sind klar als Demo benannt und nutzen ausschließlich `example.test`. Lokal wurden zwei solche Eltern-Datensätze gefunden; keine abweichend adressierte Demo-Person. |

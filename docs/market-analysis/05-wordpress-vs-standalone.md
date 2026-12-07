@@ -6,7 +6,7 @@ Stand: 2026-12-06, Codebasis Workspace `ef1430f5`. Maschinenlesbar: `data/wordpr
 
 | Schicht | Umsetzung im Portfolio | Portierungsaufwand ohne WordPress |
 | --- | --- | --- |
-| Datenhaltung | eigene Custom Tables via `FlzWpdbObject` (`dbDelta`, `$wpdb->prepare`, Transaktionen via `FlzWpdbTransaction`) — **keine CPTs, keine Post-Meta, keine WP-User als Eltern** (Eltern sind eigene Datensätze in `flz_est_parents`/`flz_pu_participants`) | gering–mittel: DB-Layer hinter `FlzWpdbObject` austauschbar (z. B. PDO/Doctrine); Schema-Migrationen bereits versioniert/idempotent |
+| Datenhaltung | eigene Custom Tables via `FlzDbObject` (`dbDelta`, `$wpdb->prepare`, Transaktionen via `FlzDbTransaction`) — **keine CPTs, keine Post-Meta, keine WP-User als Eltern** (Eltern sind eigene Datensätze in `flz_est_parents`/`flz_pu_participants`) | gering–mittel: DB-Layer hinter `FlzDbObject` austauschbar (z. B. PDO/Doctrine); Schema-Migrationen bereits versioniert/idempotent |
 | Fachlogik | Services/Controller (`FlzPuRegistrationService`, `FLZ_AGS_Plugin`, EST-`includes/`) rufen WP-APIs punktuell (`wp_mail`, `sanitize_text_field`, Cron-Hooks) | mittel: Mail/Cron/Sanitizing müssten ersetzt werden; fachliche Regeln (Kapazität, Tokens, Freigabe) sind großteils WP-frei |
 | Benutzer & Berechtigungen | WP-Rollen/Capabilities nur für **Admins** (`flz_est_editor`, `flz_pu_editor`, AG-Rollen); öffentliche Akteure (Eltern/Schüler) sind **keine WP-User** — eigene Token-Auth | gering für öffentliche Flows (schon entkoppelt); mittel für Admin (Roles/Caps müssten nachgebaut werden) |
 | Darstellung | Shortcodes + Gutenberg-Blöcke via `flz_ui_register_shortcode_block()`, Templates mit `flz_ui()`-Renderer | hoch: komplettes Frontend-Rendering müsste ersetzt werden (oder headless via REST — haben wir nicht) |
@@ -16,7 +16,7 @@ Stand: 2026-12-06, Codebasis Workspace `ef1430f5`. Maschinenlesbar: `data/wordpr
 | Datenschutz-Integrationen | WP-Privacy-Exporter/Eraser, Optionen, Transients (`FlzCsvImportStage`) | mittel (DSGVO-Pflichten bleiben, technische Hooks müssten neu gebaut werden) |
 | Admin-UI | `admin.php`-Seiten + `admin-post` + `admin-ajax` | hoch (eigenes Admin-UI nötig) |
 | Assets | `wp_enqueue_*` mit content-basierten Versionen | gering |
-| Abhängigkeiten | harte `Requires Plugins` auf `flz_wpdb_objects` + `flz_ui_components` | bei Standalone: Shared Layer mitnehmen oder ersetzen |
+| Abhängigkeiten | harte `Requires Plugins` auf `flz_db_objects` + `flz_ui_components` | bei Standalone: Shared Layer mitnehmen oder ersetzen |
 
 ## 5.2 Optionen-Bewertung je Produkt
 
@@ -40,7 +40,7 @@ Stand: 2026-12-06, Codebasis Workspace `ef1430f5`. Maschinenlesbar: `data/wordpr
 
 **Vorteile:** Fachlogik von WP-Benutzern entkoppelt (Eltern ohne WP-Account → weniger DSGVO-Fläche); eigene Tabellen + versionierte Migrationen → kontrollierbare Datenhoheit; Shared Layer vermeidet Dreifach-Entwicklung; Shortcode+Block ohne Page-Builder-Abhängigkeit; non-destruktive Deaktivierung.
 **Nachteile:** keine REST-API (erschwert Integrationen/Schulportal-Anbindung); zwei `Requires Plugins` erhöhen Installationshürde (WordPress 6.5+ zeigt Blockade — beherrschbar, aber Reibung); UI-Renderer ist eigene Abstraktion (bei Standalone-Portierung Ballast); niedrige Coverage-Baselines; i18n nicht geladen.
-**Portierung vorbereiten (ohne Umbau):** Services ohne direkte WP-Kernaufrufe halten; `flz_wpdb_objects` als einzige DB-Schnittstelle behalten; öffentliche Token-Flows dokumentiert halten; REST-API als **neu hinzuzufügende** Schnittstelle planen (würde sowohl WP-Integrationen als auch spätere Standalone/Headless-Nutzung ermöglichen).
+**Portierung vorbereiten (ohne Umbau):** Services ohne direkte WP-Kernaufrufe halten; `flz_db_objects` als einzige DB-Schnittstelle behalten; öffentliche Token-Flows dokumentiert halten; REST-API als **neu hinzuzufügende** Schnittstelle planen (würde sowohl WP-Integrationen als auch spätere Standalone/Headless-Nutzung ermöglichen).
 
 ## 5.5 Empfehlung
 

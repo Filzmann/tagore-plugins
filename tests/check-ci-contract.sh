@@ -71,7 +71,7 @@ done
 
 for slug in flz_elternsprechtag flz_probeunterricht flz_ags; do
 	workflow="$workspace/repositories/$slug/.github/workflows/tests.yml"
-	for provider in flz_wpdb_objects flz_ui_components; do
+	for provider in flz_db_objects flz_ui_components; do
 		require_text "$workflow" "repository: Filzmann/$provider"
 	done
 	for contract in \
@@ -82,7 +82,7 @@ for slug in flz_elternsprechtag flz_probeunterricht flz_ags; do
 	done
 done
 
-for slug in flz_wpdb_objects flz_ui_components; do
+for slug in flz_db_objects flz_ui_components; do
 	workflow="$workspace/repositories/$slug/.github/workflows/tests.yml"
 	for consumer in flz_elternsprechtag flz_probeunterricht flz_ags; do
 		require_text "$workflow" "repository: Filzmann/$consumer"
