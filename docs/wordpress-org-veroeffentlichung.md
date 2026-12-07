@@ -1,41 +1,101 @@
 # WordPress.org-Veröffentlichung — Schritt für Schritt (Stand 2026-12-07)
 
-Gilt für das erste Vertriebsprodukt `flz_elternsprechtag` (Tag `v1.2.0`, ZIP SHA-256
-`054209…ebde`). Der SVN-Commit selbst erfolgt **nur mit dem wordpress.org-Konto des
-Betreibers** — das ist die einzige manuelle Freigabe in dieser Kette.
+Gilt für das erste Vertriebsprodukt `flz_elternsprechtag` (Tag `v1.2.0`). Verifizierte,
+PCP-geprüfte Release-ZIPs aller sechs Komponenten liegen unter `build/pub-ready-20261207/`
+(siehe Abschnitt „Plugin Check (PCP)“). Der SVN-Commit selbst erfolgt **nur mit dem
+wordpress.org-Konto des Betreibers** — das ist die einzige manuelle Freigabe in dieser Kette.
 
 ## Zwei-Track-Plan (beschlossen am 2026-12-07: „beides parallel")
 
 **Track A — Bundle auf eigener Downloadseite (sofort vertriebbar):**
-`build/pub-ready-20261206/bundle/flz-elternsprechtag-bundle-1.2.0.zip`, SHA-256
-`60bfd9335176b2be99d6330f3caff1030987d16c5799aeef869a4f7a51de33c2`.
+`build/pub-ready-20261207/bundle/flz-elternsprechtag-bundle-1.2.0.zip`, SHA-256
+`cf6ff8716372a918c274ecf78c6c650eb52385397a54ce3c406c2bf5898bcf58`
+(rebuild vom 2026-12-07 aus den PCP-bereinigten ZIPs; das ältere Bundle unter
+`build/pub-ready-20261206/bundle/`, SHA-256 `60bfd933…de33c2`, ist damit überholt —
+es enthielt noch `phpunit.xml.dist` im EST-Ordner).
 Enthält `flz_elternsprechtag` 1.2.0 + `flz_wpdb_objects` 2.1.0 + `flz_ui_components`
-0.2.1-rc.3 (jeweils die verifizierten Release-ZIPs). **In DDEV verifiziert:** WordPress'
-Installer akzeptiert Mehr-Plugin-ZIPs nicht (`wp plugin install` schlägt fehl), daher
-manuelle Installation: ZIP entpacken, die drei Ordner nach `wp-content/plugins/` kopieren,
-aktivieren (zuerst die beiden Infrastruktur-Plugins, dann EST) — getestet: alle drei aktiv,
-Seite `/elternsprechtag/` HTTP 200. Installationshinweis liegt als `README.txt` im Bundle.
+0.2.1-rc.3 (entpackte, verifizierte Release-ZIP-Inhalte). **In DDEV verifiziert:**
+WordPress' Installer akzeptiert Mehr-Plugin-ZIPs nicht (`wp plugin install` schlägt
+fehl), daher manuelle Installation: ZIP entpacken, die drei Ordner nach
+`wp-content/plugins/` kopieren, aktivieren (zuerst die beiden Infrastruktur-Plugins,
+dann EST) — getestet: alle drei aktiv, Seiten `/elternsprechtag/`, `/probeunterricht/`,
+`/ags/` HTTP 200. Installationshinweis liegt als `README.txt` im Bundle.
 
 **Track B — offizielles Verzeichnis (parallel vorbereiten):**
-Einreichungsreihenfolge: 1) `flz_wpdb_objects` (readme.txt liegt vor, Tag 2.1.0),
-2) `flz_ui_components` (readme.txt liegt vor, 0.2.1-rc.3), 3) `flz_elternsprechtag`
-(readme.txt liegt vor, Tag `v1.2.0`, `Requires Plugins` dann erfüllt). SVN-Commits nur
-mit dem Betreiberkonto.
+Einreichungsreihenfolge: 1) `flz_wpdb_objects` (2.1.0), 2) `flz_ui_components`
+(0.2.1-rc.3), 3) `flz_elternsprechtag` (`v1.2.0`) — danach sind die
+`Requires Plugins`-Header in EST erfüllt. Optional folgen `flz_probeunterricht` (1.1.3),
+`flz_ags` (0.7.8) und `flz_shortcode_redirect` (2.0.0), deren `Requires Plugins` sich
+auf dieselben zwei Infrastruktur-Plugins beziehen. SVN-Commits nur mit dem Betreiberkonto.
+
+## Plugin Check (PCP) — Ergebnisse vom 2026-12-07 (in DDEV, WP 7.1)
+
+Das offizielle **Plugin Check** (https://wordpress.org/plugins/plugin-check/) wurde am
+2026-12-07 **erstmals** ausgeführt — vorher lag nur die manuelle Guideline-Prüfung vor.
+Setup: PCP in DDEV installiert/aktiviert, alle sechs Plugins aus den verifizierten ZIPs
+installiert, dann `ddev wp plugin check <slug> --format=json` (statische Analyse; die
+Runtime-Checks brauchen zusätzlich `--require=/var/www/html/public/wp-content/plugins/plugin-check/cli.php`).
+Danach alle ERROR-Findings im Code behoben, Repos committet/gepusht, ZIPs neu gebaut
+(`build/pub-ready-20261207/<slug>/second/`) und PCP erneut laufen lassen. DDEV danach
+vollständig zurückgerollt (Symlinks, DB-Backup, PCP entfernt).
+
+Ergebnis nach den Fixes (nur noch ERRORs, WARNINGs sind advisory):
+
+| Plugin | Version | PCP ERRORs | verbleibende ERRORs |
+|---|---|---|---|
+| flz_wpdb_objects | 2.1.0 | 0 | — |
+| flz_ui_components | 0.2.1-rc.3 | 0 | — |
+| flz_shortcode_redirect | 2.0.0 | 0 | — |
+| flz_elternsprechtag | 1.2.0 | 2 | `plugin_header_invalid_requires_plugins` ×2 |
+| flz_probeunterricht | 1.1.3 | 2 | `plugin_header_invalid_requires_plugins` ×2 |
+| flz_ags | 0.7.8 | 2 | `plugin_header_invalid_requires_plugins` ×2 |
+
+Die verbleibenden ERRORs in den drei Fachplugins sind erwartet: `Requires Plugins` darf
+erst auf **bereits im Verzeichnis freigegebene** Slugs zeigen — die Einreichungsreihenfolge
+(oben) löst das. PCP-WARNINGs, die bewusst in Kauf genommen werden: `DirectDB`/`DirectQuery`
+(bewusste `$wpdb`-Nutzung mit `prepare()`, siehe `flz_wpdb_objects`), `NonceVerification.Recommended`
+(GET-Lesezugriffe ohne Nonce), `textdomain_mismatch` (Header-Slug mit Bindestrich
+`flz-elternsprechtag`, Code-Textdomain mit Underscore `flz_elternsprechtag` — beides so
+von PCP/PHPCS gefordert), `trademarked_term` bei `flz_wpdb_objects` („wp" im Slug — laut
+PCP-Quellen `Trademarks_Check::TRADEMARK_SLUGS` **erlaubt, nur ein Warning**, keine
+Ablehnung).
+
+Behobene ERROR-Klassen (2026-12-07): fehlende `ABSPATH`-Guards, `strip_tags` statt
+`wp_strip_all_tags`, Translator-Kommentar nicht direkt über `__()`, ternäre Ausdrücke in
+Übersetzungsfunktionen, Textdomain-Format, englische `readme.txt` mit `Stable tag` /
+`License` / `Tested up to: 7.1`, zu lange Short Description (>150 Zeichen), mehr als 5
+Tags, gepixelte Dotfiles/PHPUnit-Artefakte im Release-ZIP (Builder angepasst,
+`tests/check-release-contract.sh` erweitert).
 
 ## 0. Voraussetzungen (Status)
 
 - [x] GPL-2.0-or-later-Lizenz im Plugin-Header und `LICENSE`-Datei im ZIP
 - [x] Release-ZIP reproduzierbar gebaut und doppelt bytegleich verifiziert
-  (`build/pub-ready-20261206/…`, Manifest + `SHA256SUMS`)
-- [x] `readme.txt` im Verzeichnisformat vorhanden (`repositories/flz_elternsprechtag/readme.txt`,
-  Stable tag 1.2.0, Requires at least 6.5, Requires PHP 8.1, Requires Plugins)
+  (`build/pub-ready-20261207/…`, Manifest + `SHA256SUMS`)
+- [x] `readme.txt` im Verzeichnisformat vorhanden (englisch, alle sechs Repos;
+  `repositories/flz_elternsprechtag/readme.txt`: Stable tag 1.2.0, Requires at least 6.5,
+  Requires PHP 8.1, Tested up to 7.1, Requires Plugins)
+- [x] **Plugin Check (PCP) gelaufen und ERROR-frei** (außer `Requires Plugins` in den
+  Fachplugins — siehe Abschnitt oben), 2026-12-07 in DDEV
 - [x] Automatisierte DDEV-Abnahme gegen das exakte ZIP (siehe `docs/manual-acceptance.md`, 2026-12-07)
 - [x] **Abhängigkeiten:** Zwei-Track-Plan beschlossen (siehe oben) — Bundle-ZIP für
   sofortigen Vertrieb auf eigener Seite (DDEV-verifiziert), Verzeichnis-Einreichung der
-  Shared-Komponenten parallel vorbereitet (readme.txt für beide liegt vor).
+  Shared-Komponenten parallel vorbereitet.
 - [ ] Plugin-Assets (icon-128/256, banner-772/1544) — optional, aber empfohlen
 - [ ] Guideline-Selfcheck: kein Phoning-home, kein Trialware, kein obfuscated code,
   lesbarer Code, keine externen Requests ohne Opt-in
+
+## 0a. Einreichungs-Anforderungen (https://wordpress.org/plugins/developers/add/)
+
+- Einreichung über das Formular mit SVN-URL des öffentlichen Repos; **manuelles Review
+  durch das Plugin-Team, typischerweise wenige Tage bis ~10 Werktage**.
+- Der **Slug wird aus dem Plugin-Namen abgeleitet und ist nach Freigabe fest** —
+  Namenswahl vor der Einreichung endgültig klären.
+- Häufige Ablehnungsgründe: unescaped Output / unsanitized Input, fehlende Nonce-Prüfung
+  bei schreibenden Requests, Guideline-Verstöße (Phoning home, Trialware, obfuscated
+  Code), Markenrechtsverstöße im Namen, fehlende GPL-kompatible Lizenz.
+- Nach Freigabe: SVN-Repo unter `https://plugins.svn.wordpress.org/<slug>/`, Commits
+  nur mit dem eigenen wordpress.org-Konto.
 
 ## 1. Konto & Plugin-Slug beantragen
 
@@ -60,13 +120,14 @@ Inhalt des **entpackten Release-ZIP** (exakt eine Wurzel `flz_elternsprechtag/` 
 plus `readme.txt` nach `trunk/`, Assets nach `assets/` (nur für wordpress.org-Page, nicht ins ZIP):
 
 ```bash
-unzip build/pub-ready-20261206/flz_elternsprechtag/first/flz_elternsprechtag-1.2.0.zip -d /tmp/est
+unzip build/pub-ready-20261207/flz_elternsprechtag/second/flz_elternsprechtag-1.2.0.zip -d /tmp/est
 cp -r /tmp/est/flz_elternsprechtag/. trunk/
-cp repositories/flz_elternsprechtag/readme.txt trunk/
 svn add trunk --force . 2>/dev/null || true
 svn status
 svn ci -m "Adding FLZ Elternsprechtag 1.2.0"   # nur mit dem eigenen wordpress.org-Konto
 ```
+
+(readme.txt ist bereits im Release-ZIP enthalten — kein separates Kopieren nötig.)
 
 ## 4. Tag anlegen (immer nach dem trunk-Commit)
 

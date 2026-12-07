@@ -160,6 +160,24 @@ den tatsaechlichen Tag v1.2.0 abgestimmt (Warteliste/REST/i18n als 1.3.0-in-Vorb
 markiert). SVN-Einreichung durch das Betreiberkonto steht aus.
    Voraussetzung, kein Releaseurteil.
 
+**Zwischenstand 2026-12-07 (Plugin Check / wordpress.org-Vorbereitung, abgeschlossen):**
+Offizieller Plugin Check (PCP) erstmals in DDEV gegen alle sechs verifizierten ZIPs
+ausgeführt (`ddev wp plugin check <slug> --format=json`); alle ERROR-Findings behoben
+(ABSPATH-Guards, `wp_strip_all_tags`, Translator-Kommentare, Textdomain-Konvention
+Header-Bindestrich/Code-Underscore, englische readme.txt mit Stable tag/License/
+Tested up to 7.1, Short Description <=150 Zeichen, max 5 Tags, keine Dotfiles/
+PHPUnit-Artefakte im ZIP — Builder und Release-Contract-Test angepasst). Ergebnis:
+`flz_wpdb_objects`, `flz_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs**;
+die drei Fachplugins nur noch mit `plugin_header_invalid_requires_plugins` ×2, das
+erst nach Freigabe der beiden Infrastruktur-Plugins im Verzeichnis verschwindet
+(Einreichungsreihenfolge in `docs/wordpress-org-veroeffentlichung.md`). Alle sechs
+Repos gate-grün committet und gepusht; neue verifizierte ZIPs unter
+`build/pub-ready-20261207/<slug>/second/`; Bundle neu gebaut:
+`build/pub-ready-20261207/bundle/flz-elternsprechtag-bundle-1.2.0.zip` (SHA-256
+`cf6ff871…bcf58`), in DDEV gegen die neuen ZIPs abgenommen (Seiten 200), DDEV danach
+zurückgerollt. Offen: SVN-Einreichung durch das Betreiberkonto (manuell, Reihenfolge
+wpdb_objects → ui_components → elternsprechtag), Plugin-Assets (Icon/Banner).
+
 ## Reihenfolge und Abhängigkeiten
 
 1. `flz_wpdb_objects` 2.0.0 und danach `flz_ui_components` 0.2.0.
