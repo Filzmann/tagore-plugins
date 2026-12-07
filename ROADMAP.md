@@ -150,6 +150,14 @@ unter `docs/accessibility-check-20261207.md` je Fachplugin; Rechts-Templates in
 blockiert durch uncommittete `flz-tagore`-Änderungen), Acceptance-Protokoll auf
 v1.2.0, SVN-Commit (Konto des Betreibers), Screenreader/Kontrast manuell,
 Abhängigkeits-Verfügbarkeit, PU/AGS-Readmes.
+
+**Zwischenstand 2026-12-07 (Track-Plan „beides parallel" beschlossen):**
+Bundle-ZIP `build/pub-ready-20261206/bundle/flz-elternsprechtag-bundle-1.2.0.zip`
+(SHA-256 `60bfd933…de33c2`) gebaut und in DDEV verifiziert (manuelle Extraktion nach
+`wp-content/plugins/`, alle drei Plugins aktiv, Seite 200); `readme.txt` fuer
+`flz_wpdb_objects` und `flz_ui_components` vorbereitet und gepusht; EST-readme.txt auf
+den tatsaechlichen Tag v1.2.0 abgestimmt (Warteliste/REST/i18n als 1.3.0-in-Vorbereitung
+markiert). SVN-Einreichung durch das Betreiberkonto steht aus.
    Voraussetzung, kein Releaseurteil.
 
 ## Reihenfolge und Abhängigkeiten

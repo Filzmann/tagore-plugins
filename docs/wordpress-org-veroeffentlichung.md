@@ -4,6 +4,24 @@ Gilt für das erste Vertriebsprodukt `flz_elternsprechtag` (Tag `v1.2.0`, ZIP SH
 `054209…ebde`). Der SVN-Commit selbst erfolgt **nur mit dem wordpress.org-Konto des
 Betreibers** — das ist die einzige manuelle Freigabe in dieser Kette.
 
+## Zwei-Track-Plan (beschlossen am 2026-12-07: „beides parallel")
+
+**Track A — Bundle auf eigener Downloadseite (sofort vertriebbar):**
+`build/pub-ready-20261206/bundle/flz-elternsprechtag-bundle-1.2.0.zip`, SHA-256
+`60bfd9335176b2be99d6330f3caff1030987d16c5799aeef869a4f7a51de33c2`.
+Enthält `flz_elternsprechtag` 1.2.0 + `flz_wpdb_objects` 2.1.0 + `flz_ui_components`
+0.2.1-rc.3 (jeweils die verifizierten Release-ZIPs). **In DDEV verifiziert:** WordPress'
+Installer akzeptiert Mehr-Plugin-ZIPs nicht (`wp plugin install` schlägt fehl), daher
+manuelle Installation: ZIP entpacken, die drei Ordner nach `wp-content/plugins/` kopieren,
+aktivieren (zuerst die beiden Infrastruktur-Plugins, dann EST) — getestet: alle drei aktiv,
+Seite `/elternsprechtag/` HTTP 200. Installationshinweis liegt als `README.txt` im Bundle.
+
+**Track B — offizielles Verzeichnis (parallel vorbereiten):**
+Einreichungsreihenfolge: 1) `flz_wpdb_objects` (readme.txt liegt vor, Tag 2.1.0),
+2) `flz_ui_components` (readme.txt liegt vor, 0.2.1-rc.3), 3) `flz_elternsprechtag`
+(readme.txt liegt vor, Tag `v1.2.0`, `Requires Plugins` dann erfüllt). SVN-Commits nur
+mit dem Betreiberkonto.
+
 ## 0. Voraussetzungen (Status)
 
 - [x] GPL-2.0-or-later-Lizenz im Plugin-Header und `LICENSE`-Datei im ZIP
@@ -12,11 +30,9 @@ Betreibers** — das ist die einzige manuelle Freigabe in dieser Kette.
 - [x] `readme.txt` im Verzeichnisformat vorhanden (`repositories/flz_elternsprechtag/readme.txt`,
   Stable tag 1.2.0, Requires at least 6.5, Requires PHP 8.1, Requires Plugins)
 - [x] Automatisierte DDEV-Abnahme gegen das exakte ZIP (siehe `docs/manual-acceptance.md`, 2026-12-07)
-- [ ] **Abhängigkeiten öffentlich verfügbar:** `Requires Plugins: flz_wpdb_objects,
-  flz_ui_components` — wordpress.org verlangt, dass diese im Verzeichnis existieren
-  (deren Release-Gates sind noch `blocked`) **oder** Distribution als Bundle-ZIP auf
-  eigener Downloadseite (dann `Requires Plugins`-Header entfernen/anpassen).
-  Entscheidung steht aus.
+- [x] **Abhängigkeiten:** Zwei-Track-Plan beschlossen (siehe oben) — Bundle-ZIP für
+  sofortigen Vertrieb auf eigener Seite (DDEV-verifiziert), Verzeichnis-Einreichung der
+  Shared-Komponenten parallel vorbereitet (readme.txt für beide liegt vor).
 - [ ] Plugin-Assets (icon-128/256, banner-772/1544) — optional, aber empfohlen
 - [ ] Guideline-Selfcheck: kein Phoning-home, kein Trialware, kein obfuscated code,
   lesbarer Code, keine externen Requests ohne Opt-in
