@@ -1,6 +1,7 @@
 # Markt-, Wettbewerbs- und Strategieanalyse der WordPress-Plugins
 
 **Stand:** 2026-12-06 (UTC) · **Workspace-Stand:** `tagore-plugins` @ `ef1430f5` (2026-11-12); Komponenten-Stände siehe `data/product-inventory.csv`
+**Aktualisierung 2026-12-07:** Die Analyse beschreibt den Stand 2026-12-06. Seitdem wurden mit Freigabe umgesetzt: i18n + read-only REST-API v1 in allen drei Fachplugins, Warteliste + Eltern-Storno (EST v1.2.0, Tag `v1.2.0`), wordpress.org-`readme.txt` (EST), Accessibility-Runtime-Nachweise und Rechts-Templates (`docs/legal-templates/`). Die Aussagen in Abschnitt „Schwächen“ (Punkt 4) zu REST-API/i18n/Warteliste/Self-Service sind damit überholt.
 **Auftrag:** reine Analyse. Es wurden keine Anwendungscode-, Roadmap- oder Architekturänderungen vorgenommen; ausschließlich dieses Verzeichnis `docs/market-analysis/` wurde neu angelegt.
 
 ## Management Summary

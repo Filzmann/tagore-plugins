@@ -138,6 +138,18 @@ Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
 9. **Freigabe-Grenzen unverändert:** Tag, Push, wordpress.org-SVN-Commit, Staging
    (`--apply`) und Produktion bleiben einzelne ausdrückliche Freigaben;
    `scripts/check-quality-gates --release <slug>` ist nur die technische
+
+**Zwischenstand 2026-12-07 (umgesetzt mit ausdrücklicher Freigabe):** EST auf
+v1.2.0 getaggt (`v1.2.0`, gepusht); in allen drei Fachplugins i18n
+(`load_plugin_textdomain()` + POT) und read-only REST-API v1
+(`flz/v1/…`) implementiert, getestet und gepusht; EST um Warteliste +
+Eltern-Storno per Token ergänzt (Schema 2.7.0, Integrationstest in DDEV grün);
+`readme.txt` (Verzeichnisformat) für EST liegt vor; Accessibility-Runtime-Nachweise
+unter `docs/accessibility-check-20261207.md` je Fachplugin; Rechts-Templates in
+`docs/legal-templates/`. Offen: Artefakt/Release-Gate für den neuen Stand (weiterhin
+blockiert durch uncommittete `flz-tagore`-Änderungen), Acceptance-Protokoll auf
+v1.2.0, SVN-Commit (Konto des Betreibers), Screenreader/Kontrast manuell,
+Abhängigkeits-Verfügbarkeit, PU/AGS-Readmes.
    Voraussetzung, kein Releaseurteil.
 
 ## Reihenfolge und Abhängigkeiten
