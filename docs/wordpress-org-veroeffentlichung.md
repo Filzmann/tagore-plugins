@@ -111,24 +111,31 @@ Tags, gepixelte Dotfiles/PHPUnit-Artefakte im Release-ZIP (Builder angepasst,
 
 ## 0b. Konkreter erster Schritt (Reihenfolge fest beschlossen)
 
-**Ja — pro Einreichung genau ein Plugin.** Das Formular auf
-https://wordpress.org/plugins/developers/add/ nimmt ein Plugin samt öffentlicher
-Repo-URL entgegen; jede Einreichung landet in der eigenen Review-Warteschlange
-(typisch wenige Tage bis ~10 Werktage). Mehrere Einreichungen sind parallel möglich,
-werden aber unabhängig geprüft.
+**Ja — pro Einreichung genau ein Plugin, und pro Konto immer nur EINS in der Review.**
+Das Formular auf https://wordpress.org/plugins/developers/add/ (Login Pflicht) nimmt das
+ZIP direkt entgegen. Die Seite meldet: *„You have 1 plugin that has been recently submitted
+but not yet reviewed. Please wait for your plugin to be reviewed and approved before
+submitting another."* — alle 6 werden also **sequentiell** eingereicht, jeweils nach
+Freigabe des vorherigen. Review laut FAQ 1–10 Tage (Ziel 5 Werktage); Stand 2026-12-07:
+73 Plugins in der Erst-Review-Warteschlange.
 
-**Reihenfolge (Abhängigkeiten zuerst):**
+**Reihenfolge (Abhängigkeiten zuerst, sequentiell wegen Ein-Review-Regel):**
 
-1. **FLZ DB Objects** — Repo `https://github.com/Filzmann/flz_db_objects`
-   (erwarteter Slug `flz-db-objects`). PCP: 0 ERRORs, keine Requires-Plugins.
-2. **FLZ UI Components** — Repo `https://github.com/Filzmann/flz_ui_components`
-   (Slug `flz-ui-components`). PCP: 0 ERRORs.
-3. **FLZ Elternsprechtag** — Repo `https://github.com/Filzmann/flz_elternsprechtag`
-   (Slug `flz-elternsprechtag`, Tag `v1.2.0`, release_gate=ready). Erst nach 1+2
-   einreichen, damit `Requires Plugins: flz-db-objects, flz-ui-components` im
-   Verzeichnis auflösbar ist.
-4. Dann `flz-probeunterricht`, `flz-ags`, `flz-shortcode-redirect` (Repos
-   `Filzmann/flz_probeunterricht`, `Filzmann/flz_ags`, `Filzmann/flz_shortcode_redirect`).
+1. **FLZ DB Objects** — **eingereicht am 2026-12-07** mit
+   `build/pub-ready-20261207/flz_db_objects/second/flz_db_objects-2.1.0.zip`;
+   zugewiesener Slug `flz-db-objects` (vor Reviewbeginn einmal änderbar via „change");
+   Status „Awaiting Review"; Review-E-Mail geht an die Konto-Adresse mit Betreff
+   „[WordPress Plugin Directory] Review in Progress: FLZ DB Objects“.
+   PCP lokal: 0 ERRORs, keine Requires-Plugins.
+2. **FLZ UI Components** — erst nach Freigabe von 1: ZIP
+   `build/pub-ready-20261207/flz_ui_components/second/flz_ui_components-0.2.1-rc.3.zip`,
+   Slug `flz-ui-components`. PCP: 0 ERRORs.
+3. **FLZ Elternsprechtag** — erst nach Freigabe von 1+2 (damit
+   `Requires Plugins: flz-db-objects, flz-ui-components` auflösbar): ZIP
+   `build/pub-ready-20261207/flz_elternsprechtag/second/flz_elternsprechtag-1.2.0.zip`,
+   Slug `flz-elternsprechtag`, Tag `v1.2.0`, release_gate=ready.
+4. Dann `flz_probeunterricht-1.1.3.zip`, `flz_ags-0.7.8.zip`,
+   `flz_shortcode_redirect-2.0.0.zip` (jeweils `second/`-ZIP aus `build/pub-ready-20261207/`).
 
 **Wichtig — Slug-Format:** wordpress.org-Slugs werden aus dem Plugin-Namen abgeleitet
 und verwenden **Bindestriche, nie Unterstriche** („FLZ DB Objects" → `flz-db-objects`).
