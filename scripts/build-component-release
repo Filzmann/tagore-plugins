@@ -87,6 +87,9 @@ tar -C "$repo" \
 	--exclude='./composer.json' \
 	--exclude='./composer.lock' \
 	--exclude='./phpcs.xml.dist' \
+	--exclude='./phpunit.xml.dist' \
+	--exclude='./.phpunit*' \
+	--exclude='./.*' \
 	--exclude='./scripts' \
 	--exclude='./tests' \
 	--exclude='./vendor' \
@@ -114,6 +117,9 @@ fi
 for required in "${stage_required[@]}" "$slug/README.md" "$slug/LICENSE" "$slug/CHANGELOG.md" "$slug/docs/manual-acceptance.md"; do
 	[[ -f "$stage/$required" ]] || fail "Releasepflichtdatei wurde nicht paketiert: $required"
 done
+if [[ "$component_kind" == 'plugin' ]]; then
+	[[ -f "$stage/$slug/readme.txt" ]] || fail "Releasepflichtdatei wurde nicht paketiert: $slug/readme.txt"
+fi
 if find "$stage/$slug" -type f \( \
 	-name '.env' -o -name '.env.*' -o -name 'wp-config.php' -o \
 	-name '*.bak' -o -name '*.dump' -o -name '*.key' -o -name '*.log' -o \
