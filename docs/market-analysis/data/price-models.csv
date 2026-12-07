@@ -1,0 +1,10 @@
+modell,marktbeispiele,preisspanne,lizenzkompatibel_mit_wordpress_org,empfehlung_fuer_uns,quelle,abgerufen
+Einmaliger Kauf (CodeCanyon),Extended License z.B. 249 USD one-time + 6/12 Monate Support,99-699 USD one-time,ja (GPL-PHP trotzdem Pflicht),moeglich aber Renewal-Modell planbarer,S08,2026-12-06
+Jaehrliche Lizenz pro Site,Bookly Pro 39 USD/yr; SSA 99-399; Amelia 49-249; LatePoint 69-269; TEC 259-599,39-599 USD/site/yr,ja,EMPFOHLEN als Anchor 99-249 EUR/site/yr,S07+S41,2026-12-06
+Jaehrlich pro Organisation (Schule),WebUntis 999-2499 EUR/SJ; Schulmanager Modul 169 EUR/yr; schul.tools 108-216 EUR/yr,108-2499 EUR/Jahr,ja,nur bei Schulträger-Vertraegen relevant,S09+S10+S13+S40,2026-12-06
+Pro Veranstaltung/Buchung (Gebuehren),Eventbrite DE 5.5% + 0.99 EUR/Ticket + 2.9% + 0.30 EUR, variabel,nicht directory-relevant,NICHT empfohlen (kein Zahlungsfluss),S41,2026-12-06
+Freemium (free GPL + paid Pro off-directory),TEC free + Tickets; Amelia Lite + paid; Guideline: SaaS erlaubt Trialware verboten free Plugin muss voll funktionsfaehig sein,0 + Pro-Preis,ja (Guideline 6),EMPFOHLEN: free GPL-Plugin + separates Premium-Plugin/Support,S04+S05+S02,2026-12-06
+Open Source + kostenpflichtiger Support/Hosting,CiviCRM AGPL free + Support/Hosting,0 + Dienstleistung,ja,EMPFOHLEN fuer Schulträger mit Supportbedarf,S42,2026-12-06
+Installations-/Konfigurationsdienstleistung,Stundensaetze DE: Freelancer Ø 103 EUR/h; WP 60-120; Agenturen 110-180,60-180 EUR/h,ja,EMPFOHLEN: Setup+DSGVO-Hinweis+Schulung 1-3 Tagessaetze,S44,2026-12-06
+Gehostete SaaS (Schule-as-a-Service),meetergo 12.90-179 EUR/mo (DE-Hosting); Calendly 10-16 USD/seat/mo,10-179 EUR/mo,ja (Serviceware erlaubt) aber AVV+C5+Betrieb,mittelfristig; ZUNAECHST ZURUECKSTELLEN (Ressourcen),S18+S04+S37,2026-12-06
+Kostenlos staatlich (Wettbewerb),DFN-Terminplaner; terminplaner.nrw; Berliner Schulportal,0 EUR,n/a,Konkurrenz im Schulsegment; Differenzierung ueber Komfort+DSGVO-Nachweis+Support,S12+S16,2026-12-06

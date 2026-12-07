@@ -1,0 +1,29 @@
+metrik,wert,label,quelle,anmerkung,abgerufen
+Allgemeinbildende Schulen DE SJ 2024/25,32836,FACT,S23,Destatis via Statista,2026-12-06
+Grundschulen DE,15566,FACT,S23,Destatis,2026-12-06
+Gymnasien DE,2811 vs 3172,UNKNOWN,S23,Quellenkonflikt zweier Statista-Studien; Arbeitsannahme ~3000,2026-12-06
+Berufliche Schulen DE,3384,FACT,S23,Destatis,2026-12-06
+Schüler DE 2024/25,11400000,FACT,S23+S24,Destatis PM + KMK; davon ~4.4 Mio Sek I,2026-12-06
+Schüler AT 2024/25,1185525,FACT,S25,Statistik Austria; AHS 216990,2026-12-06
+Obligatorische Schulen CH,9463,FACT,S26,BFS 2024/25,2026-12-06
+EU-27 Grundschüler 2024,23200000,FACT,S27,Eurostat,2026-12-06
+Eingetragene Vereine DE,628992,FACT,S28,ZiviZ Vereinsregister-Zensus März 2026,2026-12-06
+Weiterbildungsanbieter DE,~60000,FACT,S29,"BMFTR NWS 2025 ""fast 60.000""",2026-12-06
+WordPress Anteil aller Websites,0.394,FACT,S20,W3Techs Nov 2026; CMS-Anteil 0.581,2026-12-06
+WordPress-Sites Deutschland,1921176,FACT (Tracker),S21,BuiltWith via barn2.com,2026-12-06
+.de Domains,18000000,FACT,S46,DENIC Juni 2026,2026-12-06
+Gelistete wordpress.org Plugins,76449,FACT,S22,Verzeichnis-Zensus Okt/Nov 2026,2026-12-06
+WP-Anteil Bildungssektor-Websites,0.442,VENDOR CLAIM,S49,BuiltWith-basierte Sekundärquelle; Schul-WP-Sites DE UNKNOWN,2026-12-06
+Schulverwaltungssoftware weltweit 2025 USD,20.18e9,VENDOR CLAIM,S30,TBRC; CAGR 18.4%,2026-12-06
+Schulverwaltungssoftware DE 2025 USD,1348.53e6,VENDOR CLAIM,S30,industryresearch.biz ~30% Europas,2026-12-06
+Terminbuchungssoftware weltweit 2025 USD,546.1e6,VENDOR CLAIM,S31,FBI; DE 2026: 43.1 Mio USD,2026-12-06
+TAM flz_elternsprechtag WP-Schul-Sites DE,~11200,ESTIMATE,eigene Rechnung,32836 x 0.90 eigene Website x 0.384 WP-Proxy; schul-spezifischer WP-Anteil UNKNOWN,2026-12-06
+SAM flz_elternsprechtag gesamt,~14000-15000,ESTIMATE,eigene Rechnung,2300-3000 Schul-Sites + ~12000 Vereins-Sites (5% der Vereine mit WP),2026-12-06
+SOM flz_elternsprechtag 3 Jahre,400-1200 Installationen; 60-300 zahlend; 6000-75000 EUR ARR,ESTIMATE,eigene Rechnung,3-8% SAM-Penetration; 15-25% Conversion zu 99-249 EUR/yr; DACH x2,2026-12-06
+SAM flz_probeunterricht,~1500-2500,ESTIMATE,eigene Rechnung,Sek-I WP-Sites 2300-3100 abzüglich staatlicher Verfahren (BE/BB),2026-12-06
+SOM flz_probeunterricht 3 Jahre,75-250 Installationen; 15-75 zahlend; 1500-19000 EUR ARR,ESTIMATE,eigene Rechnung,5-10% SAM; 20-30% Conversion,2026-12-06
+SAM flz_ags gesamt,~26000-51000,ESTIMATE,eigene Rechnung,2300-3100 Schul-Sites + 24000-48000 Vereins-Sites (10-20% der Vereine x 38% WP),2026-12-06
+SOM flz_ags 3 Jahre,260-1500 Installationen; 25-300 zahlend; 2500-75000 EUR ARR,ESTIMATE,eigene Rechnung,1-3% SAM; 10-20% Conversion,2026-12-06
+EU-Vergabeschwelle 2026 Kommunen (Lieferung/Leistung) EUR,216000,FACT,S33,Kommission Delegated Regulation 2026; Bund 140000; Bau 5.404.000,2026-12-06
+Direktauftrag Bund derzeit EUR netto,15000,FACT,S33,Sonderregel; Vergabebeschleunigungsgesetz plant 50000; freihändige Vergabe <=100000,2026-12-06
+Stundensatz WP-Entwicklung DE Freelancer Ø EUR/h,103,FACT (Umfrage),S44,Freelancer-Kompass 2026; Spannen 60-120 Freelancer 110-180 Agentur,2026-12-06

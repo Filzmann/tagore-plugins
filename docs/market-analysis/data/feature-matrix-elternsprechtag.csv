@@ -1,0 +1,26 @@
+kriterium,flz_elternsprechtag,schoolslots,latepoint,amelia,schulmanager_online,webuntis_sprechtag,schul_tools,dfn_terminplaner,calendly,quelle
+Kern-Workflow (Person waehlen - Slot - Daten - Bestaetigung),ja (3-Schritte; getestet),ja (Zweck-Plugin),ja (Agent+Service+Slot),ja (Employees/Services),ja (Modul),ja (Modul),ja,nein (nur Poll),ja (generisch),REPO+S02+S09-S16+S18
+Kapazitaet pro Slot + Gesamtrahmen,ja (1/Slot atomar; Rahmen aus Lehrkraeften x Slotlaenge),ja (Doppelbuchungsschutz VENDOR CLAIM),ja,ja,ja (VENDOR CLAIM),ja (Buchungsregeln VENDOR CLAIM),ja (Limits),teilweise (Poll),ja (Group Events paid),REPO+S02+S07-S16
+Transaktionaler Konkurrenzschutz (FOR UPDATE/atomares Claim),ja (getestet: booking-concurrency-smoke),ja (VENDOR CLAIM),ja (DB-Constraints VENDOR CLAIM),ja (VENDOR CLAIM),unbekannt,unbekannt,unbekannt,nein,ja (VENDOR CLAIM),REPO+S02
+Warteliste,nein,unbekannt,ja (VENDOR CLAIM),ja (Waiting Lists),unbekannt,ja (VENDOR CLAIM),unbekannt,nein,nein (Round-Robin),REPO+S02+S07+S09
+Bestaetigungslink mit Ablauf + Auto-Freigabe unbestätigter Buchungen,ja (Token+hash_equals+Expiry; opt-in Cron; getestet),ja (PDF/QR-Ticket VENDOR CLAIM),ja (Reminders VENDOR CLAIM),ja (Reminders),unbekannt,ja,unbekannt,nein,ja (Reminders paid),REPO+S02
+Rollen/Berechtigungen differenziert,teilweise (eine Admin-Cap flz_est + Administrator; kein Lehrkraft-Login),unbekannt,ja (Agents),ja (Employees),ja (Plattform-Login),ja (Lehrer-Login),unbekannt,nein,ja (Seats),REPO+S02+S09-S16
+DSGVO-Einwilligungs-Checkbox im oeffentlichen Formular,ja (Pflichtfeld gdprChecked),ja (VENDOR CLAIM),teilweise (Custom Fields),teilweise,unbekannt,unbekannt,unbekannt,nein,nein,REPO+S02
+Privacy-Exporter/Eraser (WP-Standard),ja (Eltern/Kind; Lehrkraefte anonymisiert),unbekannt,unbekannt,unbekannt,n/a (SaaS),n/a,n/a,n/a,n/a,REPO
+Retention/Aufbewahrung konfigurierbar (default aus),ja (opt-in 1-120 Monate; Default 24),unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,nein (DPA-Regime),REPO
+Datenhoheit self-hosted (keine externen Dienste),ja (kein Captcha/Akismet/extern),ja,ja,ja,Cloud DE (VENDOR CLAIM),Cloud DE/AT (VENDOR CLAIM),ja (gehostet beim Anbieter),ja (DFN),nein (US),REPO+S02+S09-S16+S18
+Editierbare Mail-Vorlagen (mehrere Lebenszyklus-Mails),ja (8 Vorlagen mit Platzhaltern),unbekannt,ja (VENDOR CLAIM),ja (VENDOR CLAIM),teilweise,unbekannt,unbekannt,nein,teilweise,REPO+S02
+CSV-Import gestuft (Dry-Run + SHA-256-Proof + Confirm),ja (FlzCsvImportStage 15 Min),unbekannt,teilweise,teilweise,unbekannt,unbekannt,unbekannt,nein,nein,REPO
+CSV-Export capability+nonce-geschuetzt und gestreamt,ja (kein File in Uploads),unbekannt,teilweise,teilweise,ja (Plattform-Export),unbekannt,ja,nein,ja (Export beim SaaS),REPO+S02
+Datenportabilitaet (portable UUIDs; versionierte Formate; Legacy lesbar),ja (record_uuid UNIQUE; CSV v1 + Legacy),nein,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,nein,nein,REPO
+Eltern-Self-Service (Abmeldung/Storno ohne Admin),nein,ja (One-Click-Cancel VENDOR CLAIM),ja (VENDOR CLAIM),teilweise,unbekannt,unbekannt,unbekannt,nein,ja,REPO+S02
+REST-API,nein,unbekannt,ja (VENDOR CLAIM),ja (VENDOR CLAIM),unbekannt,ja (VENDOR CLAIM),unbekannt,nein,ja,REPO+S02+S09
+Mehrsprachigkeit (geladene Übersetzungen),nein (Textdomain deklariert; keine .mo; kein load_plugin_textdomain),ja (de),ja (de),ja,ja,ja,ja,ja,ja,REPO+S02
+Gutenberg-Block neben Shortcode,ja (flz/elternsprechtag via flz_ui_register_shortcode_block),unbekannt,ja (VENDOR CLAIM),ja,ja,ja,ja,nein,nein (Embed),REPO+S02
+Barrierefreiheit (dokumentierte Nachweise),teilweise (EST-09 manuell bestanden; Screenreader/Kontrast offen),unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,REPO
+Mobile Nutzbarkeit,ja (390px manuell geprüft; Media-Queries im Shared-UI),unbekannt,ja (VENDOR CLAIM),ja (VENDOR CLAIM),ja,ja,ja,ja,ja,REPO+S02
+Preismodell,noch keines (GPL; unveröffentlicht),free+Pro,free+Pro tiers,free Lite+paid,169 EUR/Jahr Modul,Schullizenz Anfrage,108-216 EUR/Jahr,0 EUR,0-16 USD/Seat/mo,REPO+S02+S07+S10+S13+S16+S18
+Einrichtungsaufwand,gering (Shortcode+Settings+Demo-Seed; Requires 2 Shared-Plugins),gering,mittel (Generika konfigurieren),mittel,hoch (Plattform-Einfuehrung),hoch (Lizenz+Einrichtung),gering,sehr gering,gering,REPO+S09-S16
+Schulbezug vs generisch,neutral (schulunabhängige Texte; neutral-demo-smoke),zweckgebunden Schule,allgemein,allgemein,Schule,Schule,Schule,allgemein,allgemein,REPO+S02+S09-S16
+Unabhaengig von Theme/Page-Buildern,ja (eigene Shortcode-Rendering via flz_ui),ja,ja,ja,ja,n/a,ja,n/a,n/a,REPO+S02
+Automatisierung (Cron: Freigabe/Retention),ja (opt-in),unbekannt,ja (VENDOR CLAIM),ja (VENDOR CLAIM),ja,ja,unbekannt,nein,ja (VENDOR CLAIM),REPO+S02

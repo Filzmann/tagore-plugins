@@ -1,0 +1,27 @@
+produkt,kriterium,score_1_5,evidenz,quelle
+flz_elternsprechtag,Produktreife,4,phase 5 release_gate=ready acceptance accepted; Coverage-Basis 11.35% niedrig,REPO
+flz_elternsprechtag,Marktattraktivitaet,4,"0 wordpress.org Treffer ""Elternsprechtag""; SchoolSlots <10; ~1.9 Mio WP-Sites DE",S01+S02+S21
+flz_elternsprechtag,Differenzierungspotenzial,4,DSGVO-Self-Hosting vs US-SaaS; CSV-UUID-Portabilitaet; gestufter Import,REPO+S17+S18
+flz_elternsprechtag,Wirtschaftlichkeit,4,SOM 60-300 zahlende Kunden 6000-75000 EUR ARR (ESTIMATE),04-market-economics
+flz_elternsprechtag,Entwicklungsaufwand naechste Stufe,3,Release-Artefakt rc.15/16 fehlt; i18n; Accessibility; REST fehlt,REPO
+flz_elternsprechtag,Wartungs-/Supportaufwand,3,Coverage-Basis niedrig = Support-Risiko,REPO
+flz_elternsprechtag,Branchenuebergreifend,5,bereits neutral; Sprechstunden/Behoerden/Vereine moeglich,REPO+06-cross-industry
+flz_elternsprechtag,Zukunftsfaehigkeit,4,WP-Anteil stabil; REST-API nachholen,S20+REPO
+flz_probeunterricht,Produktreife,4,ready; geringste Coverage 8.16%,REPO
+flz_probeunterricht,Marktattraktivitaet,2,staatliche Verfahren BE/BB; starke Event-Generika,S39+S02+S41
+flz_probeunterricht,Differenzierungspotenzial,3,DSGVO+Kapazitaetslogik; aber Nische,REPO
+flz_probeunterricht,Wirtschaftlichkeit,2,SOM 15-75 Kunden 1500-19000 EUR ARR (ESTIMATE),04-market-economics
+flz_probeunterricht,Branchenuebergreifend,3,mit Aufwand (Seed 39 Berliner GS; Branding) als Event-Anmeldung nutzbar,REPO+06-cross-industry
+flz_ags,Produktreife,4,ready; umfangreichstes Feature-Set; Monolith 2484 Zeilen,REPO
+flz_ags,Marktattraktivitaet,4,628992 Vereine DE; Schulmanager zeigt Zahlungsbereitschaft fuer AG-Module,S28+S10
+flz_ags,Differenzierungspotenzial,3,Rollenmodell+DSGVO+gestufter CSV; Vereinssoftware guenstiger,S42+REPO
+flz_ags,Wirtschaftlichkeit,3,SOM 25-300 Kunden 2500-75000 EUR ARR; geringe Zahlungsbereitschaft Vereine (ESTIMATE),04-market-economics+S42
+flz_ags,Branchenuebergreifend,4,mit Generalisierung (Saison/Zielgruppen) stark; hoechste Schulkopplung,REPO+06-cross-industry
+flz_ags,Entwicklungsaufwand naechste Stufe,2,Generalisierung Ferien/Jahrgaenge/Klassen aufwaendig,REPO
+Portfolio,Shared-Komponenten,4,vermeiden Dreifach-Entwicklung; muessen bei oeffentlicher Verteilung oeffentlich verfuegbar sein,REPO+ESTIMATE
+Portfolio,Theme flz-tagore,2,schulgebranded; acceptance=prepared; 5 uncommittete Aenderungen; nur intern,REPO
+flz_probeunterricht,Entwicklungsaufwand naechste Stufe,3,Branding/Seed schulgebunden; Warteliste/REST fehlen,REPO
+flz_probeunterricht,Wartungs-/Supportaufwand,3,geringste Coverage-Basis 8.16%,REPO
+flz_probeunterricht,Zukunftsfaehigkeit,4,WP-Anteil stabil; REST nachholen,S20+REPO
+flz_ags,Wartungs-/Supportaufwand,3,Monolith class-flz-ags.php 2484 Zeilen; Coverage 16.47%,REPO
+flz_ags,Zukunftsfaehigkeit,4,WP-Anteil stabil; REST fehlt,S20+REPO

@@ -1,0 +1,21 @@
+kriterium,flz_ags,webuntis_kurswahlen,iserv_kurswahlen,schulmanager_online,moodle,tutor_lms,vereinsheld,easyverein,civicrm,excel_google_forms,quelle
+Kachel-/Listenansicht mit Suche/Filter/Sortierung oeffentlich,ja (aria-live; getestet),teilweise,teilweise,ja,ja (Kursliste),ja,ja (Termine),ja (Termine),ja (Events),ja (manuell),REPO+S09-S11+S40+S42
+Anmeldung pro Slot mit Raum+Kapazitaet,ja (FOR UPDATE; getestet),ja,ja,ja (Platzlimits),ja (max enrolled),ja (Seat-Limits),ja (RSVP),ja (Termine),ja (Event-Registrierung),nein,REPO+S02+S09-S11+S40+S42
+Zielgruppen (Jahrgänge/Klassen) einschraenkbar,ja (Jahrgänge 7-12; Klassenliste; Klasse-7-Pflicht),ja,ja,ja,teilweise (Groups),teilweise,nein,nein,teilweise (Custom Data),nein,REPO+S09-S11+S40+S42
+Zeitraum-Konzept (Schuljahr/Saison),ja (Schuljahr; Berliner Ferien hart kodiert; Semester-Modus),ja,ja,ja,ja (Kurse),ja,ja (Saisons),ja,ja,nein,REPO
+Bestätigungslink + Auto-Freigabe (opt-in Cron),ja (Token; getestet),unbekannt,unbekannt,ja (VENDOR CLAIM),teilweise,teilweise,unbekannt,unbekannt,ja (RSVP),nein,REPO+S10+S40+S42
+Warteliste automatisch,nein (Status existiert; nie automatisch),ja (VENDOR CLAIM),ja (Algorithmus),ja (Warteliste),ja (enrol_waitlist),teilweise,ja (VENDOR CLAIM),teilweise,ja (Waitlist),nein,REPO+S09-S11+S40+S42
+Mehrfachanmeldung-Regeln (1 aktive Anmeldung pro Schüler+AG),ja (DB-UNIQUE active_student_course_key),ja (Kurswahl-Logik),ja,ja,teilweise,teilweise,nein,nein,teilweise,nein,REPO+S09-S11+S40
+Rollen differenziert (Leitung sieht nur eigene AGs, schreibgeschuetzt),ja (AG-Leiter + AG-Verwaltung + Manager),ja (Lehrer-Login),ja,ja,ja (Teacher-Role),teilweise,ja (Rollen),ja (Berechtigungen),nein,REPO+S09-S11+S40+S42
+DSGVO-Checkbox Pflicht im Formular,ja,unbekannt,unbekannt,unbekannt,ja (optional),teilweise,unbekannt,unbekannt,ja,nein,REPO+S40+S42
+Privacy-Exporter/Eraser + Retention opt-in,ja,unbekannt,unbekannt,unbekannt,ja (GDPR-Tools),teilweise,ja (DE-Hosting VENDOR CLAIM),ja,ja (AGPL),nein,REPO+S40+S42
+CSV-Import gestuft (Dry-Run + Proof) + Export geschuetzt,ja (getestet),unbekannt,unbekannt,unbekannt,teilweise,teilweise,unbekannt,unbekannt,ja (Import/Export),nein,REPO+S40+S42
+Portable UUIDs + Legacy-Formate,ja (record_uuid),nein,unbekannt,unbekannt,nein,nein,nein,nein,nein,nein,REPO
+Frontend-Widerruf durch Teilnehmende,nein,unbekannt,unbekannt,unbekannt,ja (self-unenrol),teilweise,ja (VENDOR CLAIM),teilweise,ja,ja,REPO+S40+S42
+REST-API,nein,ja,ja,unbekannt,ja (Moodle Web Services),ja (VENDOR CLAIM),nein,teilweise,ja,nein,REPO+S09-S11+S40
+Mehrsprachigkeit geladen,nein (keine .mo geladen),ja,ja,ja,ja,ja,ja,ja,ja,ja,REPO+S09-S11+S40+S42
+Gutenberg-Blöcke,ja (flz/ags-list; flz/ag-registration),ja,ja,ja,ja (Blocks),ja,nein,nein,ja,nein,REPO+S09-S11+S40+S42
+Demo-Setup aus vorhandenen Inhalten,ja (liest AG-Unterseiten; synthetisch),nein,nein,unbekannt,nein,nein,nein,nein,nein,nein,REPO
+Preismodell,noch keines (GPL),Schullizenz Anfrage,in Schullizenz,Modul jährlich,free core (GPL),free core + Pro 199 USD/yr,free <=25 Mitglieder Premium ab 9.99 EUR/mo,free <=10 ab ~7-8 EUR/mo,free (AGPL) + Hosting,kostenlos,REPO+S09-S11+S40+S42
+Generalisierbarkeit auf Vereine/Organisationen,nach Anpassung (Saison statt Schuljahr; Zielgruppen statt Jahrgänge; Klassenliste -> Gruppen),nein (Schule),nein (Schule),teilweise,ja,ja,ja (Kernmarkt),ja,ja,ja,REPO+S42
+Einrichtungsaufwand,mittel (Shared-Plugins + Schuljahr/Klassen konfigurieren),hoch,hoch,mittel,mittel,mittel,gering,gering,mittel,sehr gering,REPO+S09-S11+S40+S42

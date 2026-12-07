@@ -1,0 +1,22 @@
+kriterium,flz_probeunterricht,tec_event_tickets,amelia,events_manager,fooevents,eventbrite,jotform,ms_google_forms,webbbschule_brandenburg,pedav_osa,quelle
+Oeffentliches Anmeldeformular mit Pflichtfeldern + DSGVO-Checkbox,ja (getestet),ja,ja,ja (RSVP),ja,ja,ja,ja,ja (staatliches Verfahren),ja,REPO+S02+S39+S41
+Globale Kapazitaet + Kapazitaet pro Gruppe (Schule),ja (FOR UPDATE Transaktion; getestet),ja (pro Event/Ticket),ja (pro Event),ja,ja (Ticket-Limit),ja (Ticket-Limit),teilweise (Quotas),nein,ja (Platzvergabe-Verfahren),ja,REPO+S02+S41+S39
+Transaktionaler Konkurrenzschutz,ja (SELECT FOR UPDATE + Transaktion; Deadlock-Order),ja (VENDOR CLAIM),ja (VENDOR CLAIM),ja (VENDOR CLAIM),ja (VENDOR CLAIM),unbekannt,nein,nein,ja (Verfahren),ja,REPO+S02+S39
+Bestaetigungslink mit Ablauf + Auto-Freigabe,ja (Token-Endpunkt; opt-in Cron; getestet),teilweise (RSVP approve),ja (reminders),ja (approval),ja (Approval-Workflow),ja (Approval),ja (Formulare),nein,ja (Testanmeldung Verfahren),nein,REPO+S02+S39+S41
+Warteliste,nein,ja (Waitlists),ja (Waiting Lists),ja (Pro 129 USD/yr),unbekannt,ja (Waitlist),nein,nein,nein,nein,REPO+S02+S41
+Dublettenpruefung oeffentlich,nein (nur CSV-Import),teilweise,unbekannt,unbekannt,unbekannt,ja (Form-Duplikate),nein,nein,ja (Verfahren),ja,REPO+S39+S41
+Rollen differenziert,ja (flz_pu_editor + Admin),teilweise (WP-User),unbekannt,unbekannt,unbekannt,n/a,n/a (Login beim Portal),nein,ja,ja,REPO+S02+S39
+Privacy-Exporter/Eraser,ja,unbekannt,unbekannt,unbekannt,unbekannt,n/a,n/a,n/a,ja (Behoerde),ja (VO-DV-I-konform VENDOR CLAIM),REPO+S39
+Retention konfigurierbar (default aus),ja (opt-in; 24 Monate Default),unbekannt,unbekannt,unbekannt,unbekannt,n/a,n/a,n/a,ja (gesetzlich),ja,REPO+S39
+Datenhoheit self-hosted,ja,ja,ja,ja,ja (WooCommerce),nein (US SaaS),teilweise (EU-Residency-Option),teilweise (Schul-Lizenzen),ja (Land),ja (VO-DV I),REPO+S02+S41
+CSV-Import gestuft mit Dry-Run + Proof,ja (Stage+SHA-256+Review-vor-Loeschen),teilweise,unbekannt,unbekannt,unbekannt,nein,nein,nein,ja (Import in weBBschule),ja (Schnittstellen),REPO+S02+S39
+CSV-Export geschuetzt (Cap+Nonce; gestreamt),ja,ja (WP),unbekannt,unbekannt,unbekannt,ja (SaaS-Export),nein,nein,ja,ja,REPO+S02
+Portable UUIDs / versionierte CSV-Formate,ja (record_uuid; v1+Legacy),nein,unbekannt,unbekannt,unbekannt,nein,nein,nein,nein,nein,REPO
+Eltern-Self-Service Abmeldung,nein,teilweise,teilweise,unbekannt,ja (VENDOR CLAIM),ja,nein,nein,nein,nein,REPO+S02+S41
+REST-API,nein,ja (TEC REST),ja (VENDOR CLAIM),ja (Pro),ja (WooCommerce REST),ja,ja (API),nein,ja,ja,REPO+S02+S41
+Mehrsprachigkeit geladen,nein (keine .mo),ja,ja,ja,ja,ja (de),ja,ja,nein,ja,REPO+S02+S41
+Gutenberg-Block,ja (flz/probeunterricht),ja,ja,ja,ja (WooCommerce),nein,nein,nein,n/a,n/a,REPO+S02
+Barrierefreiheit dokumentiert,teilweise (PU-09 manuell; Browser-Nachweise teils offen),unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,unbekannt,nein,unbekannt,REPO+S39
+Preismodell,noch keines (GPL),free+Plaene,free Lite+paid,free core+Pro,199 USD/yr single,Eventbrite-Gebuehren 5.5%+0.99 EUR+2.9%+0.30,Tiers ab 34 USD/mo,kostenlos (Lizenzen),kostenlos (Land),kommerziell UNKNOWN,REPO+S02+S07+S41
+Schulbezug,teilweise (39 Berliner Grundschulen als Seed; Tagore-Branding in Description/Mail),allgemein,allgemein,allgemein,allgemein,allgemein,allgemein,allgemein,Schule (staatlich),Schultraeger,REPO+S39
+Einrichtungsaufwand,gering (Shortcode+Settings+Demo; 2 Shared-Plugins),mittel,mittel,mittel,hoch (WooCommerce),gering (SaaS),gering,gering (mit Lizenz),hoch (Landesverfahren),mittel,REPO+S02+S39

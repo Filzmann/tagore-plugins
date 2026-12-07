@@ -1,0 +1,35 @@
+segment,produkt,typ,installationen_rating,preismodell,preis_beispiel,hosting_dsgvo,labels,quelle,abgerufen
+Elternsprechtag,"wordpress.org Suche ""Elternsprechtag""",verzeichnis,0 Treffer,keine,,-,FACT,S01,2026-12-06
+Elternsprechtag,SchoolSlots (schoolslots),WP-Plugin zweckgebunden,<10 aktiv keine Ratings,free+Pro standalone,Pro-Preis unbekannt,selbst gehostet DSGVO-Checkbox+Anonymisierung,FACT Plugin-Seite / VENDOR CLAIM Pro,S02,2026-12-06
+Elternsprechtag,LatePoint,WP-Plugin,100k+ 4.9*,free+Pro,Starter 69 USD/yr Scale 129 Agency 269,selbst gehostet,FACT Installs / VENDOR CLAIM Preis,S02+S07,2026-12-06
+Elternsprechtag,Amelia,WP-Plugin,90k+ 4.6*,Lite free paid ab 49 USD/yr,Pro 149 USD/yr 1 Site,selbst gehostet,FACT / VENDOR CLAIM,S02+S07,2026-12-06
+Elternsprechtag,Bookly,WP-Plugin,60k+ 4.4*,free+Pro,Pro 39 USD/yr reg 99,selbst gehostet,FACT / VENDOR CLAIM,S02+S07,2026-12-06
+Elternsprechtag,Events Manager,WP-Plugin,60k+ 4.2*,core free Pro paid,Pro ab 129 USD/yr,"selbst gehostet; vermarktet ""parent evening timeslots""",FACT / VENDOR CLAIM,S02+S41,2026-12-06
+Elternsprechtag,Simply Schedule Appointments,WP-Plugin,50k+ 5.0*,free+tiers,Plus 99 Professional 199 Business 399 USD/yr,"selbst gehostet; ""scheduling plugin for schools""",FACT / VENDOR CLAIM,S02+S07,2026-12-06
+Elternsprechtag,The Events Calendar + Event Tickets,WP-Plugin,600k+ 4.2*,Pläne 2026,Essentials 259 Pro 399 Elite 599 USD/yr,selbst gehostet; Kapazität Waitlist QR,FACT / VENDOR CLAIM,S02+S41,2026-12-06
+Elternsprechtag,WebUntis Sprechtag,Schulplattform-Modul,>26000 Schulen DACH (VENDOR CLAIM),Schullizenz keine Preisliste,<=250 Schüler 999 EUR/SJ <=700 1999 <=1500 2499,Cloud DE/AT ISO27001 (VENDOR CLAIM),VENDOR CLAIM / FACT Modul,S09+S40,2026-12-06
+Elternsprechtag,Schulmanager Online Modul Elternsprechtag,Schulplattform-Modul,modul,169 EUR/Jahr 3 Monate Test,169 EUR/yr,deutscher Cloud-Anbieter,FACT Preis,S10,2026-12-06
+Elternsprechtag,IServ Modul Elternsprechtage,Schulserver-Modul,modul,in Schullizenz Preis unbekannt,unbekannt,on-prem/gehostet,UNKNOWN Preis,S11,2026-12-06
+Elternsprechtag,Berliner Schulportal Terminverwaltung,staatliches Portal,seit 14.04.2025 live,kostenlos für Berliner Schulen,kostenlos,staatlich Berlin,FACT,S12,2026-12-06
+Elternsprechtag,schul.tools,standalone DE-Tool,,108-216 EUR/Jahr nach Schülerzahl,108/162/216 EUR/yr,DE,FACT,S13,2026-12-06
+Elternsprechtag,OTiS Elternsprechtag,standalone DE-Tool,,140/240 EUR/yr netto,140 EUR/yr allgemeinbildend 240 berufsbildend,DE,FACT,S14,2026-12-06
+Elternsprechtag,DFN-Terminplaner / terminplaner.nrw,staatlicher Planer,,kostenlos,kostenlos,DE (DFN); von schulischen Datenschutzportalen empfohlen,FACT,S16+S17,2026-12-06
+Elternsprechtag,Calendly,SaaS US,,per seat,Standard 10 USD/Seat/mo Teams 16,US-Hosting DPA via DPF+SCCs EU-Residency unklar,FACT Preis / UNKNOWN Residency,S18,2026-12-06
+Elternsprechtag,Doodle,SaaS CH,,per seat,Pro 11 USD/Seat/mo Team 16; Eurozone 16-21 EUR/User/mo,CH mit DPA; von datenschutz-schule.info für schulische Elternsprechtage abgelehnt,FACT,S17+S18,2026-12-06
+Elternsprechtag,Microsoft Bookings,SaaS in M365,,in M365 Business Plänen enthalten,kein Standalone-Preis,Schul-M365-Tenant elektronischer AVV,FACT,S18,2026-12-06
+Elternsprechtag,meetergo,SaaS DE Nürnberg,,Flat-Teams,Light 12.90 EUR/mo Suite 99 Premium 179,Server Nürnberg EU-Residency alle Tiers (VENDOR CLAIM),VENDOR CLAIM,S18,2026-12-06
+Elternsprechtag,SuperSaaS,SaaS NL,,ab 7-14 EUR/mo,100-300 Termine unbegrenzte Staffs,EU-Anbieter mit Parent-Teacher-Seite,FACT / VENDOR CLAIM,S18,2026-12-06
+Probeunterricht,Staatliche Anmeldeverfahren DE (Berlin papier / Brandenburg weBBschule digital / Hamburg papier / Bremen schulbewerbung.de ab 01.12.2026),staatlich,heterogen,kostenlos,kostenlos,staatlich,FACT,S39,2026-12-06
+Probeunterricht,PEDAV OSA Online-Schüler-Anmeldung,kommerziell für Schulträger,,Preis unbekannt,UNKNOWN,vendor-hosted/on-prem,UNKNOWN,S39,2026-12-06
+Probeunterricht,TEC+Event Tickets / Amelia / Events Manager / FooEvents / MEC,WP-Event-Plugins,600k+ / 90k+ / 60k+ / n/a / n/a,free core + paid,259-599 USD/yr; ab 49 USD/yr; Pro 129 USD/yr; 199 USD/yr; 99+119 USD/yr,selbst gehostet Kapazität Waitlist QR,FACT Installs / VENDOR CLAIM Preise,S02+S41,2026-12-06
+Probeunterricht,Eventbrite / Jotform / Typeform / Livestorm / MS+Google Forms,SaaS Event/Formular,,per Event/seat,Eventbrite DE 5.5%+0.99 EUR/Ticket+2.9%+0.30; Jotform Bronze 34 USD/mo; Typeform Basic 25 USD/mo; Livestorm ab 99 USD/mo,US/EU gemischt; Jotform EU-Residency-Option,FACT,S41+S18,2026-12-06
+AG-Wahl,WebUntis Kurswahlen / IServ Kurswahlen / Schulmanager Online AG-Modul,Schulplattform-Module,Wartelisten und algorithmische Verteilung (IServ 1.-3.Wunsch+Eltern-OK),Anfrage/Modulpreis,ca. 2-4 EUR/Schüler/SJ (WebUntis ESTIMATE),DE/AT on-prem oder Cloud,VENDOR CLAIM / FACT Modul,S09+S11+S10,2026-12-06
+AG-Wahl,kurswahl.com / Kurswahl Online (indiware),standalone Kurswahl,,Abo,Preise unbekannt,UNKNOWN,UNKNOWN,S40,2026-12-06
+AG-Wahl,Moodle enrol_waitlist/enrol_bycategory/Tutor LMS/LifterLMS,Open-Source-LMS + WP-LMS,,core free,Pro 199 USD/yr (Tutor) Bundles ab 199 USD/yr (Lifter),Selbsthosting,FACT,S40+S07,2026-12-06
+AG-Wahl,Vereinsheld / easyVerein / ClubMaster / ClubDesk / CiviCRM / Salesforce NPSP,Vereinssoftware DACH,,Vereinsheld free <=25 Mitglieder Premium ab 9.99 EUR/mo bzw. 95.99/yr; easyVerein free <=10 ab ~7-8 EUR/mo; CiviCRM AGPL free; NPSP 10 free Lizenzen,easyVerein ab 7.14 EUR/mo,DE-Hosting bei dt. Anbietern; CiviCRM selbst gehostet,FACT / VENDOR CLAIM,S42,2026-12-06
+AG-Wahl,Excel/Papier/Google Forms/Limesurvey,Nicht-Software-Basis,verbreitet in Lehrerblogs,kostenlos,-,Anekdoten; Statistik UNKNOWN,FACT (Anekdoten) / UNKNOWN,S43,2026-12-06
+Ökosystem,WordPress,Plattform,39.4% aller Websites / 58.1% CMS (W3Techs Nov 2026); 1.921.176 WP-Sites DE (BuiltWith); 76.449 gelistete Plugins,kostenlos (GPL-Ökosystem),-,SaaS permitted Trialware verboten (Guidelines),FACT Tracker / FACT Guidelines,S20+S21+S22+S04,2026-12-06
+Ökosystem,Schulverwaltungssoftware-Markt,Marktgröße,weltweit 20.18 Mrd USD 2025 CAGR 18.4%; DE 1.348.53 Mio USD 2025 ~30% Europas,$-,-,Marktforschungsfirmen,VENDOR CLAIM,S30,2026-12-06
+Ökosystem,Terminbuchungssoftware-Markt,Marktgröße,weltweit 546.1 Mio USD 2025; DE 43.1 Mio USD 2026,$-,-,Marktforschungsfirmen,VENDOR CLAIM,S31,2026-12-06
+Ökosystem,Schulzahlen DE/AT/CH,Statistik,32.836 allg. Schulen DE (15.566 GS; Gymnasien 2.811 vs 3.172 quellenabhängig UNKNOWN; 3.384 beruflich); 11.4 Mio Schüler; AT 1.185.525 Schüler; CH 9.463 Schulen,$-,-,Destatis/Statistik Austria/BFS/Eurostat,FACT (Gymnasien-Zahl UNKNOWN wegen Quellenkonflikt),S23+S24+S25+S26+S27,2026-12-06
+Ökosystem,Vereine/Weiterbildung DE,Statistik,628.992 e.V. (März 2026); fast 60.000 Weiterbildungsanbieter; 77.2% Unternehmen mit Weiterbildung,$-,-,ZiviZ/BMFTR/Destatis,FACT,S28+S29,2026-12-06

@@ -1,0 +1,12 @@
+kriterium,bewertung,evidenz,quelle
+Fachlogik ohne WP-Benutzer (Eltern sind eigene Datensaetze mit Token-Auth),Vorteil fuer Portierbarkeit und DSGVO (weniger WP-User-Flaeche),eigene Tabellen flz_est_parents / flz_pu_participants; kein Eltern-WP-Login,REPO
+Datenlayer hinter FlzWpdbObject austauschbar,Portierung moeglich mit gering-mittel Aufwand,dbDelta + prepare + FlzWpdbTransaction; versionierte idempotente Migrationen,REPO
+Keine REST-API in allen Fachplugins,Nachteil: erschwert Integrationen und spaetere headless/Standalone-Nutzung,grep register_rest_route: keine Treffer,REPO
+Admin-UI auf admin.php/admin-post/admin-ajax,Portierung = komplettes neues Admin-UI (hoch),backend/* aller drei Plugins,REPO
+Darstellung ueber Shortcodes + flz_ui-Renderer + Gutenberg-Bloecke,Portierung = komplettes neues Frontend (hoch),flz_ui_register_shortcode_block; templates/,REPO
+Harte Requires Plugins (flz_wpdb_objects flz_ui_components),Installationshuerde; bei Standalone Shared-Layer mitnehmen oder ersetzen,Plugin-Header + Runtime-Guards,REPO
+WP-Cron fuer Freigabe/Retention,geringer Portierungsaufwand (System-Cron),hourly-Hooks in allen drei Plugins,REPO
+Privacy-Exporter/Eraser sind WP-Hooks,mittel: DSGVO-Pflicht bleibt; technische Hooks neu bauen,includes/privacy.php,REPO
+WordPress Verbreitung DE,39.4% aller Websites; ~1.92 Mio WP-Sites DE -> vorhandene Schulwebsite oft WP; Einbettung auf bestehender Seite ist Vertriebsvorteil,W3Techs/BuiltWith,FACT S20+S21
+wordpress.org Regeln,GPL-kompatibel OK; SaaS erlaubt; Trialware verboten; Review bis 4 Wochen; 76.449 Plugins gelistet,developer.wordpress.org + Zensus,FACT S04+S05+S22
+Empfehlung,WordPress-first fuer alle drei Fachplugins; EST zuerst; Standalone/SaaS spaeter evaluieren; REST-API als naechste Schnittstelle planen; Fachkern durch service-orientierte Schichten portierbar halten,Analyse,REPO+S04+S20

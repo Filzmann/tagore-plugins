@@ -94,6 +94,52 @@ keine Komponente als Release Candidate freigegeben.
    ausgefüllte Abnahmen und reproduzierbare Ein-Wurzel-Artefakte folgen
    komponentenweise gemäß `docs/quality-rollout.md`.
 
+## Veröffentlichungsreife (Vertrieb)
+
+Basierend auf der Marktanalyse in `docs/market-analysis/` (Stand 2026-12-06,
+Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
+`flz_elternsprechtag` zuerst, dann `flz_ags` (nach Generalisierung),
+`flz_probeunterricht` nur als Bundle/Nische. Die gemeinsame Infrastruktur
+(`flz_wpdb_objects`, `flz_ui_components`, `flz_shortcode_redirect`) und das Theme
+`flz-tagore` werden nicht separat vertrieben.
+
+1. **Saubere Repositories herstellen (Voraussetzung für `--release`):** Das
+   Release-Gate verlangt einen sauberen Workspace inklusive untracked Dateien sowie
+   saubere Komponenten-Repositories. Offen: `docs/market-analysis/` (neu,
+   ungetrackt) und die fünf bereits modifizierten Dateien in
+   `repositories/flz-tagore` — jeweils nur mit ausdrücklicher Freigabe commiten.
+2. **Artefakte für die exakten Release-Commits bauen und doppelt verifizieren:**
+   reproduzierbare Ein-Wurzel-ZIPs mit Manifest + SHA-256 über
+   `scripts/verify-component-release`. Zwischenstand 2026-12-06:
+   `build/pub-ready-20261206/` enthält verifizierte ZIPs für
+   `flz_elternsprechtag-1.2.0-rc.16`, `flz_probeunterricht-1.1.3`,
+   `flz_ags-0.7.8`, `flz_wpdb_objects-2.1.0`, `flz_ui_components-0.2.1-rc.3`,
+   `flz_shortcode_redirect-2.0.0`.
+3. **Abnahmeprotokoll auf den exakten Ziel-Commit fortschreiben:** Die Protokolle
+   decken derzeit rc.2/rc.14 (EST), 1.1.1 (PU) bzw. 0.6.2 (AGS) ab; Installation,
+   Upgrade, Deaktivierung, Datenschutz, Mail, sichtbare UI und Rückbau müssen aus
+   dem exakten ZIP in DDEV erneut nachgewiesen werden.
+4. **i18n vervollständigen:** `load_plugin_textdomain()` + `.pot` je Fachplugin —
+   Textdomains sind deklariert, Übersetzungen werden derzeit nicht geladen.
+5. **Barrierefreiheit nachweisen:** Screenreader- und Kontrastprüfung der
+   öffentlichen Formulare und Admin-Oberflächen (bisher nur manuelle Tastatur- und
+   Mobile-Nachweise).
+6. **wordpress.org-Packaging je Fachplugin:** `readme.txt` im Verzeichnisformat,
+   Slug-Entscheidung, Plugin-Assets (Icon/Banner), Guideline-Selfcheck
+   (GPL-2.0-or-later kompatibel, kein Trialware, kein Phoning-home, lesbarer Code).
+7. **Abhängigkeiten öffentlich verfügbar machen:** `Requires Plugins` verweist auf
+   `flz_wpdb_objects` und `flz_ui_components`; diese müssen entweder ebenfalls im
+   Verzeichnis erscheinen (deren Gates sind derzeit `blocked`, Phase 2) oder als
+   Bundle-ZIP auf einer eigenen Downloadseite liegen.
+8. **Rechtliches/Organisatorisches vor Vertrieb klären:** Impressum,
+   Datenschutzerklärung, Haftungsausschluss, AVV-Muster für Support-Zugriffe,
+   Preisseite (empfohlen: free GPL + Pro/Support 99–249 €/Site/Jahr +
+   Setup-Services), neutrale Demo-Instanz (Demo-Kandidat-Mechanismus vorhanden).
+9. **Freigabe-Grenzen unverändert:** Tag, Push, wordpress.org-SVN-Commit, Staging
+   (`--apply`) und Produktion bleiben einzelne ausdrückliche Freigaben;
+   `scripts/check-quality-gates --release <slug>` ist nur die technische
+   Voraussetzung, kein Releaseurteil.
+
 ## Reihenfolge und Abhängigkeiten
 
 1. `flz_wpdb_objects` 2.0.0 und danach `flz_ui_components` 0.2.0.
