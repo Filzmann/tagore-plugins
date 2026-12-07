@@ -98,8 +98,9 @@ Tags, gepixelte Dotfiles/PHPUnit-Artefakte im Release-ZIP (Builder angepasst,
 
 ## 0a. Einreichungs-Anforderungen (https://wordpress.org/plugins/developers/add/)
 
-- Einreichung über das Formular mit SVN-URL des öffentlichen Repos; **manuelles Review
-  durch das Plugin-Team, typischerweise wenige Tage bis ~10 Werktage**.
+- Einreichung über das Formular **mit direktem ZIP-Upload** (login mit wordpress.org-Konto
+  Pflicht) + „Additional information"; **manuelles Review durch das Plugin-Team,
+  laut FAQ 1–10 Tage, Ziel: innerhalb von 5 Werktagen**.
 - Der **Slug wird aus dem Plugin-Namen abgeleitet und ist nach Freigabe fest** —
   Namenswahl vor der Einreichung endgültig klären.
 - Häufige Ablehnungsgründe: unescaped Output / unsanitized Input, fehlende Nonce-Prüfung
@@ -137,19 +138,26 @@ die Header in EST/PU/AGS wurden deshalb am 2026-12-07 auf
 wäre nach Freigabe nicht auflösbar gewesen). Lokale Verzeichnisnamen bleiben
 `flz_db_objects` (Underscore) — das ist nur lokal relevant; im Verzeichnis zählt der Slug.
 
-Beim Einreichen im Formular: Plugin-Name, kurze Beschreibung, GPL-Lizenz bestätigen,
-öffentliche Repo-URL (GitHub) angeben. Nach Freigabe: SVN-Checkout
-`https://plugins.svn.wordpress.org/<slug>/`, Release-ZIP-Inhalt nach `trunk/`,
-Assets aus `build/wordpress-org-assets/<slug>/` nach `assets/` (Abschnitt 2–5).
+Beim Einreichen im Formular (https://wordpress.org/plugins/developers/add/, eingeloggt):
+**genau das verifizierte Release-ZIP hochladen** —
+`build/pub-ready-20261207/<dir>/second/<dir>-<version>.zip`
+(z. B. `flz_db_objects/second/flz_db_objects-2.1.0.zip`; PCP-clean, readme.txt gepackt).
+In „Additional information": Kurzbeschreibung aus der readme.txt, Lizenz GPL-2.0-or-later,
+Link zum öffentlichen GitHub-Repo als Referenz. Der Slug wird aus `Plugin Name` abgeleitet
+(„FLZ DB Objects" → `flz-db-objects`), verhält sich wie Post-Namen, ist nach Freigabe
+**nicht mehr änderbar** (einmalige Änderung vor Reviewbeginn möglich, danach nur per
+E-Mail an plugins@wordpress.org).
+Nach Freigabe: SVN-Checkout `https://plugins.svn.wordpress.org/<slug>/`, Release-ZIP-Inhalt
+nach `trunk/`, Assets aus `build/wordpress-org-assets/<slug>/` nach `assets/` (Abschnitt 2–5).
 
 ## 1. Konto & Plugin-Slug beantragen
 
-1. Konto auf https://wordpress.org/support/ registrieren (E-Mail bestätigen).
-2. Plugin einreichen: https://wordpress.org/plugins/developers/add/ —
-   SVN-URL des eigenen Repos angeben (z. B. GitHub-Mirror `Filzmann/flz_elternsprechtag`).
-3. Manuelles Review durch das Plugins-Team (typisch wenige Tage bis ~2 Wochen).
-   Danach Freigabe des Slugs `flz-elternsprechtag` und des SVN-Repos
-   `https://plugins.svn.wordpress.org/flz-elternsprechtag/`.
+1. wordpress.org-Konto ist vorhanden (mit GitHub verbunden) — Login auf
+   https://wordpress.org/plugins/developers/add/ nötig, bevor das Formular erscheint.
+2. Pro Einreichung **ein ZIP** hochladen (siehe 0b) + Additional information ausfüllen.
+3. Manuelles Review durch das Plugins-Team (FAQ: 1–10 Tage, Ziel 5 Werktage).
+   Danach Freigabe des Slugs (aus `Plugin Name`) und des SVN-Repos
+   `https://plugins.svn.wordpress.org/<slug>/`.
 
 ## 2. Lokales SVN-Checkout
 
