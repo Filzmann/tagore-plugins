@@ -9,8 +9,9 @@ wordpress.org-Konto des Betreibers** — das ist die einzige manuelle Freigabe i
 
 **Track A — Bundle auf eigener Downloadseite (sofort vertriebbar):**
 `build/pub-ready-20261207/bundle/flz-elternsprechtag-bundle-1.2.0.zip`, SHA-256
-`cf6ff8716372a918c274ecf78c6c650eb52385397a54ce3c406c2bf5898bcf58`
-(rebuild vom 2026-12-07 aus den PCP-bereinigten ZIPs; das ältere Bundle unter
+`d85587d5e5202470b54f0db74fbf7b9b53f4cb0bdbdee7aa4cc1177b209ae41b`
+(rebuild vom 2026-12-07 nach dem Rename flz_wpdb_objects → flz_db_objects aus den
+PCP-bereinigten ZIPs; ältere Bundles unter
 `build/pub-ready-20261206/bundle/`, SHA-256 `60bfd933…de33c2`, ist damit überholt —
 es enthielt noch `phpunit.xml.dist` im EST-Ordner).
 Enthält `flz_elternsprechtag` 1.2.0 + `flz_db_objects` 2.1.0 + `flz_ui_components`
@@ -22,11 +23,11 @@ dann EST) — getestet: alle drei aktiv, Seiten `/elternsprechtag/`, `/probeunte
 `/ags/` HTTP 200. Installationshinweis liegt als `README.txt` im Bundle.
 
 **Track B — offizielles Verzeichnis (parallel vorbereiten):**
-Einreichungsreihenfolge: 1) `flz_db_objects` (2.1.0), 2) `flz_ui_components`
-(0.2.1-rc.3), 3) `flz_elternsprechtag` (`v1.2.0`) — danach sind die
-`Requires Plugins`-Header in EST erfüllt. Optional folgen `flz_probeunterricht` (1.1.3),
-`flz_ags` (0.7.8) und `flz_shortcode_redirect` (2.0.0), deren `Requires Plugins` sich
-auf dieselben zwei Infrastruktur-Plugins beziehen. SVN-Commits nur mit dem Betreiberkonto.
+**Beschluss 2026-12-07: alle sechs Plugins einreichen.** Reihenfolge:
+1) `flz_db_objects` (2.1.0), 2) `flz_ui_components` (0.2.1-rc.3) — erst danach sind die
+`Requires Plugins`-Header der Fachplugins im Verzeichnis auflösbar —
+3) `flz_elternsprechtag` (`v1.2.0`), 4) `flz_probeunterricht` (1.1.3), 5) `flz_ags` (0.7.8),
+6) `flz_shortcode_redirect` (2.0.0). SVN-Commits nur mit dem Betreiberkonto.
 
 ## Plugin Check (PCP) — Ergebnisse vom 2026-12-07 (in DDEV, WP 7.1)
 
@@ -56,9 +57,17 @@ erst auf **bereits im Verzeichnis freigegebene** Slugs zeigen — die Einreichun
 (bewusste `$wpdb`-Nutzung mit `prepare()`, siehe `flz_db_objects`), `NonceVerification.Recommended`
 (GET-Lesezugriffe ohne Nonce), `textdomain_mismatch` (Header-Slug mit Bindestrich
 `flz-elternsprechtag`, Code-Textdomain mit Underscore `flz_elternsprechtag` — beides so
-von PCP/PHPCS gefordert), `trademarked_term` bei `flz_db_objects` („wp" im Slug — laut
-PCP-Quellen `Trademarks_Check::TRADEMARK_SLUGS` **erlaubt, nur ein Warning**, keine
-Ablehnung).
+von PCP/PHPCS gefordert).
+
+**Rename 2026-12-07 (beschlossen):** `flz_wpdb_objects` → `flz_db_objects` — Slug,
+Plugin-Name („FLZ DB Objects"), Textdomain, Namespace, Klassen, Konstanten,
+Requires-Plugins-Verweise in den Fachplugins, GitHub-Repo (via API umbenannt, alte URL
+redirectet). Grund: PCP `trademarked_term` („wp" im Slug ist laut PCP-Quellen zwar nur
+ein Warning, das manuelle Review verlangt die Änderung aber zuverlässig, und der Slug
+ist nach Freigabe fest). Nach dem Rename: PCP für `flz_db_objects` **0 ERRORs, 0
+trademark-Warnings** (Gegenprobe nach Rename gelaufen). Keine DB-Migration nötig —
+`flz_db_objects` legt keine eigenen Tabellen an; die Fachplugins behalten ihre Präfixe
+(`flz_est_*`, `flz_ags_*`, …). DDEV-Symlink und aktives Plugin umgestellt, Seiten 200.
 
 Behobene ERROR-Klassen (2026-12-07): fehlende `ABSPATH`-Guards, `strip_tags` statt
 `wp_strip_all_tags`, Translator-Kommentar nicht direkt über `__()`, ternäre Ausdrücke in
@@ -81,7 +90,9 @@ Tags, gepixelte Dotfiles/PHPUnit-Artefakte im Release-ZIP (Builder angepasst,
 - [x] **Abhängigkeiten:** Zwei-Track-Plan beschlossen (siehe oben) — Bundle-ZIP für
   sofortigen Vertrieb auf eigener Seite (DDEV-verifiziert), Verzeichnis-Einreichung der
   Shared-Komponenten parallel vorbereitet.
-- [ ] Plugin-Assets (icon-128/256, banner-772/1544) — optional, aber empfohlen
+- [x] Plugin-Assets vorbereitet: `build/wordpress-org-assets/<slug>/` je Slug
+  (icon-128x128.png, icon-256x256.png, banner-772x250.png, banner-1544x500.png,
+  eigene Grafik ohne Personenbezug/Schul-Logos) — beim SVN-Checkout nach `assets/` kopieren
 - [ ] Guideline-Selfcheck: kein Phoning-home, kein Trialware, kein obfuscated code,
   lesbarer Code, keine externen Requests ohne Opt-in
 

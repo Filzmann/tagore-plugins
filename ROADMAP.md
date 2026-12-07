@@ -160,6 +160,18 @@ den tatsaechlichen Tag v1.2.0 abgestimmt (Warteliste/REST/i18n als 1.3.0-in-Vorb
 markiert). SVN-Einreichung durch das Betreiberkonto steht aus.
    Voraussetzung, kein Releaseurteil.
 
+**Zwischenstand 2026-12-07 (Rename + Plugin Check, abgeschlossen):** `flz_wpdb_objects`
+wurde wegen PCP `trademarked_term` („wp" im Slug) zu **`flz_db_objects`** umbenannt
+(GitHub-Repo via API umbenannt, alle 6 Repos + Workspace-Inventar + DDEV-Symlink
+umgestellt, gate-grün committet/gepusht; keine DB-Migration nötig, da keine eigenen
+Tabellen). PCP danach erneut gegen alle 6 neu gebaute ZIPs (`build/pub-ready-20261207/`)
+in DDEV: `flz_db_objects`, `flz_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs
+und ohne trademark-Warning**, die 3 Fachplugins nur noch mit `plugin_header_invalid_requires_plugins`
+×2 (löst sich durch Einreichungsreihenfolge). Bundle neu: SHA-256 `d85587d5…e41b`.
+wordpress.org-Assets (Icon/Banner je Slug) unter `build/wordpress-org-assets/` vorbereitet.
+Beschluss: **alle 6 Plugins einreichen** (Reihenfolge db_objects → ui_components → EST →
+PU → AGS → shortcode_redirect). Offen: SVN-Einreichung durch das Betreiberkonto.
+
 **Zwischenstand 2026-12-07 (Plugin Check / wordpress.org-Vorbereitung, abgeschlossen):**
 Offizieller Plugin Check (PCP) erstmals in DDEV gegen alle sechs verifizierten ZIPs
 ausgeführt (`ddev wp plugin check <slug> --format=json`); alle ERROR-Findings behoben
