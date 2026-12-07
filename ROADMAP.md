@@ -160,6 +160,20 @@ den tatsaechlichen Tag v1.2.0 abgestimmt (Warteliste/REST/i18n als 1.3.0-in-Vorb
 markiert). SVN-Einreichung durch das Betreiberkonto steht aus.
    Voraussetzung, kein Releaseurteil.
 
+**Zwischenstand 2026-12-07 (Theme flz-tagore aufgeräumt):** Die 5 fremden uncommitteten
+Änderungen wurden mit Freigabe übernommen. Dabei stellte sich heraus, dass das lokale
+Repo eine wurzelfremde Lineage hatte (kein gemeinsamer Merge-Base mit `origin/main`):
+Remote `ff88f1b` enthielt die AGENTS.md/CHANGELOG/LICENSE/screenshot-Änderungen bereits
+(PRs #2–#4), nur `docs/manual-acceptance.md` war lokal zusätzlich erweitert. Lösung ohne
+History-Rewrite: lokale Lineage als Branch `local-lineage-backup` gesichert, `main` auf
+`origin/main` neu aufgesetzt und den Abnahmestand per Cherry-Pick übernommen
+(`99a0f75`, nur noch manual-acceptance.md differs), gepusht (`ff88f1b..99a0f75`).
+Repo sauber, Commit-Gate OK, Release-ZIP `build/pub-ready-20261207/flz-tagore/second/flz-tagore-0.2.1.zip`
+gebaut + doppelt verifiziert, DDEV gegen aktives Theme 0.2.1 geprüft (alle Seiten 200),
+Remote-CI für `ff88f1b` grün. `release_gate` bleibt planmäßig `blocked`: `acceptance=prepared`
+braucht eine unterschriebene Gesamtentscheidung, `release_archive=enforced` grüne Remote-Läufe
+am neuen Commit.
+
 **Zwischenstand 2026-12-07 (Rename + Plugin Check, abgeschlossen):** `flz_wpdb_objects`
 wurde wegen PCP `trademarked_term` („wp" im Slug) zu **`flz_db_objects`** umbenannt
 (GitHub-Repo via API umbenannt, alle 6 Repos + Workspace-Inventar + DDEV-Symlink
