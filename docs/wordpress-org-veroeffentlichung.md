@@ -56,8 +56,45 @@ als ERROR aus (Code-Domain `flz_...` vs. Header `flz-...`) und auch die vendored
 `lib/flz_ui_components/**`-Dateien (eigene Domain). Fix: i18n-Aufrufe und
 `load_plugin_textdomain()` in EST/PU/AGS verwenden jetzt die Bindestrich-Domain
 (`flz-elternsprechtag` etc., Commits 7bdb2a9/a560ec9/27f30c7); die vendored Kopien
-erhalten die Consumer-Textdomain per Sync-Transform. PCP danach: 0 ERRORs **und**
-0 WARNINGs in allen drei Plugins.
+erhalten die Consumer-Textdomain per Sync-Transform. PCP danach (korrekt ausgewertet,
+siehe „Verifizierte Endprüfung“ unten): 0 ERRORs und 0 TextDomainMismatch in allen
+sechs Komponenten; WARNINGs (advisory) verbleiben bewusst (DirectDB mit `prepare()`,
+GET-Lesezugriffe ohne Nonce etc.).
+
+## Verifizierte Endprüfung 2026-12-08 (r2-ZIPs, Hyphen-Slugs wie auf wordpress.org)
+
+PCP erwartet die Textdomain aus dem **Plugin-Slug** (`$result->plugin()->slug()`),
+nicht aus dem Header — lokal heißen die ZIP-Installs daher mit Hyphen-Slug
+(`flz-elternsprechtag/…`) installiert, damit die Messung dem Upload-Scan entspricht.
+Auswertung des echten JSON-Schemas (`FILE: <pfad>`-Blöcke, keine `results`-Map —
+eine frühere Auswertung mit falschem Parser lieferte irreführige Nullen):
+
+| Plugin (Hyphen-Slug) | PCP ERRORs | TextDomainMismatch | WARNINGs (advisory) |
+|---|---|---|---|
+| flz-elternsprechtag 1.2.0 (r2, Commit 0bbf893, ZIP-SHA `c529f4ba…`) | 0 | 0 | 193 |
+| flz-probeunterricht 1.1.3 (r2, Commit 75b1bef, ZIP-SHA `04da1503…`) | 0 | 0 | 148 |
+| flz-ags 0.7.8 (r2, Commit 9371f7b, ZIP-SHA `8128365f…`) | 0 | 0 | 131 |
+| flz-shortcode-redirect 2.0.0 (Commit f54ad43, ZIP-SHA `67cd8370…`, nicht im Store) | 0 | 0 | 1 |
+| flz-db-objects 2.1.0 (nicht im Store) | 0 | 0 | 30 |
+| flz-ui-components 0.2.1-rc.3 (nicht im Store; kanonisch Underscore-Domain) | 26 nur unter Hyphen-Slug, 0 unter eigenem Underscore-Slug | — | 6 |
+
+- **Statischer i18n-Scan** über alle sechs Repos (inkl. vendored `lib/`):
+  `flz_elternsprechtag`, `flz_probeunterricht`, `flz_ags`, `flz_shortcode_redirect`,
+  `flz_db_objects` = **0 Mismatches** (Code-Domain == Header-Domain == Slug mit
+  Bindestrich); `flz_ui_components` kanonisch 22 (Underscore-Domain, wird per
+  Sync-Transform in den vendored Kopien auf die Consumer-Domain umgeschrieben —
+  in den Consumer-Scans oben 0 TextDomainMismatch).
+- **Loader-URL live verifiziert:** unter Hyphen-Slug liefert der Loader
+  `…/plugins/flz-elternsprechtag/lib/flz_ui_components/` (wordpress.org-Install),
+  im DDEV-Symlink-Setup `…/plugins/flz_ags/lib/flz_ui_components/` — beides korrekt.
+- **r2-ZIPs** `build/pub-ready-20261208-r2/<slug>/{first,second}/`: je zwei
+  bytegleiche Bauten, `SHA256SUMS` aktualisiert; Upload-Staging
+  `build/upload-20261208/<hyphen-slug>/trunk/` auf r2-Stand gebracht, UPLOAD.md-Dateien
+  mit neuen SHAs/Commits.
+- **Rollback DDEV:** ZIP-Installs + plugin-check entfernt, Symlinks aus `.flz-bak5`
+  zurück, DB aus `db-clean4-20261208.sql` wiederhergestellt (Backup gelöscht); alle
+  sieben symlinked FLZ-Plugins aktiv (inkl. `flz_ibf_anmeldung`), `/elternsprechtag/`,
+  `/ags/`, `/probeunterricht/` HTTP 200.
 
 ## Beschluss 2026-12-08: flz-shortcode-redirect nicht in den Store
 
@@ -97,9 +134,13 @@ verifiziert, Manifest + SHA-256) und in DDEV abgenommen:
   guarded.
 - **Rollback:** DB-Backup wiederhergestellt, Symlinks zurück, plugin-check
   entfernt; Ausgangszustand aktiv mit allen Seiten 200.
-- **Bekannter Dev-Hinweis:** `plugin_dir_url(__FILE__)` liefert bei Symlink +
+- **Asset-URL des Loaders:** `plugin_dir_url(__FILE__)` liefert bei Symlink +
   Opcache den Host-Realpath; deshalb definiert der generierte `lib/loader.php`
-  `FLZ_UI_COMPONENTS_URL` vorab über `plugins_url('<consumer>/lib/flz_ui_components/')`.
+  `FLZ_UI_COMPONENTS_URL` vorab über `plugins_url( basename( dirname( __DIR__ ) ) .
+  '/lib/flz_ui_components/' )` — der Consumer-Slug wird dynamisch aus dem
+  tatsächlichen Plugin-Verzeichnis gelesen und ist damit sowohl im DDEV-Symlink-Setup
+  (`flz_ags/…`) als auch nach dem wordpress.org-ZIP-Install unter dem Hyphen-Slug
+  (`flz-ags/…`) korrekt (Fixes 0bbf893/75b1bef/9371f7b, Workspace 7edff007).
 
 ## Plugin Check (PCP) — Ergebnisse vom 2026-12-07 (in DDEV, WP 7.1)
 

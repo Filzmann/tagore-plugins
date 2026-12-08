@@ -243,20 +243,29 @@ Provider-Commit 59981e7 (flz_db_objects) bzw. 0c25b27 (flz_ui_components), Consu
 + 51a28597/c76f0b98. readme.txt der drei Fachplugins auf self-contained korrigiert
 (da80e9e/dffb9c9/537acb9). Upload-Scan 2026-12-08 fiel wegen TextDomainMismatch
 (ERROR) durch — Code-Textdomains auf Bindestrich-Slug umgestellt
-(7bdb2a9/a560ec9/27f30c7), vendored lib/ mit Consumer-Textdomain; ZIPs neu gebaut,
-PCP danach 0 ERRORs und 0 WARNINGs in allen drei. Re-Sync nach Provider-Commit durchgeführt (Manifest trägt neue Commits).
-Release-ZIPs neu gebaut und doppelt byte-identisch verifiziert:
-`build/pub-ready-20261208/<slug>/first/` (EST 1.2.0, PU 1.1.3, AGS 0.7.8,
-shortcode_redirect 2.0.0). DDEV-Abnahme 2026-12-08: PCP 0 ERRORs in allen vier
-self-contained Plugins (aus den exakten ZIPs installiert); EST allein aktiv und
-alle drei Fachplugins gemeinsam ohne Infra-Plugins: Seiten 200, vendored Libs
-laden, Asset-URL korrekt (`…/plugins/flz_ags/lib/flz_ui_components/…`, CSS/JS 200);
-alle sechs Plugins gleichzeitig aktiv: kein Fatal. DDEV danach vollständig
-zurückgerollt (DB-Backup, Symlinks, plugin-check entfernt). Fix unterwegs: Asset-URL
-im Loader via `plugins_url('<consumer>/lib/...')` statt `plugin_dir_url(__FILE__)`
-(Symlink+Opcache-Realpath-Problem in DDEV). Offen: SVN-Einreichung der drei
+(7bdb2a9/a560ec9/27f30c7), vendored lib/ mit Consumer-Textdomain; `flz_shortcode_redirect`
+aktiviert denselben Fix (f54ad43). Verifizierte Endprüfung 2026-12-08: PCP
+(plugin-check 2.2.0, ZIPs unter Hyphen-Slugs installiert wie auf wordpress.org,
+JSON-Schema `FILE:`-Blöcke korrekt ausgewertet) — **0 ERRORs und 0
+TextDomainMismatch** in allen sechs; statischer i18n-Scan über alle sechs Repos
+(inkl. `lib/`): 0 Mismatches außer kanonischem `flz_ui_components` (nie submitted).
+Re-Sync nach Provider-Commit durchgeführt (Manifest trägt neue Commits).
+Loader-Fix: Asset-URL dynamisch via `basename( dirname( __DIR__ ) )` statt
+hartkodiertem Underscore-Slug (0bbf893/75b1bef/9371f7b, Workspace 7edff007) —
+sonst 404-Assets nach ZIP-Install unter dem Hyphen-Slug auf wordpress.org;
+live verifiziert in DDEV (Hyphen- und Underscore-Slug).
+Release-ZIPs r2 neu gebaut und doppelt byte-identisch verifiziert:
+`build/pub-ready-20261208-r2/<slug>/first/` (EST 1.2.0 SHA `c529f4ba…` Commit 0bbf893,
+PU 1.1.3 SHA `04da1503…` Commit 75b1bef, AGS 0.7.8 SHA `8128365f…` Commit 9371f7b).
+DDEV-Abnahme 2026-12-08: PCP 0 ERRORs in allen sechs (aus den exakten ZIPs installiert);
+EST allein aktiv und alle drei Fachplugins gemeinsam ohne Infra-Plugins: Seiten 200,
+vendored Libs laden, Asset-URL korrekt; alle sechs gleichzeitig aktiv: kein Fatal.
+DDEV danach vollständig zurückgerollt (DB `db-clean4-20261208.sql` importiert,
+Symlinks aus `.flz-bak5` zurück, plugin-check + ZIP-Ordner entfernt; alle sieben
+symlinked FLZ-Plugins aktiv, Seiten 200). Offen: SVN-Einreichung der drei
 Fachplugins durch das Betreiberkonto (Reihenfolge EST → PU → AGS, ZIPs aus
-`build/pub-ready-20261208/<slug>/first/`); `flz_shortcode_redirect` wird nicht
+`build/pub-ready-20261208-r2/<slug>/first/`, Staging
+`build/upload-20261208/<hyphen-slug>/`); `flz_shortcode_redirect` wird nicht
 eingereicht (Beschluss 2026-12-08), optional Reply auf die Ablehnungsmail.
 
 ## Reihenfolge und Abhängigkeiten
