@@ -110,14 +110,14 @@ build_lib_tree() {
 	fi
 }
 
-# write_loader <out_root>: Generiert lib/loader.php (identisch für alle Consumer).
+# write_loader <consumer> <out_root>: Generiert lib/loader.php für genau einen Consumer.
 write_loader() {
-	local out_root="$1"
+	local consumer="$1" out_root="$2"
 	mkdir -p "$out_root/lib"
-	cat > "$out_root/lib/loader.php" <<'PHP'
+	cat > "$out_root/lib/loader.php" <<PHP
 <?php
 /**
- * Vendored Shared-Libraries dieses Fachplugins.
+ * Vendored Shared-Libraries dieses Fachplugins ($consumer).
  *
  * Lädt flz_db_objects und flz_ui_components aus lib/, sofern nicht bereits eine
  * andere Kopie aktiv ist (Standalone-Plugin oder anderes Fachplugin). Die
@@ -136,6 +136,12 @@ if ( ! defined( 'FLZ_DB_OBJECTS_VERSION' ) ) {
 
 if ( ! defined( 'FLZ_UI_COMPONENTS_VERSION' ) ) {
 	define( 'FLZ_UI_COMPONENTS_EMBEDDED', true );
+	// Asset-URL vorab definieren: plugins_url() mit Consumer-Slug statt
+	// plugin_dir_url(__FILE__) im Lib-Hauptfile — so bleibt die URL auch bei
+	// Symlink + Opcache (DDEV-Dev) korrekt, wo __FILE__ auf den Realpath zeigt.
+	if ( ! defined( 'FLZ_UI_COMPONENTS_URL' ) ) {
+		define( 'FLZ_UI_COMPONENTS_URL', plugins_url( '$consumer/lib/flz_ui_components/' ) );
+	}
 	require_once __DIR__ . '/flz_ui_components/flz_ui_components.php';
 }
 PHP
@@ -168,7 +174,7 @@ build_consumer_tree() {
 	for lib_slug in "${libs[@]}"; do
 		build_lib_tree "$lib_slug" "$out_root"
 	done
-	write_loader "$out_root"
+	write_loader "$consumer" "$out_root"
 	write_manifest "$out_root"
 }
 
