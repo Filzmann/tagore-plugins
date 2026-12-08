@@ -79,9 +79,14 @@ lib_version() {
 		"$workspace/repositories/$lib_slug/$lib_slug.php" | head -n 1
 }
 
-# build_lib_tree <lib_slug> <out_root>: Baut lib/<lib_slug>/ im Zielbaum auf.
+# build_lib_tree <lib_slug> <consumer> <out_root>: Baut lib/<lib_slug>/ im Zielbaum auf.
+# Neben dem Plugin-Header wird die Textdomain der Lib auf die Consumer-Textdomain
+# umgeschrieben, damit der wordpress.org-Scan (TextDomainMismatch) im Fachplugin-ZIP
+# nicht anschlaegt. Kanonisch bleibt die Lib-Textdomain im Provider-Repo.
 build_lib_tree() {
-	local lib_slug="$1" out_root="$2"
+	local lib_slug="$1" consumer="$2" out_root="$3"
+	local consumer_domain
+	consumer_domain="${consumer//_/-}"
 	local lib_repo="$workspace/repositories/$lib_slug"
 	[[ -d "$lib_repo" ]] || fail "Lib-Repository fehlt: repositories/$lib_slug"
 	local commit version notice
@@ -108,6 +113,10 @@ build_lib_tree() {
 			cp "$lib_repo/$rel" "$target/$rel"
 		done < <(cd "$lib_repo" && find includes assets -type f | LC_ALL=C sort)
 	fi
+	# Textdomain der vendored Kopie auf die Consumer-Domain umschreiben (nur
+	# einfache Anfuehrungszeichen; Funktions-/Konstanten-Namen bleiben stehen).
+	find "$target" -type f -name '*.php' -print0 \
+		| xargs -0 -r sed -i "s/'${lib_slug}'/'${consumer_domain}'/g"
 }
 
 # write_loader <consumer> <out_root>: Generiert lib/loader.php für genau einen Consumer.
@@ -172,7 +181,7 @@ build_consumer_tree() {
 	rm -rf "$out_root/lib"
 	local lib_slug
 	for lib_slug in "${libs[@]}"; do
-		build_lib_tree "$lib_slug" "$out_root"
+		build_lib_tree "$lib_slug" "$consumer" "$out_root"
 	done
 	write_loader "$consumer" "$out_root"
 	write_manifest "$out_root"

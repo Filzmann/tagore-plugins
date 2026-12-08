@@ -241,7 +241,10 @@ dann SVN-Einreichung durch das Betreiberkonto.
 Provider-Commit 59981e7 (flz_db_objects) bzw. 0c25b27 (flz_ui_components), Consumer
 20363ae/0442298/7ba7274/da80e9e (EST), 5d990fd/a323ea6/5df8e13/dffb9c9 (PU), 25c860e/85339c2/294fbd7/537acb9 (AGS), Workspace 95ad0b85
 + 51a28597/c76f0b98. readme.txt der drei Fachplugins auf self-contained korrigiert
-(da80e9e/dffb9c9/537acb9), ZIPs neu gebaut und erneut verifiziert (PCP 0 ERRORs). Re-Sync nach Provider-Commit durchgeführt (Manifest trägt neue Commits).
+(da80e9e/dffb9c9/537acb9). Upload-Scan 2026-12-08 fiel wegen TextDomainMismatch
+(ERROR) durch — Code-Textdomains auf Bindestrich-Slug umgestellt
+(7bdb2a9/a560ec9/27f30c7), vendored lib/ mit Consumer-Textdomain; ZIPs neu gebaut,
+PCP danach 0 ERRORs und 0 WARNINGs in allen drei. Re-Sync nach Provider-Commit durchgeführt (Manifest trägt neue Commits).
 Release-ZIPs neu gebaut und doppelt byte-identisch verifiziert:
 `build/pub-ready-20261208/<slug>/first/` (EST 1.2.0, PU 1.1.3, AGS 0.7.8,
 shortcode_redirect 2.0.0). DDEV-Abnahme 2026-12-08: PCP 0 ERRORs in allen vier

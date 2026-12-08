@@ -49,6 +49,16 @@ Fachplugins (siehe „Ablehnung 2026-12-07“ oben): `flz_elternsprechtag`
 Ein-Review-Regel sequentiell. `flz_shortcode_redirect` wird nicht eingereicht
 (Beschluss 2026-12-08). SVN-Commits nur mit dem Betreiberkonto.
 
+## Upload-Scan 2026-12-08: TextDomainMismatch als ERROR — behoben
+
+Der automatisierte Scan beim ZIP-Upload wies `WordPress.WP.I18n.TextDomainMismatch`
+als ERROR aus (Code-Domain `flz_...` vs. Header `flz-...`) und auch die vendored
+`lib/flz_ui_components/**`-Dateien (eigene Domain). Fix: i18n-Aufrufe und
+`load_plugin_textdomain()` in EST/PU/AGS verwenden jetzt die Bindestrich-Domain
+(`flz-elternsprechtag` etc., Commits 7bdb2a9/a560ec9/27f30c7); die vendored Kopien
+erhalten die Consumer-Textdomain per Sync-Transform. PCP danach: 0 ERRORs **und**
+0 WARNINGs in allen drei Plugins.
+
 ## Beschluss 2026-12-08: flz-shortcode-redirect nicht in den Store
 
 `flz_shortcode_redirect` (2.0.0) ist PCP-clean (0 ERRORs, 2026-12-08) und bleibt
