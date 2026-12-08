@@ -6,3 +6,4 @@ repositories/flz_elternsprechtag	plugin	flz_elternsprechtag	plugins/flz_elternsp
 repositories/flz_probeunterricht	plugin	flz_probeunterricht	plugins/flz_probeunterricht
 repositories/flz_ags	plugin	flz_ags	plugins/flz_ags
 repositories/flz-tagore	theme	flz-tagore	themes/flz-tagore
+repositories/flz_ibf_anmeldung	plugin	flz_ibf_anmeldung	plugins/flz_ibf_anmeldung

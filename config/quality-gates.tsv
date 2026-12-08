@@ -6,3 +6,4 @@ flz_elternsprechtag	5	enforced	enforced	85	11.35	enforced	n/a	n/a	not-applicable
 flz_probeunterricht	5	enforced	enforced	85	8.16	enforced	n/a	n/a	not-applicable	accepted	enforced	ready
 flz_ags	5	enforced	enforced	85	16.47	enforced	85	41.46	enforced	accepted	enforced	ready
 flz-tagore	2	enforced	enforced	85	7.87	enforced	85	92.24	enforced	prepared	configured	blocked
+flz_ibf_anmeldung	0	transition	pending	85	pending	baseline-pending	85	pending	baseline-pending	prepared	configured	blocked

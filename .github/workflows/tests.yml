@@ -77,6 +77,12 @@ jobs:
           repository: Filzmann/flz-tagore
           ref: ${{ steps.component-refs.outputs['flz-tagore'] }}
           path: workspace/repositories/flz-tagore
+      - name: flz_ibf_anmeldung auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_ibf_anmeldung
+          ref: ${{ steps.component-refs.outputs.flz_ibf_anmeldung }}
+          path: workspace/repositories/flz_ibf_anmeldung
       - name: PHP einrichten
         uses: shivammathur/setup-php@v2
         with:
@@ -92,6 +98,7 @@ jobs:
       - name: Gesperrte Entwicklungsabhängigkeiten installieren
         run: |
           for repository in workspace/repositories/flz_*; do
+            [[ -f "$repository/composer.json" ]] || continue
             composer install --working-dir="$repository" --no-interaction --no-progress --prefer-dist
           done
           composer install --working-dir=workspace/tests/coverage --no-interaction --no-progress --prefer-dist
