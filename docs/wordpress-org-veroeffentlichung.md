@@ -17,9 +17,11 @@ und werden per `scripts/sync-vendored-libs` als vendored Kopien in die
 wenn nicht bereits eine andere Kopie aktiv ist (Doppel-Include guarded, siehe
 `tests/double-include-smoke.php` je Komponente, Drift-Check
 `tests/check-vendored-libs-sync.sh`). Die `Requires Plugins`-Header und
-readme-Einträge wurden entfernt. **Track B reduziert sich damit auf die vier
-self-contained Plugins** `flz_elternsprechtag`, `flz_probeunterricht`,
-`flz_ags`, `flz_shortcode_redirect`. Track A (Bundle-ZIP auf eigener Seite)
+readme-Einträge wurden entfernt. **Track B reduziert sich damit auf die drei
+self-contained Fachplugins** `flz_elternsprechtag`, `flz_probeunterricht`,
+`flz_ags`. **`flz_shortcode_redirect` wird per Beschluss 2026-12-08 nicht in
+den Store gebracht** (PCP-clean, aber Vertrieb nur über die eigene Seite;
+siehe Abschnitt „Beschluss 2026-12-08“). Track A (Bundle-ZIP auf eigener Seite)
 bleibt als optionaler Vertriebsweg bestehen, ist aber nicht mehr zwingend
 nötig. Release-ZIPs müssen nach dem Vendoring neu gebaut werden (enthalten
 `lib/`, Header entfernt) und per PCP erneut geprüft werden.
@@ -41,11 +43,20 @@ fehl), daher manuelle Installation: ZIP entpacken, die drei Ordner nach
 dann EST) — getestet: alle drei aktiv, Seiten `/elternsprechtag/`, `/probeunterricht/`,
 `/ags/` HTTP 200. Installationshinweis liegt als `README.txt` im Bundle.
 
-**Track B — offizielles Verzeichnis:** nur noch die vier self-contained
+**Track B — offizielles Verzeichnis:** nur noch die drei self-contained
 Fachplugins (siehe „Ablehnung 2026-12-07“ oben): `flz_elternsprechtag`
-(v1.2.0), `flz_probeunterricht` (1.1.3), `flz_ags` (0.7.8),
-`flz_shortcode_redirect` (2.0.0) — wegen der Ein-Review-Regel sequentiell.
-SVN-Commits nur mit dem Betreiberkonto.
+(v1.2.0), `flz_probeunterricht` (1.1.3), `flz_ags` (0.7.8) — wegen der
+Ein-Review-Regel sequentiell. `flz_shortcode_redirect` wird nicht eingereicht
+(Beschluss 2026-12-08). SVN-Commits nur mit dem Betreiberkonto.
+
+## Beschluss 2026-12-08: flz-shortcode-redirect nicht in den Store
+
+`flz_shortcode_redirect` (2.0.0) ist PCP-clean (0 ERRORs, 2026-12-08) und bleibt
+voll funktionsfähig, wird aber **nicht ins wordpress.org-Verzeichnis
+eingereicht** — Vertrieb ausschließlich über die eigene Downloadseite (Track A)
+bzw. als Bestandteil der Fachplugin-ZIPs. Einreichungspfad und Upload-Staging
+entsprechend angepasst (nur noch EST, PU, AGS); das Release-Gate der Komponente
+bleibt `blocked`.
 
 ## PCP + DDEV-Abnahme nach dem Vendoring (2026-12-08, WP 7.1 in DDEV)
 
@@ -57,7 +68,9 @@ verifiziert, Manifest + SHA-256) und in DDEV abgenommen:
   installiert aus den exakten ZIPs): **0 ERRORs** in `flz_elternsprechtag`,
   `flz_probeunterricht`, `flz_ags`, `flz_shortcode_redirect` — die bisherigen
   `plugin_header_invalid_requires_plugins`-Fehler sind durch das Entfernen der
-  `Requires Plugins`-Header verschwunden.
+  `Requires Plugins`-Header verschwunden. (Eingereicht werden nur EST, PU, AGS —
+  `flz_shortcode_redirect` bleibt PCP-clean, geht aber nicht in den Store,
+  Beschluss 2026-12-08.)
 - **ZIP-Inhalt:** genau eine Wurzel, 38 `lib/`-Dateien gepackt, kein
   `Requires Plugins`, nur das Hauptfile trägt `Plugin Name:`; vendored Main
   Files tragen nur den Vendored-Hinweis mit Quell-Commit.
@@ -179,11 +192,11 @@ eingereicht — Ablehnung 2026-12-07):**
    `build/pub-ready-20261208/flz_elternsprechtag/first/flz_elternsprechtag-1.2.0.zip`
    (self-contained inkl. vendored `lib/`, kein Requires-Plugins-Header; Manifest
    + SHA-256 liegen daneben), Slug `flz-elternsprechtag`, Commit `0442298`.
-2. Dann `flz_probeunterricht-1.1.3.zip`, `flz_ags-0.7.8.zip`,
-   `flz_shortcode_redirect-2.0.0.zip` (jeweils `first/`-ZIP aus
-   `build/pub-ready-20261208/`).
+2. Dann `flz_probeunterricht-1.1.3.zip`, `flz_ags-0.7.8.zip`
+   (jeweils `first/`-ZIP aus `build/pub-ready-20261208/`).
    `flz_db_objects` (Slug `flz-db-objects`, eingereicht 2026-12-07) wurde
-   **abgelehnt**; `flz_ui_components` wird nicht eingereicht.
+   **abgelehnt**; `flz_ui_components` und `flz_shortcode_redirect` werden
+   nicht eingereicht (Beschlüsse 2026-12-07 bzw. 2026-12-08).
 
 **Wichtig — Slug-Format:** wordpress.org-Slugs werden aus dem Plugin-Namen abgeleitet
 und verwenden **Bindestriche, nie Unterstriche** („FLZ Elternsprechtag" →

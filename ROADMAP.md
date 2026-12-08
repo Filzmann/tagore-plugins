@@ -101,7 +101,8 @@ Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
 `flz_elternsprechtag` zuerst, dann `flz_ags` (nach Generalisierung),
 `flz_probeunterricht` nur als Bundle/Nische. Die gemeinsame Infrastruktur
 (`flz_db_objects`, `flz_ui_components`, `flz_shortcode_redirect`) und das Theme
-`flz-tagore` werden nicht separat vertrieben.
+`flz-tagore` werden nicht separat vertrieben; `flz_shortcode_redirect` wird
+außerdem nicht ins wordpress.org-Verzeichnis eingereicht (Beschluss 2026-12-08).
 
 1. **Saubere Repositories herstellen (Voraussetzung für `--release`):** Das
    Release-Gate verlangt einen sauberen Workspace inklusive untracked Dateien sowie
@@ -230,7 +231,7 @@ und `FLZ_*_EMBEDDED`; Asset-URL der UI-Lib über `plugin_dir_url(__FILE__)`).
 `dependency-contract-smoke`, Workspace-Drift-Check
 `tests/check-vendored-libs-sync.sh` in `scripts/check-fast`, Release-Contract um
 lib/-Packaging und Header-Regel ergänzt. Verzeichnis-Track reduziert sich auf
-die vier self-contained Plugins (EST → PU → AGS → shortcode_redirect); ZIPs
+die self-contained Fachplugins (EST → PU → AGS); ZIPs
 müssen nach dem Vendoring neu gebaut und PCP-geprüft werden. Offen: Rebuild +
 PCP + DDEV-Abnahme (Fachplugin allein aktiv, alle drei Fachplugins gemeinsam),
 dann SVN-Einreichung durch das Betreiberkonto.
@@ -249,9 +250,10 @@ laden, Asset-URL korrekt (`…/plugins/flz_ags/lib/flz_ui_components/…`, CSS/J
 alle sechs Plugins gleichzeitig aktiv: kein Fatal. DDEV danach vollständig
 zurückgerollt (DB-Backup, Symlinks, plugin-check entfernt). Fix unterwegs: Asset-URL
 im Loader via `plugins_url('<consumer>/lib/...')` statt `plugin_dir_url(__FILE__)`
-(Symlink+Opcache-Realpath-Problem in DDEV). Offen: SVN-Einreichung der vier Plugins
-durch das Betreiberkonto (Reihenfolge EST → PU → AGS → shortcode_redirect, ZIPs aus
-`build/pub-ready-20261208/<slug>/first/`), optional Reply auf die Ablehnungsmail.
+(Symlink+Opcache-Realpath-Problem in DDEV). Offen: SVN-Einreichung der drei
+Fachplugins durch das Betreiberkonto (Reihenfolge EST → PU → AGS, ZIPs aus
+`build/pub-ready-20261208/<slug>/first/`); `flz_shortcode_redirect` wird nicht
+eingereicht (Beschluss 2026-12-08), optional Reply auf die Ablehnungsmail.
 
 ## Reihenfolge und Abhängigkeiten
 
