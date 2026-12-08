@@ -35,9 +35,20 @@ printf '%s\n' 'nicht paketieren' > "$fixture/vendor/dev.php"
 printf '%s\n' 'nicht paketieren' > "$fixture/.aws/config"
 printf '%s\n' 'nicht paketieren' > "$fixture/.github/workflow.yml"
 printf '%s\n' 'nicht paketieren' > "$fixture/AGENTS.md"
+mkdir -p "$fixture/lib/flz_db_objects"
+cat > "$fixture/lib/flz_db_objects/flz_db_objects.php" <<'PHP'
+<?php
+/* Vendored copy of flz_db_objects 2.1.0 — canonical source: repositories/flz_db_objects; do not edit here. */
+
+defined( 'ABSPATH' ) || exit;
+PHP
+cat > "$fixture/lib/loader.php" <<'PHP'
+<?php
+defined( 'ABSPATH' ) || exit;
+PHP
 
 git -C "$fixture" init -q
-git -C "$fixture" add AGENTS.md CHANGELOG.md LICENSE README.md .aws .github docs includes tests vendor readme.txt "$slug.php"
+git -C "$fixture" add AGENTS.md CHANGELOG.md LICENSE README.md .aws .github docs includes lib tests vendor readme.txt "$slug.php"
 git -C "$fixture" -c user.name='Tagore Test' -c user.email='test@example.invalid' \
 	commit -q -m 'fixture'
 
@@ -57,9 +68,22 @@ for required in \
 	"$slug/LICENSE" \
 	"$slug/CHANGELOG.md" \
 	"$slug/docs/manual-acceptance.md" \
-	"$slug/readme.txt"; do
+	"$slug/readme.txt" \
+	"$slug/lib/loader.php" \
+	"$slug/lib/flz_db_objects/flz_db_objects.php"; do
 	unzip -Z1 "$archive" | grep -Fxq "$required" || fail "Pflichtinhalt fehlt im ZIP: $required"
 done
+# Vendored Shared-Libs duerfen kein zweites Plugin-Header tragen.
+while IFS= read -r entry; do
+	case "$entry" in
+		"$slug/$slug.php") continue ;;
+		*.php)
+			if unzip -p "$archive" "$entry" | grep -q 'Plugin Name:'; then
+				fail "Paketierte Datei traegt zusaetzlichen Plugin-Header: $entry"
+			fi
+			;;
+	esac
+done < <(unzip -Z1 "$archive")
 if unzip -Z1 "$archive" | grep -Eq '(^|/)(\.aws|\.git|\.github|\.agents|\.codex|tests|vendor|node_modules|scripts)(/|$)|AGENTS[.]md$'; then
 	fail 'Release-ZIP enthält Entwicklungs- oder Agentendateien.'
 fi

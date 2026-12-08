@@ -46,6 +46,8 @@ required=(
 	"tests/check-release-contract.sh"
 	"tests/check-agent-routing-contract.sh"
 	"tests/check-security-baseline-contract.sh"
+	"tests/check-vendored-libs-sync.sh"
+	"scripts/sync-vendored-libs"
 	".codex/config.toml"
 	".codex/agents/explorer.toml"
 	".codex/agents/reviewer.toml"

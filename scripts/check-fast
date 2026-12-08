@@ -51,6 +51,10 @@ echo "=== Release artifact contract ==="
 bash tests/check-release-contract.sh
 
 echo
+echo "=== Vendored shared libs sync ==="
+bash tests/check-vendored-libs-sync.sh
+
+echo
 echo "=== Component repositories ==="
 while IFS=$'\t' read -r path kind slug _runtime_link <&3; do
 	[[ "$path" == "path" ]] && continue

@@ -5,6 +5,25 @@ PCP-geprüfte Release-ZIPs aller sechs Komponenten liegen unter `build/pub-ready
 (siehe Abschnitt „Plugin Check (PCP)“). Der SVN-Commit selbst erfolgt **nur mit dem
 wordpress.org-Konto des Betreibers** — das ist die einzige manuelle Freigabe in dieser Kette.
 
+## Ablehnung 2026-12-07 und Vendoring-Beschluss (aktuell maßgeblich)
+
+`flz_db_objects` wurde am 2026-12-07 vom Plugin-Directory-Team **abgelehnt**
+(„we no longer accept frameworks, boilerplates, and libraries as stand-alone
+plugins“ — Slug `flz-db-objects`). `flz_ui_components` fällt unter dieselbe
+Regel; eine Einreichung erübrigt sich. **Beschluss:** Die beiden
+Shared-Libraries werden nicht ins Verzeichnis eingereicht. Sie sind dual-use
+und werden per `scripts/sync-vendored-libs` als vendored Kopien in die
+`lib/`-Verzeichnisse der Fachplugins gepackt; `lib/loader.php` lädt sie nur,
+wenn nicht bereits eine andere Kopie aktiv ist (Doppel-Include guarded, siehe
+`tests/double-include-smoke.php` je Komponente, Drift-Check
+`tests/check-vendored-libs-sync.sh`). Die `Requires Plugins`-Header und
+readme-Einträge wurden entfernt. **Track B reduziert sich damit auf die vier
+self-contained Plugins** `flz_elternsprechtag`, `flz_probeunterricht`,
+`flz_ags`, `flz_shortcode_redirect`. Track A (Bundle-ZIP auf eigener Seite)
+bleibt als optionaler Vertriebsweg bestehen, ist aber nicht mehr zwingend
+nötig. Release-ZIPs müssen nach dem Vendoring neu gebaut werden (enthalten
+`lib/`, Header entfernt) und per PCP erneut geprüft werden.
+
 ## Zwei-Track-Plan (beschlossen am 2026-12-07: „beides parallel")
 
 **Track A — Bundle auf eigener Downloadseite (sofort vertriebbar):**
@@ -22,12 +41,11 @@ fehl), daher manuelle Installation: ZIP entpacken, die drei Ordner nach
 dann EST) — getestet: alle drei aktiv, Seiten `/elternsprechtag/`, `/probeunterricht/`,
 `/ags/` HTTP 200. Installationshinweis liegt als `README.txt` im Bundle.
 
-**Track B — offizielles Verzeichnis (parallel vorbereiten):**
-**Beschluss 2026-12-07: alle sechs Plugins einreichen.** Reihenfolge:
-1) `flz_db_objects` (2.1.0), 2) `flz_ui_components` (0.2.1-rc.3) — erst danach sind die
-`Requires Plugins`-Header der Fachplugins im Verzeichnis auflösbar —
-3) `flz_elternsprechtag` (`v1.2.0`), 4) `flz_probeunterricht` (1.1.3), 5) `flz_ags` (0.7.8),
-6) `flz_shortcode_redirect` (2.0.0). SVN-Commits nur mit dem Betreiberkonto.
+**Track B — offizielles Verzeichnis:** nur noch die vier self-contained
+Fachplugins (siehe „Ablehnung 2026-12-07“ oben): `flz_elternsprechtag`
+(v1.2.0), `flz_probeunterricht` (1.1.3), `flz_ags` (0.7.8),
+`flz_shortcode_redirect` (2.0.0) — wegen der Ein-Review-Regel sequentiell.
+SVN-Commits nur mit dem Betreiberkonto.
 
 ## Plugin Check (PCP) — Ergebnisse vom 2026-12-07 (in DDEV, WP 7.1)
 
@@ -51,9 +69,11 @@ Ergebnis nach den Fixes (nur noch ERRORs, WARNINGs sind advisory):
 | flz_probeunterricht | 1.1.3 | 2 | `plugin_header_invalid_requires_plugins` ×2 |
 | flz_ags | 0.7.8 | 2 | `plugin_header_invalid_requires_plugins` ×2 |
 
-Die verbleibenden ERRORs in den drei Fachplugins sind erwartet: `Requires Plugins` darf
-erst auf **bereits im Verzeichnis freigegebene** Slugs zeigen — die Einreichungsreihenfolge
-(oben) löst das. PCP-WARNINGs, die bewusst in Kauf genommen werden: `DirectDB`/`DirectQuery`
+Die `plugin_header_invalid_requires_plugins`-ERRORs in den drei Fachplugins waren der
+Stand vor dem Vendoring-Beschluss (2026-12-07, Ablehnung der Shared-Libraries): Die
+`Requires Plugins`-Header wurden inzwischen entfernt und die Shared-Libraries als
+vendored Kopien in `lib/` gepackt — nach dem Rebuild der ZIPs ist PCP dort ERROR-frei.
+PCP-WARNINGs, die bewusst in Kauf genommen werden: `DirectDB`/`DirectQuery`
 (bewusste `$wpdb`-Nutzung mit `prepare()`, siehe `flz_db_objects`), `NonceVerification.Recommended`
 (GET-Lesezugriffe ohne Nonce), `textdomain_mismatch` (Header-Slug mit Bindestrich
 `flz-elternsprechtag`, Code-Textdomain mit Underscore `flz_elternsprechtag` — beides so
@@ -81,15 +101,17 @@ Tags, gepixelte Dotfiles/PHPUnit-Artefakte im Release-ZIP (Builder angepasst,
 - [x] GPL-2.0-or-later-Lizenz im Plugin-Header und `LICENSE`-Datei im ZIP
 - [x] Release-ZIP reproduzierbar gebaut und doppelt bytegleich verifiziert
   (`build/pub-ready-20261207/…`, Manifest + `SHA256SUMS`)
-- [x] `readme.txt` im Verzeichnisformat vorhanden (englisch, alle sechs Repos;
-  `repositories/flz_elternsprechtag/readme.txt`: Stable tag 1.2.0, Requires at least 6.5,
-  Requires PHP 8.1, Tested up to 7.1, Requires Plugins)
-- [x] **Plugin Check (PCP) gelaufen und ERROR-frei** (außer `Requires Plugins` in den
-  Fachplugins — siehe Abschnitt oben), 2026-12-07 in DDEV
+- [x] `readme.txt` im Verzeichnisformat vorhanden (englisch, alle Repos der vier
+  self-contained Plugins; `repositories/flz_elternsprechtag/readme.txt`: Stable tag
+  1.2.0, Requires at least 6.5, Requires PHP 8.1, Tested up to 7.1 — kein
+  Requires Plugins mehr seit dem Vendoring-Beschluss 2026-12-07)
+- [x] **Plugin Check (PCP) gelaufen**, 2026-12-07 in DDEV — nach dem Vendoring-Rebuild
+  müssen die ZIPs erneut PCP-geprüft werden (erwartet: 0 ERRORs in allen vier Plugins)
 - [x] Automatisierte DDEV-Abnahme gegen das exakte ZIP (siehe `docs/manual-acceptance.md`, 2026-12-07)
-- [x] **Abhängigkeiten:** Zwei-Track-Plan beschlossen (siehe oben) — Bundle-ZIP für
-  sofortigen Vertrieb auf eigener Seite (DDEV-verifiziert), Verzeichnis-Einreichung der
-  Shared-Komponenten parallel vorbereitet.
+- [x] **Abhängigkeiten self-contained (beschlossen 2026-12-07):** vendored Kopien der
+  Shared-Libraries in `lib/` jedes Fachplugins, `Requires Plugins` entfernt; die
+  Shared-Plugins werden nicht ins Verzeichnis eingereicht (Ablehnung). Bundle-ZIP auf
+  eigener Seite bleibt als optionaler Vertriebsweg.
 - [x] Plugin-Assets vorbereitet: `build/wordpress-org-assets/<slug>/` je Slug
   (icon-128x128.png, icon-256x256.png, banner-772x250.png, banner-1544x500.png,
   eigene Grafik ohne Personenbezug/Schul-Logos) — beim SVN-Checkout nach `assets/` kopieren
@@ -119,31 +141,28 @@ submitting another."* — alle 6 werden also **sequentiell** eingereicht, jeweil
 Freigabe des vorherigen. Review laut FAQ 1–10 Tage (Ziel 5 Werktage); Stand 2026-12-07:
 73 Plugins in der Erst-Review-Warteschlange.
 
-**Reihenfolge (Abhängigkeiten zuerst, sequentiell wegen Ein-Review-Regel):**
+**Reihenfolge (sequentiell wegen Ein-Review-Regel; Shared-Libraries werden nicht
+eingereicht — Ablehnung 2026-12-07):**
 
-1. **FLZ DB Objects** — **eingereicht am 2026-12-07** mit
-   `build/pub-ready-20261207/flz_db_objects/second/flz_db_objects-2.1.0.zip`;
-   zugewiesener Slug `flz-db-objects` (vor Reviewbeginn einmal änderbar via „change");
-   Status „Awaiting Review"; Review-E-Mail geht an die Konto-Adresse mit Betreff
-   „[WordPress Plugin Directory] Review in Progress: FLZ DB Objects“.
-   PCP lokal: 0 ERRORs, keine Requires-Plugins.
-2. **FLZ UI Components** — erst nach Freigabe von 1: ZIP
-   `build/pub-ready-20261207/flz_ui_components/second/flz_ui_components-0.2.1-rc.3.zip`,
-   Slug `flz-ui-components`. PCP: 0 ERRORs.
-3. **FLZ Elternsprechtag** — erst nach Freigabe von 1+2 (damit
-   `Requires Plugins: flz-db-objects, flz-ui-components` auflösbar): ZIP
-   `build/pub-ready-20261207/flz_elternsprechtag/second/flz_elternsprechtag-1.2.0.zip`,
-   Slug `flz-elternsprechtag`, Tag `v1.2.0`, release_gate=ready.
-4. Dann `flz_probeunterricht-1.1.3.zip`, `flz_ags-0.7.8.zip`,
-   `flz_shortcode_redirect-2.0.0.zip` (jeweils `second/`-ZIP aus `build/pub-ready-20261207/`).
+1. **FLZ Elternsprechtag** — ZIP
+   `build/pub-ready-20261207/flz_elternsprechtag/second/flz_elternsprechtag-1.2.0.zip`
+   (self-contained inkl. vendored `lib/`, kein Requires-Plugins-Header), Slug
+   `flz-elternsprechtag`, Tag `v1.2.0`, release_gate=ready. **Hinweis:** Alle
+   ZIPs müssen nach dem Vendoring neu gebaut und per PCP erneut geprüft werden.
+2. Dann `flz_probeunterricht-1.1.3.zip`, `flz_ags-0.7.8.zip`,
+   `flz_shortcode_redirect-2.0.0.zip` (jeweils `second/`-ZIP aus
+   `build/pub-ready-20261207/`, ebenfalls nach dem Vendoring neu gebaut).
+   `flz_db_objects` (Slug `flz-db-objects`, eingereicht 2026-12-07) wurde
+   **abgelehnt**; `flz_ui_components` wird nicht eingereicht.
 
 **Wichtig — Slug-Format:** wordpress.org-Slugs werden aus dem Plugin-Namen abgeleitet
-und verwenden **Bindestriche, nie Unterstriche** („FLZ DB Objects" → `flz-db-objects`).
-Der `Requires Plugins`-Header muss exakt diese Verzeichnis-Slugs referenzieren —
-die Header in EST/PU/AGS wurden deshalb am 2026-12-07 auf
-`Requires Plugins: flz-db-objects, flz-ui-components` korrigiert (zuvor Underscore,
-wäre nach Freigabe nicht auflösbar gewesen). Lokale Verzeichnisnamen bleiben
-`flz_db_objects` (Underscore) — das ist nur lokal relevant; im Verzeichnis zählt der Slug.
+und verwenden **Bindestriche, nie Unterstriche** („FLZ Elternsprechtag" →
+`flz-elternsprechtag`). Lokale Verzeichnisnamen bleiben `flz_elternsprechtag`
+(Underscore) — das ist nur lokal relevant; im Verzeichnis zählt der Slug. Ein
+`Requires Plugins`-Header wird nicht mehr verwendet: Die Shared-Libraries
+`flz_db_objects`/`flz_ui_components` werden nicht ins Verzeichnis eingereicht
+(Ablehnung 2026-12-07) und sind als vendored Kopien in `lib/` jedes Fachplugins
+enthalten.
 
 Beim Einreichen im Formular (https://wordpress.org/plugins/developers/add/, eingeloggt):
 **genau das verifizierte Release-ZIP hochladen** —
@@ -211,11 +230,12 @@ aus dem Tag erzeugt.
 
 ## 6. Besonderheiten unseres Falls
 
-- **Requires Plugins:** `flz_db_objects` und `flz_ui_components` müssen zuerst selbst
-  eingereicht und freigegeben werden (eigene Slugs, eigene Reviews) — oder wir liefern
-  ein Bundle-ZIP auf eigener Seite und nehmen den Header raus. Empfehlung: Bundle-Seite
-  zuerst (schneller), Verzeichnis-Einreichung der Shared-Komponenten parallel vorbereiten,
-  aber nicht separat bewerben.
+- **Shared-Libraries (vendored):** `flz_db_objects` und `flz_ui_components` werden
+  nicht ins Verzeichnis eingereicht (Ablehnung 2026-12-07, Libraries als Standalone
+  nicht mehr akzeptiert). Jedes Fachplugin trägt sie als Kopie unter `lib/` und lädt
+  sie über `lib/loader.php`, sofern nicht bereits eine andere Kopie aktiv ist; ein
+  `Requires Plugins`-Header entfällt überall. Doppel-Aktivierung (Standalone plus
+  vendored) ist durch Guards im Lib-Hauptfile fatal-sicher.
 - **Namensrecht/Marken:** Slug und Plugin-Name sind bei Freigabe fest; "FLZ"-Prefix ist
   unproblematisch.
 - **Support:** wordpress.org-Supportforum wird automatisch angelegt; alternativ

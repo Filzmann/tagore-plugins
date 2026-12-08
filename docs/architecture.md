@@ -10,6 +10,15 @@
 | Theme | Templates, Styles, Patterns, Präsentation | geschäftskritische Daten und Rollen |
 | WordPress-Core | Benutzer, Rollen, Settings, REST, HTTP, Cron, Filesystem | parallele Eigenimplementierungen ohne Entscheidung |
 
+`flz_db_objects` und `flz_ui_components` sind dual-use (beschlossen 2026-12-07,
+nach Ablehnung von Standalone-Libraries durch das wordpress.org-Verzeichnis):
+Sie werden nicht als eigene Plugins ins Verzeichnis eingereicht, sondern per
+`scripts/sync-vendored-libs` als vendored Kopien in die `lib/`-Verzeichnisse
+der Fachplugins gepackt und dort über `lib/loader.php` nur geladen, wenn nicht
+bereits eine andere Kopie aktiv ist. Kanonische Quelle bleibt jeweils das
+Komponenten-Repository; Drift wird von `tests/check-vendored-libs-sync.sh`
+geblockt.
+
 Komponenten kommunizieren über kleine dokumentierte Hooks, Funktionen oder
 Services. Sie laden keine internen Dateien eines Geschwister-Plugins und
 fragen optionale Abhängigkeiten defensiv ab.
@@ -60,6 +69,10 @@ Lizenz-, Update- und Parent-Verfügbarkeit angelegt.
 Quellprüfung, lokale Aktivierung und Deployment sind getrennte Gates. Ein
 Release-Artefakt enthält genau eine eigene Komponente, keine Tests, lokale
 Konfiguration, Secrets, Entwicklungsabhängigkeiten oder Nachbar-Komponenten.
-Das bestehende Staging-Skript liefert ausschließlich die registrierten
+Dokumentierte Ausnahme (beschlossen 2026-12-07): Release-Artefakte der
+Fachplugins enthalten zusätzlich die vendored Kopien der beiden Shared-Libraries
+unter `lib/` (weiterhin genau eine Komponentenwurzel; die Libraries bleiben
+eigene Repositories und werden nicht separat vertrieben). Das bestehende
+Staging-Skript liefert ausschließlich die registrierten
 Plugins; Themes benötigen vor dem ersten Deployment einen eigenen
 reproduzierbaren, standardmäßig trockenen Delivery-Pfad.

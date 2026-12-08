@@ -127,10 +127,12 @@ Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
 6. **wordpress.org-Packaging je Fachplugin:** `readme.txt` im Verzeichnisformat,
    Slug-Entscheidung, Plugin-Assets (Icon/Banner), Guideline-Selfcheck
    (GPL-2.0-or-later kompatibel, kein Trialware, kein Phoning-home, lesbarer Code).
-7. **Abhängigkeiten öffentlich verfügbar machen:** `Requires Plugins` verweist auf
-   `flz_db_objects` und `flz_ui_components`; diese müssen entweder ebenfalls im
-   Verzeichnis erscheinen (deren Gates sind derzeit `blocked`, Phase 2) oder als
-   Bundle-ZIP auf einer eigenen Downloadseite liegen.
+7. **Abhängigkeiten self-contained (beschlossen 2026-12-07):** `flz_db_objects` und
+   `flz_ui_components` werden nicht ins wordpress.org-Verzeichnis eingereicht
+   (Standalone-Libraries werden abgelehnt). Sie liegen als vendored Kopien unter
+   `lib/` in jedem Fachplugin (`scripts/sync-vendored-libs`, Drift-Check
+   `tests/check-vendored-libs-sync.sh`), `Requires Plugins` entfällt; die Fachplugins
+   sind allein lauffähig und verzeichnisfähig.
 8. **Rechtliches/Organisatorisches vor Vertrieb klären:** Impressum,
    Datenschutzerklärung, Haftungsausschluss, AVV-Muster für Support-Zugriffe,
    Preisseite (empfohlen: free GPL + Pro/Support 99–249 €/Site/Jahr +
@@ -212,6 +214,26 @@ Repos gate-grün committet und gepusht; neue verifizierte ZIPs unter
 `cf6ff871…bcf58`), in DDEV gegen die neuen ZIPs abgenommen (Seiten 200), DDEV danach
 zurückgerollt. Offen: SVN-Einreichung durch das Betreiberkonto (manuell, Reihenfolge
 db_objects → ui_components → elternsprechtag), Plugin-Assets (Icon/Banner).
+
+**Zwischenstand 2026-12-07 (Ablehnung FLZ DB Objects + Vendoring-Beschluss):**
+Das wordpress.org-Plugin-Team hat `flz_db_objects` (Slug `flz-db-objects`,
+eingereicht 2026-12-07) abgelehnt — Standalone-Libraries/Frameworks werden nicht
+mehr akzeptiert; `flz_ui_components` fällt unter dieselbe Regel. Beschluss:
+Beide Shared-Libraries werden nicht eingereicht, sondern dual-use gemacht und
+per `scripts/sync-vendored-libs` als vendored Kopien in die `lib/`-Verzeichnisse
+von EST/PU/AGS gepackt (`lib/loader.php` mit Sentinel-Guards; Lib-Hauptfiles
+doppel-include-sicher via `defined()`/`class_exists`/`function_exists`-Guards
+und `FLZ_*_EMBEDDED`; Asset-URL der UI-Lib über `plugin_dir_url(__FILE__)`).
+`Requires Plugins`-Header und readme-Einträge entfernt. Tests: je Provider
+`embedded-contract`/`standalone-hooks`/`double-include-smoke`, je Consumer
+`vendored-loader`/`vendored-loader-skip`/`vendored-conflict` +
+`dependency-contract-smoke`, Workspace-Drift-Check
+`tests/check-vendored-libs-sync.sh` in `scripts/check-fast`, Release-Contract um
+lib/-Packaging und Header-Regel ergänzt. Verzeichnis-Track reduziert sich auf
+die vier self-contained Plugins (EST → PU → AGS → shortcode_redirect); ZIPs
+müssen nach dem Vendoring neu gebaut und PCP-geprüft werden. Offen: Rebuild +
+PCP + DDEV-Abnahme (Fachplugin allein aktiv, alle drei Fachplugins gemeinsam),
+dann SVN-Einreichung durch das Betreiberkonto.
 
 ## Reihenfolge und Abhängigkeiten
 

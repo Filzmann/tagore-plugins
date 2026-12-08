@@ -55,7 +55,9 @@ while IFS=$'\t' read -r slug phase commit_gate ci_gate php_target php_baseline p
 	fi
 
 	repo="$workspace/${component_paths[$slug]}"
-	if find "$repo" -path "$repo/.git" -prune -o -path "$repo/vendor" -prune -o -path "$repo/tests" -prune -o -type f -name '*.js' -print -quit | grep -q .; then
+	# lib/ enthaelt vendored Kopien der Shared-Libraries; deren Coverage wird in
+	# den Provider-Repositorien (flz_db_objects, flz_ui_components) gemessen.
+	if find "$repo" -path "$repo/.git" -prune -o -path "$repo/vendor" -prune -o -path "$repo/tests" -prune -o -path "$repo/lib" -prune -o -type f -name '*.js' -print -quit | grep -q .; then
 		[[ "$js_target" == '85' ]] || fail "JavaScript-Zielwert für $slug muss 85 sein."
 		[[ "$js_baseline" == 'pending' || "$js_baseline" =~ ^[0-9]+([.][0-9]+)?$ ]] || fail "Ungültige JavaScript-Baseline für $slug."
 		[[ "$js_gate" == 'baseline-pending' || "$js_gate" == 'configured' || "$js_gate" == 'enforced' ]] || fail "Ungültiger JavaScript-Gate-Status für $slug."

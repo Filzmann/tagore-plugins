@@ -30,6 +30,7 @@ fi
 	"$c8" \
 		--all \
 		'--include=assets/js/**/*.js' \
+		'--exclude=lib/**' \
 		--reporter=text \
 		--reporter=json-summary \
 		--reports-dir="$output" \
