@@ -235,6 +235,24 @@ müssen nach dem Vendoring neu gebaut und PCP-geprüft werden. Offen: Rebuild +
 PCP + DDEV-Abnahme (Fachplugin allein aktiv, alle drei Fachplugins gemeinsam),
 dann SVN-Einreichung durch das Betreiberkonto.
 
+**Zwischenstand 2026-12-08 (Vendoring committed, gepusht, abgenommen):** Branch
+`vendored-shared-libs` in allen 6 Repos committed (Commit-Gates grün) und gepusht;
+Provider-Commit 59981e7 (flz_db_objects) bzw. 0c25b27 (flz_ui_components), Consumer
+20363ae/0442298 (EST), 5d990fd/a323ea6 (PU), 25c860e/85339c2 (AGS), Workspace 95ad0b85
++ 51a28597. Re-Sync nach Provider-Commit durchgeführt (Manifest trägt neue Commits).
+Release-ZIPs neu gebaut und doppelt byte-identisch verifiziert:
+`build/pub-ready-20261208/<slug>/first/` (EST 1.2.0, PU 1.1.3, AGS 0.7.8,
+shortcode_redirect 2.0.0). DDEV-Abnahme 2026-12-08: PCP 0 ERRORs in allen vier
+self-contained Plugins (aus den exakten ZIPs installiert); EST allein aktiv und
+alle drei Fachplugins gemeinsam ohne Infra-Plugins: Seiten 200, vendored Libs
+laden, Asset-URL korrekt (`…/plugins/flz_ags/lib/flz_ui_components/…`, CSS/JS 200);
+alle sechs Plugins gleichzeitig aktiv: kein Fatal. DDEV danach vollständig
+zurückgerollt (DB-Backup, Symlinks, plugin-check entfernt). Fix unterwegs: Asset-URL
+im Loader via `plugins_url('<consumer>/lib/...')` statt `plugin_dir_url(__FILE__)`
+(Symlink+Opcache-Realpath-Problem in DDEV). Offen: SVN-Einreichung der vier Plugins
+durch das Betreiberkonto (Reihenfolge EST → PU → AGS → shortcode_redirect, ZIPs aus
+`build/pub-ready-20261208/<slug>/first/`), optional Reply auf die Ablehnungsmail.
+
 ## Reihenfolge und Abhängigkeiten
 
 1. `flz_db_objects` 2.0.0 und danach `flz_ui_components` 0.2.0.

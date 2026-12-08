@@ -47,6 +47,37 @@ Fachplugins (siehe „Ablehnung 2026-12-07“ oben): `flz_elternsprechtag`
 `flz_shortcode_redirect` (2.0.0) — wegen der Ein-Review-Regel sequentiell.
 SVN-Commits nur mit dem Betreiberkonto.
 
+## PCP + DDEV-Abnahme nach dem Vendoring (2026-12-08, WP 7.1 in DDEV)
+
+Nach dem Vendoring wurden die vier self-contained Plugins neu gebaut
+(`build/pub-ready-20261208/<slug>/first/`, doppelt gebaut und byte-identisch
+verifiziert, Manifest + SHA-256) und in DDEV abgenommen:
+
+- **PCP** (`ddev wp plugin check <slug> --format=json`, plugin-check 2.2.0,
+  installiert aus den exakten ZIPs): **0 ERRORs** in `flz_elternsprechtag`,
+  `flz_probeunterricht`, `flz_ags`, `flz_shortcode_redirect` — die bisherigen
+  `plugin_header_invalid_requires_plugins`-Fehler sind durch das Entfernen der
+  `Requires Plugins`-Header verschwunden.
+- **ZIP-Inhalt:** genau eine Wurzel, 38 `lib/`-Dateien gepackt, kein
+  `Requires Plugins`, nur das Hauptfile trägt `Plugin Name:`; vendored Main
+  Files tragen nur den Vendored-Hinweis mit Quell-Commit.
+- **Aktivierung EST allein** (keine Infra-Plugins aktiv): `FLZ_DB_OBJECTS_VERSION`
+  2.1.0, `FLZ_UI_COMPONENTS_VERSION` 0.2.1-rc.3, `FLZ_DB_OBJECTS_EMBEDDED` true,
+  Klassen/Funktionen vorhanden; `/`, `/elternsprechtag/`, `/probeunterricht/`,
+  `/ags/` alle HTTP 200.
+- **Alle drei Fachplugins gemeinsam** (weiterhin ohne Infra-Plugins): kein Fatal,
+  alle Seiten 200; `FLZ_UI_COMPONENTS_URL` =
+  `…/wp-content/plugins/flz_ags/lib/flz_ui_components/` (erste Kopie gewinnt),
+  CSS/JS-Assets darunter HTTP 200.
+- **Alle sechs Plugins aktiv** (ZIP-Consumer + symlinked Standalone-Infra):
+  kein Fatal, Seiten 200 — Doppel-Include über verschiedene Pfade ist
+  guarded.
+- **Rollback:** DB-Backup wiederhergestellt, Symlinks zurück, plugin-check
+  entfernt; Ausgangszustand aktiv mit allen Seiten 200.
+- **Bekannter Dev-Hinweis:** `plugin_dir_url(__FILE__)` liefert bei Symlink +
+  Opcache den Host-Realpath; deshalb definiert der generierte `lib/loader.php`
+  `FLZ_UI_COMPONENTS_URL` vorab über `plugins_url('<consumer>/lib/flz_ui_components/')`.
+
 ## Plugin Check (PCP) — Ergebnisse vom 2026-12-07 (in DDEV, WP 7.1)
 
 Das offizielle **Plugin Check** (https://wordpress.org/plugins/plugin-check/) wurde am
@@ -145,13 +176,12 @@ Freigabe des vorherigen. Review laut FAQ 1–10 Tage (Ziel 5 Werktage); Stand 20
 eingereicht — Ablehnung 2026-12-07):**
 
 1. **FLZ Elternsprechtag** — ZIP
-   `build/pub-ready-20261207/flz_elternsprechtag/second/flz_elternsprechtag-1.2.0.zip`
-   (self-contained inkl. vendored `lib/`, kein Requires-Plugins-Header), Slug
-   `flz-elternsprechtag`, Tag `v1.2.0`, release_gate=ready. **Hinweis:** Alle
-   ZIPs müssen nach dem Vendoring neu gebaut und per PCP erneut geprüft werden.
+   `build/pub-ready-20261208/flz_elternsprechtag/first/flz_elternsprechtag-1.2.0.zip`
+   (self-contained inkl. vendored `lib/`, kein Requires-Plugins-Header; Manifest
+   + SHA-256 liegen daneben), Slug `flz-elternsprechtag`, Commit `0442298`.
 2. Dann `flz_probeunterricht-1.1.3.zip`, `flz_ags-0.7.8.zip`,
-   `flz_shortcode_redirect-2.0.0.zip` (jeweils `second/`-ZIP aus
-   `build/pub-ready-20261207/`, ebenfalls nach dem Vendoring neu gebaut).
+   `flz_shortcode_redirect-2.0.0.zip` (jeweils `first/`-ZIP aus
+   `build/pub-ready-20261208/`).
    `flz_db_objects` (Slug `flz-db-objects`, eingereicht 2026-12-07) wurde
    **abgelehnt**; `flz_ui_components` wird nicht eingereicht.
 
@@ -166,8 +196,8 @@ enthalten.
 
 Beim Einreichen im Formular (https://wordpress.org/plugins/developers/add/, eingeloggt):
 **genau das verifizierte Release-ZIP hochladen** —
-`build/pub-ready-20261207/<dir>/second/<dir>-<version>.zip`
-(z. B. `flz_db_objects/second/flz_db_objects-2.1.0.zip`; PCP-clean, readme.txt gepackt).
+`build/pub-ready-20261208/<dir>/first/<dir>-<version>.zip`
+(z. B. `flz_elternsprechtag/first/flz_elternsprechtag-1.2.0.zip`; PCP-clean, readme.txt gepackt).
 In „Additional information": Kurzbeschreibung aus der readme.txt, Lizenz GPL-2.0-or-later,
 Link zum öffentlichen GitHub-Repo als Referenz. Der Slug wird aus `Plugin Name` abgeleitet
 („FLZ DB Objects" → `flz-db-objects`), verhält sich wie Post-Namen, ist nach Freigabe
@@ -199,7 +229,7 @@ Inhalt des **entpackten Release-ZIP** (exakt eine Wurzel `flz_elternsprechtag/` 
 plus `readme.txt` nach `trunk/`, Assets nach `assets/` (nur für wordpress.org-Page, nicht ins ZIP):
 
 ```bash
-unzip build/pub-ready-20261207/flz_elternsprechtag/second/flz_elternsprechtag-1.2.0.zip -d /tmp/est
+unzip build/pub-ready-20261208/flz_elternsprechtag/first/flz_elternsprechtag-1.2.0.zip -d /tmp/est
 cp -r /tmp/est/flz_elternsprechtag/. trunk/
 svn add trunk --force . 2>/dev/null || true
 svn status
