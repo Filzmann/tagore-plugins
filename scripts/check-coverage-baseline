@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Gleitkomma-printf/-Vergleiche (Coverage-Prozente wie 54.05) müssen
+# locale-unabhängig bleiben; unter LC_NUMERIC=de_DE schlägt printf '%.2f' fehl.
+export LC_ALL=C
+
 workspace="$(cd "$(dirname "$0")/.." && pwd)"
 quality_config="$workspace/config/quality-gates.tsv"
 
