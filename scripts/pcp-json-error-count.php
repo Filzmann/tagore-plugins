@@ -9,8 +9,15 @@
  * Aufruf: php scripts/pcp-json-error-count.php <pcp-json-datei>
  */
 
+$max_warnings = null;
+foreach ( array_slice( $argv, 2 ) as $arg ) {
+	if ( preg_match( '/^--max-warnings=(\d+)$/', $arg, $m ) ) {
+		$max_warnings = (int) $m[1];
+	}
+}
+
 if ( PHP_SAPI !== 'cli' || $argc < 2 || ! is_file( $argv[1] ) ) {
-	fwrite( STDERR, "Aufruf: php scripts/pcp-json-error-count.php <pcp-json-datei>\n" );
+	fwrite( STDERR, "Aufruf: php scripts/pcp-json-error-count.php <pcp-json-datei> [--max-warnings=N]\n" );
 	exit( 2 );
 }
 
@@ -44,9 +51,20 @@ foreach ( preg_split( '/^FILE: /m', $raw ) as $block ) {
 	}
 }
 
-printf( "PCP: %d Dateien, %d ERRORs, %d WARNINGs\n", $files, $errors, $warnings );
+printf( "PCP: %d Dateien, %d ERRORs, %d WARNINGs", $files, $errors, $warnings );
+if ( null !== $max_warnings ) {
+	printf( " (Budget: %d)", $max_warnings );
+}
+echo "\n";
 foreach ( $error_samples as $sample ) {
 	echo 'ERROR: ', $sample, "\n";
 }
 
-exit( $errors > 0 ? 1 : 0 );
+if ( $errors > 0 ) {
+	exit( 1 );
+}
+if ( null !== $max_warnings && $warnings > $max_warnings ) {
+	fwrite( STDERR, "FEHLER: $warnings WARNINGs ueberschreiten das Budget von $max_warnings.\n" );
+	exit( 1 );
+}
+exit( 0 );
