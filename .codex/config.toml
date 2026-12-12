@@ -1,9 +1,12 @@
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
 [agents]
-max_threads = 3
-max_depth = 1
+enabled = true
+max_concurrent_threads_per_session = 3
 
 [agents.routine_worker]
 description = "Narrow, deterministic work within an established Tagore contract."
@@ -26,5 +29,5 @@ description = "Read-only mapping of one Tagore WordPress component, contract, or
 config_file = "agents/explorer.toml"
 
 [agents.reviewer]
-description = "Read-only review of a Tagore WordPress plan or diff for correctness, security, accessibility, tests, and boundaries."
+description = "Read-only approval assessment only. Never executes classified tasks."
 config_file = "agents/reviewer.toml"

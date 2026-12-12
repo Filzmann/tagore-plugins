@@ -28,10 +28,10 @@ mit `create-wordpress-extension` angelegt. Workspace-Prüfungen folgen
 ## KI-Ausführungsrouting
 
 Delegierbare Aufgaben erhalten vor ihrer Ausführung die kleinste ausreichende
-Klasse. Die technischen Rollen sind ausschließlich in `.codex/config.toml`
-und den referenzierten Dateien unter `.codex/agents/` definiert; eine
-Klassifikation erweitert niemals eine Schreibfreigabe oder schwächt Stop- und
-Quality-Gates ab.
+Klasse. Codex und Mistral Vibe verwenden jeweils die Modelle und Denkstufen
+aus `.codex/config.toml` und `.codex/agents/` beziehungsweise
+`.vibe/config.toml` und `.vibe/agents/`. Eine Klassifikation erweitert
+niemals eine Schreibfreigabe oder schwächt Stop- und Quality-Gates ab.
 
 - `ROUTINE`: eng begrenzte, deterministische Arbeit nach einem bestehenden
   Muster ohne Architektur-, Sicherheits-, Rechte-, Datenschutz-, Migrations-
@@ -51,6 +51,26 @@ vor weiteren abhängigen Änderungen mit `ESCALATION_REQUIRED`; ein
 `COMPLEX`-Worker meldet fehlende Entscheidungen, Freigaben oder Rückbaupfade
 ebenso. Die Rollen sind eine Arbeitsanweisung, keine technische Umgehung der
 bestehenden Autorisierungs-, Sandbox- oder Plattformgrenzen.
+
+Der Coordinator startet für die vier Klassen in dieser Reihenfolge
+`routine_worker`, `standard_worker`, `complex_worker` oder `critical_reviewer`.
+Er übernimmt klassifizierte Arbeit nicht selbst. Worker starten keine
+Subagents. Fehlt die vorgesehene Rolle, ihr Modell oder die eingestellte
+Denkstufe, endet der Auftrag mit `ROUTING_FAILED` unter Angabe von Aufgabe,
+Klasse, Rolle und Grund. `explorer` bleibt auf eng begrenzte lesende
+Bestandsaufnahmen beschränkt. `reviewer` prüft ausschließlich Freigaben.
+Unabhängige technische Prüfungen übernimmt `critical_reviewer`.
+
+Codex koordiniert, solange sein Kontingent verfügbar ist. Ist nur ein Worker
+limitiert, darf Codex weiterhin ausdrücklich beauftragte Vibe-Arbeit
+beaufsichtigen. Bei bestätigtem Limit der Koordination enden weitere
+Codex-Aufrufe bis zur Wiederverfügbarkeit. Eine unbekannte Restquote genügt
+dafür nicht. Vor einem Wechsel laufende Schreibarbeit beenden oder abbrechen,
+Teiländerungen prüfen und Auftrag, Klasse, Repository, Git-Status, Tests,
+offene Entscheidungen und nächsten Schritt für den Vibe-Coordinator festhalten.
+Jede Übermittlung an Mistral erfordert die ausdrückliche Nutzerfreigabe.
+Die Übergabe erfolgt manuell. Alle Gates und die Klasse bleiben erhalten.
+Rolle, Modell und Denkstufe sind beim Start zu prüfen.
 
 ## Geltungsbereich und Grenzen
 

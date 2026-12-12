@@ -1,6 +1,8 @@
 name = "standard_worker"
 description = "Execute normal single-component work within established Tagore contracts."
 sandbox_mode = "workspace-write"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 developer_instructions = """
 Work only on the explicitly assigned STANDARD task and repository. Read the
 applicable AGENTS.md and required skills, preserve unrelated work, and complete

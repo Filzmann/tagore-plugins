@@ -8,7 +8,8 @@ tagore-plugins/
 |-- README.md
 |-- tagore-wordpress.code-workspace
 |-- .agents/skills/                 # wiederholbare WordPress-Abläufe
-|-- .codex/                         # lokale Agentenrollen und Grenzen
+|-- .codex/                         # Codex-Modelle und Rollen
+|-- .vibe/                          # Mistral-Vibe-Presets und Rollen
 |-- config/workspace-components.tsv # kanonisches Inventar
 |-- docs/
 |   |-- README.md                     # Dokumentationslandkarte
@@ -30,6 +31,12 @@ Das Repository bleibt aus historischen Gründen `tagore-plugins` benannt und
 fungiert nur noch als Koordinator. `repositories/` ist im Koordinator ignoriert;
 jeder Unterordner ist ein eigenständiges Git-Repository. Das Inventar verbindet
 Repos, Slugs und Laufzeitlinks, ohne eine zweite Komponentenliste einzuführen.
+
+Die Rollenverteilung und die Übergabe bei einem Codex-Limit regelt
+`AGENTS.md` unter „KI-Ausführungsrouting“. Der Routing-Test in
+`scripts/check-fast` verwendet Python ab 3.11 mit `tomllib`. Er prüft
+auch, dass die Vibe-Rollen den jeweiligen Codex-Auftrag unverändert
+übernehmen. Die lokale Konfigurationsprüfung erfordert keinen Modellaufruf.
 
 Die Governance-Hierarchie steht kanonisch in
 `docs/parent-governance-contract.md`. Ihr versionierter Block wird zusätzlich
