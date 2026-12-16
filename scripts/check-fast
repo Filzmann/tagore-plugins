@@ -31,6 +31,10 @@ echo "=== Security baseline contract ==="
 bash tests/check-security-baseline-contract.sh
 
 echo
+echo "=== WordPress.org pipeline contract ==="
+bash tests/check-wordpress-org-pipeline-contract.sh
+
+echo
 echo "=== Document references ==="
 scripts/check-document-references
 

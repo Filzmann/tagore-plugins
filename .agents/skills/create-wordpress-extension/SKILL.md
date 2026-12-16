@@ -42,7 +42,10 @@ contracts without relying on an unavailable parent rule.
 ## Register and connect
 
 1. Add exactly one row to `config/workspace-components.tsv` with source type,
-   slug and expected relative runtime link.
+   slug and expected relative runtime link. The registration automatically
+   enrolls the plugin in the WordPress.org pipeline
+   (`scripts/check-wordpress-org-pipeline`: PHPCS/WPCS, Plugin Check,
+   clean-install activation test) — no separate pipeline list may be kept.
 2. Add exactly one matching transition row to `config/quality-gates.tsv`.
    This configuration is checked against the canonical component inventory and
    must begin with `release_gate=blocked` until CI, measured coverage, manual

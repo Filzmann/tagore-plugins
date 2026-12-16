@@ -53,3 +53,6 @@ reports/
 
 # Independent component repositories managed by the workspace inventory
 /repositories/
+
+# Lokaler Werkzeug-Cache (Sicherheits-Scanner, WP-CLI, Plugin Check)
+.cache/

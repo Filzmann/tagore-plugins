@@ -70,7 +70,7 @@ keine Komponente als Release Candidate freigegeben.
 
 1. Übersetzbare Texte und komponenteneigene Textdomains in allen Plugins
    vervollständigen; Header-Metadaten und Versionsquellen bereinigen.
-2. **Erledigt:** `flz_ui_components` registriert Assets global, lädt sie aber
+2. **Erledigt:** `flzlib_ui_components` registriert Assets global, lädt sie aber
    nur bei Nutzung. Inline-Eventhandler wurden durch Data-Attribute und
    delegierte JavaScript-Handler ersetzt; Vertrags-Smokes sind vorhanden.
 3. Controller, Fachlogik, Datenzugriff und Templates in den beiden
@@ -100,7 +100,7 @@ Basierend auf der Marktanalyse in `docs/market-analysis/` (Stand 2026-12-06,
 Schwerpunkt `07-swot-strategy-roadmap.md`). Vertriebsreihenfolge:
 `flz_elternsprechtag` zuerst, dann `flz_ags` (nach Generalisierung),
 `flz_probeunterricht` nur als Bundle/Nische. Die gemeinsame Infrastruktur
-(`flz_db_objects`, `flz_ui_components`, `flz_shortcode_redirect`) und das Theme
+(`flzlib_db_objects`, `flzlib_ui_components`, `flz_shortcode_redirect`) und das Theme
 `flz-tagore` werden nicht separat vertrieben; `flz_shortcode_redirect` wird
 außerdem nicht ins wordpress.org-Verzeichnis eingereicht (Beschluss 2026-12-08).
 
@@ -114,7 +114,7 @@ außerdem nicht ins wordpress.org-Verzeichnis eingereicht (Beschluss 2026-12-08)
    `scripts/verify-component-release`. Zwischenstand 2026-12-06:
    `build/pub-ready-20261206/` enthält verifizierte ZIPs für
    `flz_elternsprechtag-1.2.0-rc.16`, `flz_probeunterricht-1.1.3`,
-   `flz_ags-0.7.8`, `flz_db_objects-2.1.0`, `flz_ui_components-0.2.1-rc.3`,
+   `flz_ags-0.7.8`, `flz_db_objects-2.1.0`, `flzlib_ui_components-0.2.1-rc.3`,
    `flz_shortcode_redirect-2.0.0`.
 3. **Abnahmeprotokoll auf den exakten Ziel-Commit fortschreiben:** Die Protokolle
    decken derzeit rc.2/rc.14 (EST), 1.1.1 (PU) bzw. 0.6.2 (AGS) ab; Installation,
@@ -128,8 +128,8 @@ außerdem nicht ins wordpress.org-Verzeichnis eingereicht (Beschluss 2026-12-08)
 6. **wordpress.org-Packaging je Fachplugin:** `readme.txt` im Verzeichnisformat,
    Slug-Entscheidung, Plugin-Assets (Icon/Banner), Guideline-Selfcheck
    (GPL-2.0-or-later kompatibel, kein Trialware, kein Phoning-home, lesbarer Code).
-7. **Abhängigkeiten self-contained (beschlossen 2026-12-07):** `flz_db_objects` und
-   `flz_ui_components` werden nicht ins wordpress.org-Verzeichnis eingereicht
+7. **Abhängigkeiten self-contained (beschlossen 2026-12-07):** `flzlib_db_objects` und
+   `flzlib_ui_components` werden nicht ins wordpress.org-Verzeichnis eingereicht
    (Standalone-Libraries werden abgelehnt). Sie liegen als vendored Kopien unter
    `lib/` in jedem Fachplugin (`scripts/sync-vendored-libs`, Drift-Check
    `tests/check-vendored-libs-sync.sh`), `Requires Plugins` entfällt; die Fachplugins
@@ -158,7 +158,7 @@ Abhängigkeits-Verfügbarkeit, PU/AGS-Readmes.
 Bundle-ZIP `build/pub-ready-20261206/bundle/flz-elternsprechtag-bundle-1.2.0.zip`
 (SHA-256 `60bfd933…de33c2`) gebaut und in DDEV verifiziert (manuelle Extraktion nach
 `wp-content/plugins/`, alle drei Plugins aktiv, Seite 200); `readme.txt` fuer
-`flz_db_objects` und `flz_ui_components` vorbereitet und gepusht; EST-readme.txt auf
+`flzlib_db_objects` und `flzlib_ui_components` vorbereitet und gepusht; EST-readme.txt auf
 den tatsaechlichen Tag v1.2.0 abgestimmt (Warteliste/REST/i18n als 1.3.0-in-Vorbereitung
 markiert). SVN-Einreichung durch das Betreiberkonto steht aus.
    Voraussetzung, kein Releaseurteil.
@@ -187,11 +187,11 @@ braucht eine unterschriebene Gesamtentscheidung, `release_archive=enforced` grü
 am neuen Commit.
 
 **Zwischenstand 2026-12-07 (Rename + Plugin Check, abgeschlossen):** `flz_wpdb_objects`
-wurde wegen PCP `trademarked_term` („wp" im Slug) zu **`flz_db_objects`** umbenannt
+wurde wegen PCP `trademarked_term` („wp" im Slug) zu **`flzlib_db_objects`** umbenannt
 (GitHub-Repo via API umbenannt, alle 6 Repos + Workspace-Inventar + DDEV-Symlink
 umgestellt, gate-grün committet/gepusht; keine DB-Migration nötig, da keine eigenen
 Tabellen). PCP danach erneut gegen alle 6 neu gebaute ZIPs (`build/pub-ready-20261207/`)
-in DDEV: `flz_db_objects`, `flz_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs
+in DDEV: `flzlib_db_objects`, `flzlib_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs
 und ohne trademark-Warning**, die 3 Fachplugins nur noch mit `plugin_header_invalid_requires_plugins`
 ×2 (löst sich durch Einreichungsreihenfolge). Bundle neu: SHA-256 `d85587d5…e41b`.
 wordpress.org-Assets (Icon/Banner je Slug) unter `build/wordpress-org-assets/` vorbereitet.
@@ -205,7 +205,7 @@ ausgeführt (`ddev wp plugin check <slug> --format=json`); alle ERROR-Findings b
 Header-Bindestrich/Code-Underscore, englische readme.txt mit Stable tag/License/
 Tested up to 7.1, Short Description <=150 Zeichen, max 5 Tags, keine Dotfiles/
 PHPUnit-Artefakte im ZIP — Builder und Release-Contract-Test angepasst). Ergebnis:
-`flz_db_objects`, `flz_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs**;
+`flzlib_db_objects`, `flzlib_ui_components`, `flz_shortcode_redirect` mit **0 ERRORs**;
 die drei Fachplugins nur noch mit `plugin_header_invalid_requires_plugins` ×2, das
 erst nach Freigabe der beiden Infrastruktur-Plugins im Verzeichnis verschwindet
 (Einreichungsreihenfolge in `docs/wordpress-org-veroeffentlichung.md`). Alle sechs
@@ -217,9 +217,9 @@ zurückgerollt. Offen: SVN-Einreichung durch das Betreiberkonto (manuell, Reihen
 db_objects → ui_components → elternsprechtag), Plugin-Assets (Icon/Banner).
 
 **Zwischenstand 2026-12-07 (Ablehnung FLZ DB Objects + Vendoring-Beschluss):**
-Das wordpress.org-Plugin-Team hat `flz_db_objects` (Slug `flz-db-objects`,
+Das wordpress.org-Plugin-Team hat `flzlib_db_objects` (Slug `flz-db-objects`,
 eingereicht 2026-12-07) abgelehnt — Standalone-Libraries/Frameworks werden nicht
-mehr akzeptiert; `flz_ui_components` fällt unter dieselbe Regel. Beschluss:
+mehr akzeptiert; `flzlib_ui_components` fällt unter dieselbe Regel. Beschluss:
 Beide Shared-Libraries werden nicht eingereicht, sondern dual-use gemacht und
 per `scripts/sync-vendored-libs` als vendored Kopien in die `lib/`-Verzeichnisse
 von EST/PU/AGS gepackt (`lib/loader.php` mit Sentinel-Guards; Lib-Hauptfiles
@@ -238,7 +238,7 @@ dann SVN-Einreichung durch das Betreiberkonto.
 
 **Zwischenstand 2026-12-08 (Vendoring committed, gepusht, abgenommen):** Branch
 `vendored-shared-libs` in allen 6 Repos committed (Commit-Gates grün) und gepusht;
-Provider-Commit 59981e7 (flz_db_objects) bzw. 0c25b27 (flz_ui_components), Consumer
+Provider-Commit 59981e7 (flzlib_db_objects) bzw. 0c25b27 (flzlib_ui_components), Consumer
 20363ae/0442298/7ba7274/da80e9e (EST), 5d990fd/a323ea6/5df8e13/dffb9c9 (PU), 25c860e/85339c2/294fbd7/537acb9 (AGS), Workspace 95ad0b85
 + 51a28597/c76f0b98. readme.txt der drei Fachplugins auf self-contained korrigiert
 (da80e9e/dffb9c9/537acb9). Upload-Scan 2026-12-08 fiel wegen TextDomainMismatch
@@ -248,7 +248,7 @@ aktiviert denselben Fix (f54ad43). Verifizierte Endprüfung 2026-12-08: PCP
 (plugin-check 2.2.0, ZIPs unter Hyphen-Slugs installiert wie auf wordpress.org,
 JSON-Schema `FILE:`-Blöcke korrekt ausgewertet) — **0 ERRORs und 0
 TextDomainMismatch** in allen sechs; statischer i18n-Scan über alle sechs Repos
-(inkl. `lib/`): 0 Mismatches außer kanonischem `flz_ui_components` (nie submitted).
+(inkl. `lib/`): 0 Mismatches außer kanonischem `flzlib_ui_components` (nie submitted).
 Re-Sync nach Provider-Commit durchgeführt (Manifest trägt neue Commits).
 Loader-Fix: Asset-URL dynamisch via `basename( dirname( __DIR__ ) )` statt
 hartkodiertem Underscore-Slug (0bbf893/75b1bef/9371f7b, Workspace 7edff007) —
@@ -270,7 +270,7 @@ eingereicht (Beschluss 2026-12-08), optional Reply auf die Ablehnungsmail.
 
 ## Reihenfolge und Abhängigkeiten
 
-1. `flz_db_objects` 2.0.0 und danach `flz_ui_components` 0.2.0.
+1. `flzlib_db_objects` 2.0.0 und danach `flzlib_ui_components` 0.2.0.
 2. `flz_shortcode_redirect` 2.0.0 als unabhängige Breaking-Änderung.
 3. `flz_ags` 0.6.0, `flz_elternsprechtag` 1.1.0 und
    `flz_probeunterricht` 1.1.0 nach den Shared-Plugins.

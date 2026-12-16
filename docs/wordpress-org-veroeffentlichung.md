@@ -1,5 +1,22 @@
 # WordPress.org-Veröffentlichung — Schritt für Schritt (Stand 2026-12-07)
 
+## Pipeline-Verankerung (2026-12-16)
+
+Die vom Review-Team empfohlenen Werkzeuge und der Clean-Install-Test sind
+workspaceweit in der Pipeline verankert — für alle aktuellen und künftigen
+Plugins, sobald sie in `config/workspace-components.tsv` registriert sind:
+
+- **CI-Job `wordpress-org-pipeline`** in `.github/workflows/tests.yml`
+  (MySQL-Service, WP-CLI + Plugin Check gepinnt in `wordpress-org/cli-tools.tsv`).
+- **`scripts/check-wordpress-org-pipeline --require-clean-install`**: PHPCS
+  mit dem kanonischen WPCS-Ruleset `wordpress-org/phpcs-wordpress-org.xml`
+  gegen jedes Plugin; danach je Plugin eine frische WordPress-Installation mit
+  `WP_DEBUG=true`, Aktivierung unter dem Hyphen-Slug (Aktivierung muss
+  fehler- und ausgabefrei sein), dann `wp plugin check --format=json` mit
+  Auswertung über `scripts/pcp-json-error-count.php` (jeder ERROR bricht ab).
+- Vertragstest `tests/check-wordpress-org-pipeline-contract.sh` in
+  `scripts/check-fast`, damit die Verankerung nicht still verloren geht.
+
 Gilt für das erste Vertriebsprodukt `flz_elternsprechtag` (Tag `v1.2.0`). Verifizierte,
 PCP-geprüfte Release-ZIPs aller sechs Komponenten liegen unter `build/pub-ready-20261207/`
 (siehe Abschnitt „Plugin Check (PCP)“). Der SVN-Commit selbst erfolgt **nur mit dem
@@ -121,12 +138,12 @@ verifiziert, Manifest + SHA-256) und in DDEV abgenommen:
 - **ZIP-Inhalt:** genau eine Wurzel, 38 `lib/`-Dateien gepackt, kein
   `Requires Plugins`, nur das Hauptfile trägt `Plugin Name:`; vendored Main
   Files tragen nur den Vendored-Hinweis mit Quell-Commit.
-- **Aktivierung EST allein** (keine Infra-Plugins aktiv): `FLZ_DB_OBJECTS_VERSION`
-  2.1.0, `FLZ_UI_COMPONENTS_VERSION` 0.2.1-rc.3, `FLZ_DB_OBJECTS_EMBEDDED` true,
+- **Aktivierung EST allein** (keine Infra-Plugins aktiv): `FLZLIB_DB_OBJECTS_VERSION`
+  2.1.0, `FLZLIB_UI_COMPONENTS_VERSION` 0.2.1-rc.3, `FLZLIB_DB_OBJECTS_EMBEDDED` true,
   Klassen/Funktionen vorhanden; `/`, `/elternsprechtag/`, `/probeunterricht/`,
   `/ags/` alle HTTP 200.
 - **Alle drei Fachplugins gemeinsam** (weiterhin ohne Infra-Plugins): kein Fatal,
-  alle Seiten 200; `FLZ_UI_COMPONENTS_URL` =
+  alle Seiten 200; `FLZLIB_UI_COMPONENTS_URL` =
   `…/wp-content/plugins/flz_ags/lib/flz_ui_components/` (erste Kopie gewinnt),
   CSS/JS-Assets darunter HTTP 200.
 - **Alle sechs Plugins aktiv** (ZIP-Consumer + symlinked Standalone-Infra):
@@ -136,7 +153,7 @@ verifiziert, Manifest + SHA-256) und in DDEV abgenommen:
   entfernt; Ausgangszustand aktiv mit allen Seiten 200.
 - **Asset-URL des Loaders:** `plugin_dir_url(__FILE__)` liefert bei Symlink +
   Opcache den Host-Realpath; deshalb definiert der generierte `lib/loader.php`
-  `FLZ_UI_COMPONENTS_URL` vorab über `plugins_url( basename( dirname( __DIR__ ) ) .
+  `FLZLIB_UI_COMPONENTS_URL` vorab über `plugins_url( basename( dirname( __DIR__ ) ) .
   '/lib/flz_ui_components/' )` — der Consumer-Slug wird dynamisch aus dem
   tatsächlichen Plugin-Verzeichnis gelesen und ist damit sowohl im DDEV-Symlink-Setup
   (`flz_ags/…`) als auch nach dem wordpress.org-ZIP-Install unter dem Hyphen-Slug

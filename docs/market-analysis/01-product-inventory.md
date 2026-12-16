@@ -83,14 +83,14 @@ Umfang: 9.456 PHP-Zeilen + 694 JS; PHP-Baseline **16,47 %**, JS-Baseline **41,46
 
 ## 4. flz_db_objects — gemeinsame DB-Infrastruktur
 
-- **Zweck:** CRUD-Basismodelle (`FlzDbObject`: `create_table` via `dbDelta`, `get_by_id/get_by_fields/get_all_by/count_by/save/delete`, `validated_identifier`), `FlzPerson`, `FlzZeitraum`, `FlzDbTransaction::run`, `FlzCsvImportStage` (Transients, TTL 900 s, einmalig konsumierbar), `FlzDbObjectsException::log_error`, CSV-Helfer (`_send_csv_download`, `_read_uploaded_csv` mit 2 MiB/10.000 Zeilen/100 Spalten, `_csv_safe_cell`) [REPO: `flz_db_objects.php` v2.1.0, 6 Klassen].
-- **Verbraucher:** alle drei Fachplugins (Modelle erben `FlzDbObject`; Transaktionen, CSV-Staging, CSV-Helfer) [REPO: grep-Matrix]. `FlzZeitraum` wird von keinem Fachplugin genutzt.
+- **Zweck:** CRUD-Basismodelle (`FlzlibDbObject`: `create_table` via `dbDelta`, `get_by_id/get_by_fields/get_all_by/count_by/save/delete`, `validated_identifier`), `FlzPerson`, `FlzZeitraum`, `FlzlibDbTransaction::run`, `FlzCsvImportStage` (Transients, TTL 900 s, einmalig konsumierbar), `FlzlibDbObjectsException::log_error`, CSV-Helfer (`_send_csv_download`, `_read_uploaded_csv` mit 2 MiB/10.000 Zeilen/100 Spalten, `_csv_safe_cell`) [REPO: `flz_db_objects.php` v2.1.0, 6 Klassen].
+- **Verbraucher:** alle drei Fachplugins (Modelle erben `FlzlibDbObject`; Transaktionen, CSV-Staging, CSV-Helfer) [REPO: grep-Matrix]. `FlzZeitraum` wird von keinem Fachplugin genutzt.
 - **Status:** implementiert, getestet (4 Smokes + CI inkl. Verbrauchertests), dokumentiert (README „Öffentliche API“), **nicht released** (keine Tags, release_gate=blocked, Phase 2), PHP-Baseline 58,18 % [REPO].
 - **Marktfähigkeit:** reine Infrastruktur, README nennt Verbraucher explizit; als eigenständiges Produkt **nicht sinnvoll** (wordpress.org-Einreichung würde Support-Last erzeugen ohne Produktnutzen); GPL erlaubt Weitergabe ohnehin [REPO + S04].
 
 ## 5. flz_ui_components — gemeinsame UI-Infrastruktur
 
-- **Zweck:** Renderer-Fassade `flz_ui()` (Formulare, Buttons, `editable_row`, `csv_panel`, `floating_action_panel`, `field_matrix`, `admin_table_sort_link`, Notices), Validator `flz_ui_validate`, Admin-Helper, Datumsformatierung, `flz_ui_register_shortcode_block()` (Gutenberg-Blöcke für bestehende Shortcodes), globale Asset-Registrierung mit Laden nur bei Nutzung, kein Inline-JS (Data-Attribute + delegierte Handler), Demo-Adminseite [REPO: `flz_ui_components.php` v0.2.1-rc.3].
+- **Zweck:** Renderer-Fassade `flzlib_ui()` (Formulare, Buttons, `editable_row`, `csv_panel`, `floating_action_panel`, `field_matrix`, `admin_table_sort_link`, Notices), Validator `flzlib_ui_validate`, Admin-Helper, Datumsformatierung, `flzlib_ui_register_shortcode_block()` (Gutenberg-Blöcke für bestehende Shortcodes), globale Asset-Registrierung mit Laden nur bei Nutzung, kein Inline-JS (Data-Attribute + delegierte Handler), Demo-Adminseite [REPO: `flz_ui_components.php` v0.2.1-rc.3].
 - **Verbraucher:** alle drei Fachplugins + `flz_shortcode_redirect` (Block, weich) [REPO].
 - **Status:** implementiert, getestet (8 PHP-Smokes + JS-Suite), neutralisiert für Demo-Kandidaten (`neutral-branding-smoke.php`), **nicht released** (keine Tags, blocked, Phase 2); PHP-Baseline 54,34 %, JS 54,05 % [REPO].
 - **Marktfähigkeit:** Infrastruktur; der Author-Header enthält einen Klartext-Personennamen und die Block-Kategorie `flz-tagore` — für externe Veröffentlichung müsste das Branding weiter neutralisiert werden (Name hier bewusst nicht reproduziert). Als eigenständiges Produkt nicht priorisiert.

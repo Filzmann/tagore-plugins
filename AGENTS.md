@@ -110,21 +110,21 @@ Rolle, Modell und Denkstufe sind beim Start zu prüfen.
   Schreibende Browser-Requests brauchen Capability-Prüfung und Nonce; REST
   braucht einen echten `permission_callback`.
 - SQL-Werte werden über `$wpdb->prepare()` oder kontrollierte Helper aus
-  `flz_db_objects` gebunden. Tabellen- und Spaltennamen stammen niemals aus
+  `flzlib_db_objects` gebunden. Tabellen- und Spaltennamen stammen niemals aus
   ungeprüften Requestdaten.
 - Externe Requests verwenden die WordPress HTTP API, definierte Timeouts und
   sichere Fehlerbehandlung. Neue externe Ziele, Telemetrie oder Übertragung
   personenbezogener Daten brauchen vorherige Freigabe.
 - Fehler werden diagnostizierbar, datensparsam und ohne Secrets protokolliert.
   Fachplugins verwenden vorhandene zentrale Fehlermechanismen, derzeit
-  `FlzDbObjectsException::log_error()`, soweit passend. Nutzermeldungen
+  `FlzlibDbObjectsException::log_error()`, soweit passend. Nutzermeldungen
   enthalten keine internen Details.
 - Für jede relevante Information wird eine kanonische Quelle bestimmt.
   Konfiguration, Rollen, Status, Schema, Versionen, Slugs und Komponentenlisten
   werden nicht unabhängig doppelt gepflegt.
 - Gemeinsamer Code wird nur extrahiert, wenn mindestens zwei Komponenten
   denselben semantischen Vertrag benötigen und dieser testbar ist.
-  `flz_ui_components` und `flz_db_objects` bleiben kleine, stabile Grenzen;
+  `flzlib_ui_components` und `flzlib_db_objects` bleiben kleine, stabile Grenzen;
   Fachkomponenten greifen nicht direkt auf interne Dateien anderer
   Fachkomponenten zu.
 
@@ -143,7 +143,7 @@ Rolle, Modell und Denkstufe sind beim Start zu prüfen.
   vorgesehenen Block-APIs registriert. Versionen werden nachvollziehbar
   bestimmt; Inline-Code und globale CSS-Eingriffe bleiben begründet und klein.
 - Frontend-Shortcodes eigener Plugins werden bei redaktioneller Nutzung nach
-  Möglichkeit über `flz_ui_register_shortcode_block()` zusätzlich als Block
+  Möglichkeit über `flzlib_ui_register_shortcode_block()` zusätzlich als Block
   angeboten. Der Shortcode kann stabile Rendering-Grenze bleiben.
 - Übersetzbare UI-Texte verwenden die komponenteneigene Textdomain. Keine
   personenbezogenen, produktiven oder erfundenen fachlichen Scheindaten in

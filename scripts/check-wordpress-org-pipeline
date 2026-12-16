@@ -1,0 +1,169 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+inventory="$root/config/workspace-components.tsv"
+ruleset="$root/wordpress-org/phpcs-wordpress-org.xml"
+tools_tsv="$root/wordpress-org/cli-tools.tsv"
+pcp_parser="$root/scripts/pcp-json-error-count.php"
+
+require_clean_install=0
+only_slugs=()
+for arg in "$@"; do
+	case "$arg" in
+		--require-clean-install) require_clean_install=1 ;;
+		flz_*) only_slugs+=("$arg") ;;
+		*)
+			echo "Aufruf: $0 [--require-clean-install] [flz_slug ...]" >&2
+			exit 2
+			;;
+	esac
+done
+
+fail() {
+	echo "FEHLER: $*" >&2
+	exit 1
+}
+
+# Nur aus dem kanonischen Inventar ableiten; kuenftige Plugins werden mit
+# ihrer Registrierung in config/workspace-components.tsv automatisch erfasst.
+mapfile -t plugins < <(awk -F '\t' 'NR > 1 && $2 == "plugin" { print $1 "\t" $3 }' "$inventory")
+[[ ${#plugins[@]} -gt 0 ]] || fail 'keine Plugins im Inventar gefunden'
+if [[ ${#only_slugs[@]} -gt 0 ]]; then
+	filtered=()
+	for row in "${plugins[@]}"; do
+		IFS=$'\t' read -r _ slug <<<"$row"
+		for wanted in "${only_slugs[@]}"; do
+			[[ "$slug" == "$wanted" ]] && filtered+=("$row")
+		done
+	done
+	[[ ${#filtered[@]} -gt 0 ]] || fail "angegebene Slugs nicht im Inventar: ${only_slugs[*]}"
+	plugins=("${filtered[@]}")
+fi
+
+echo "=== Stufe 1: PHPCS + WPCS (kanonisches Ruleset) ==="
+for row in "${plugins[@]}"; do
+	IFS=$'\t' read -r path slug <<<"$row"
+	repo="$root/$path"
+	echo "--- $slug ---"
+	if [[ -x "$repo/vendor/bin/phpcs" ]]; then
+		(cd "$repo" && vendor/bin/phpcs --standard="$ruleset")
+	else
+		echo "PHPCS: skipped fuer $slug (vendor/bin/phpcs fehlt; in CI installiert der Workflow composer-Abhaengigkeiten)"
+	fi
+done
+
+echo
+echo "=== Stufe 2: Clean Install + Plugin Check (WP_DEBUG=true) ==="
+cache_dir="${TAGORE_WPORG_CACHE_DIR:-$root/.cache/wordpress-org-tools}"
+wp_version_pin="$(awk -F '\t' '$1 == "wp-cli" { print $2; exit }' "$tools_tsv")"
+pcp_version_pin="$(awk -F '\t' '$1 == "plugin-check" { print $2; exit }' "$tools_tsv")"
+wp_cli="${TAGORE_WP_CLI:-$cache_dir/bin/wp-cli-$wp_version_pin}"
+pcp_zip="${TAGORE_PCP_ZIP:-$cache_dir/plugin-check-$pcp_version_pin.zip}"
+db_host="${TAGORE_CLEAN_INSTALL_DB_HOST:-127.0.0.1:3306}"
+db_user="${TAGORE_CLEAN_INSTALL_DB_USER:-root}"
+db_pass="${TAGORE_CLEAN_INSTALL_DB_PASS:-}"
+wp_version="${TAGORE_WP_VERSION:-}"
+
+missing_clean_install=()
+[[ -x "$wp_cli" && -f "$pcp_zip" ]] || missing_clean_install+=('WP-CLI/plugin-check fehlen (scripts/install-wordpress-org-tools ausfuehren)')
+[[ -n "$db_pass" ]] || missing_clean_install+=('TAGORE_CLEAN_INSTALL_DB_PASS fehlt')
+{ command -v unzip >/dev/null && command -v zip >/dev/null; } || missing_clean_install+=('zip/unzip fehlen')
+if [[ ${#missing_clean_install[@]} -gt 0 ]]; then
+	if (( require_clean_install )); then
+		fail "Clean-Install-Stufe gefordert, aber: ${missing_clean_install[*]}"
+	fi
+	echo "Clean-Install-Stufe uebersprungen (${missing_clean_install[*]})."
+	echo "In CI ist diese Stufe mit --require-clean-install Pflicht."
+	echo
+	echo "OK: WordPress.org-Pipeline (PHPCS-Stufe) abgeschlossen."
+	exit 0
+fi
+
+# TAGORE_WP_CLI zeigt auf das wp-cli-Phar; es wird mit erhöhtem memory_limit
+# ueber die PHP-CLI ausgefuehrt (Extraktion des WP-Downloads braucht mehr
+# als das CLI-Default von 128M).
+wp() {
+	php -d memory_limit=512M "$wp_cli" --path="$1" --allow-root "${@:2}"
+}
+
+# wp db create/drop sind nicht nutzbar, wenn kein mysql-CLI installiert ist;
+# Datenbank anlegen/loeschen deshalb direkt per mysqli (PHP ist ohnehin Pflicht).
+db_manage() {
+	local action="$1" db="$2" host port
+	host="${db_host%%:*}"
+	port="${db_host##*:}"
+	[[ "$port" == "$db_host" ]] && port=3306
+	php -r '
+		[, $action, $db, $host, $port, $user, $pass] = $argv;
+		$m = new mysqli($host, $user, $pass, "", (int) $port);
+		if ($m->connect_error) {
+			fwrite(STDERR, "DB-Verbindung fehlgeschlagen: " . $m->connect_error . "\n");
+			exit(1);
+		}
+		$sql = "create" === $action ? "CREATE DATABASE IF NOT EXISTS `$db`" : "DROP DATABASE IF EXISTS `$db`";
+		if (!$m->query($sql)) {
+			fwrite(STDERR, "DB $action fehlgeschlagen: " . $m->error . "\n");
+			exit(1);
+		}
+	' "$action" "$db" "$host" "$port" "$db_user" "$db_pass"
+}
+
+for row in "${plugins[@]}"; do
+	IFS=$'\t' read -r path slug <<<"$row"
+	repo="$root/$path"
+	# wordpress.org-Slug mit Bindestrichen, damit Plugin Check dieselbe
+	# Textdomain-Pruefung wie beim ZIP-Upload-Scan anlegt.
+	hyphen_slug="${slug//_/-}"
+	db_name="tagore_ci_$slug"
+	work="$(mktemp -d)"
+	trap 'db_manage drop "$db_name" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
+
+	echo "--- $slug (Clean Install als $hyphen_slug) ---"
+	download_args=(core download --path="$work/wp")
+	[[ -n "$wp_version" ]] && download_args+=(--version="$wp_version")
+	wp "$work/wp" "${download_args[@]}"
+	cat >"$work/extra.php" <<'PHP'
+define('WP_DEBUG', true);
+define('WP_DEBUG_LOG', true);
+define('WP_DEBUG_DISPLAY', true);
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+PHP
+	wp "$work/wp" config create --dbname="$db_name" --dbuser="$db_user" --dbpass="$db_pass" --dbhost="$db_host" --skip-check --extra-php="$(<"$work/extra.php")"
+	# Clean Install gegen das exakte Release-Artefakt (so scannt auch das
+	# wordpress.org-Review-Team); das ZIP hat die Underscore-Wurzel, installiert
+	# wird unter dem Hyphen-Slug wie im Verzeichnis.
+	"$root/scripts/build-component-release" "$slug" "$repo" "$work/release"
+	db_manage create "$db_name"
+	wp "$work/wp" core install --url='http://localhost' --title='Clean Install' \
+		--admin_user=ci --admin_password=ci --admin_email=ci@example.com --skip-email
+	unzip -q "$work/release/$slug-"*.zip -d "$work/wp/wp-content/plugins/"
+	mv "$work/wp/wp-content/plugins/$slug" "$work/wp/wp-content/plugins/$hyphen_slug"
+
+	# WP-CLI selbst kann auf neueren PHP-Versionen eigene Deprecation-Hinweise
+	# ausgeben (phar://...); die duerfen nicht als Plugin-Fehler zaehlen.
+	activate_output="$(wp "$work/wp" plugin activate "$hyphen_slug" 2>&1)" \
+		|| { printf '%s\n' "$activate_output" >&2; fail "Aktivierung von $slug schlug fehl"; }
+	if printf '%s\n' "$activate_output" | grep -E 'Fatal error|Parse error|Uncaught|Warning:|Notice:|Deprecated:|Strict Standards:' | grep -v 'phar://' | grep -q .; then
+		printf '%s\n' "$activate_output" >&2
+		fail "Aktivierung von $slug erzeugt Fehler-/Hinweis-Ausgaben (WP_DEBUG aktiv)"
+	fi
+	unexpected="$(printf '%s\n' "$activate_output" | grep -v '^Success:' | grep -v "^Plugin '.*' activated\.$" | grep -v 'phar://' | grep -v '^[[:space:]]*$' || true)"
+	if [[ -n "$unexpected" ]]; then
+		printf '%s\n' "$unexpected" >&2
+		fail "Aktivierung von $slug gibt unerwartete Ausgaben aus (WP erlaubt bei Aktivierung keine Ausgabe)"
+	fi
+	wp "$work/wp" plugin is-active "$hyphen_slug" >/dev/null || fail "$slug ist nach der Aktivierung nicht aktiv"
+
+	wp "$work/wp" plugin install "$pcp_zip" --activate >/dev/null
+	wp "$work/wp" plugin check "$hyphen_slug" --format=json >"$work/pcp.json"
+	php "$pcp_parser" "$work/pcp.json"
+
+	db_manage drop "$db_name" >/dev/null
+	rm -rf "$work"
+	trap - EXIT
+done
+
+echo
+echo "OK: WordPress.org-Pipeline (PHPCS + Clean Install + Plugin Check) fuer ${#plugins[@]} Plugins bestanden."

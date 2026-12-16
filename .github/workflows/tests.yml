@@ -35,17 +35,17 @@ jobs:
               echo "$repository=main" >> "$GITHUB_OUTPUT"
             fi
           done < workspace/config/workspace-components.tsv
-      - name: flz_db_objects auschecken
+      - name: flzlib_db_objects auschecken
         uses: actions/checkout@v7
         with:
           repository: Filzmann/flz_db_objects
-          ref: ${{ steps.component-refs.outputs.flz_db_objects }}
+          ref: ${{ steps.component-refs.outputs.flzlib_db_objects }}
           path: workspace/repositories/flz_db_objects
-      - name: flz_ui_components auschecken
+      - name: flzlib_ui_components auschecken
         uses: actions/checkout@v7
         with:
           repository: Filzmann/flz_ui_components
-          ref: ${{ steps.component-refs.outputs.flz_ui_components }}
+          ref: ${{ steps.component-refs.outputs.flzlib_ui_components }}
           path: workspace/repositories/flz_ui_components
       - name: flz_shortcode_redirect auschecken
         uses: actions/checkout@v7
@@ -106,3 +106,109 @@ jobs:
       - name: Workspace und alle Komponenten prüfen
         working-directory: workspace
         run: ./scripts/check-fast
+
+  wordpress-org-pipeline:
+    name: WordPress.org-Pipeline (PHPCS, Plugin Check, Clean Install)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Workspace auschecken
+        uses: actions/checkout@v7
+        with:
+          path: workspace
+      - name: Komponenten-Referenzen bestimmen
+        id: component-refs
+        env:
+          CANDIDATE_REF: ${{ github.head_ref || github.ref_name }}
+        run: |
+          while IFS=$'\t' read -r component_path component_kind repository runtime_link; do
+            [[ "$component_path" == path ]] && continue
+            if git ls-remote --exit-code --heads "https://github.com/Filzmann/$repository.git" "refs/heads/$CANDIDATE_REF" >/dev/null 2>&1; then
+              echo "$repository=$CANDIDATE_REF" >> "$GITHUB_OUTPUT"
+            else
+              echo "$repository=main" >> "$GITHUB_OUTPUT"
+            fi
+          done < workspace/config/workspace-components.tsv
+      - name: flzlib_db_objects auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_db_objects
+          ref: ${{ steps.component-refs.outputs.flzlib_db_objects }}
+          path: workspace/repositories/flz_db_objects
+      - name: flzlib_ui_components auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_ui_components
+          ref: ${{ steps.component-refs.outputs.flzlib_ui_components }}
+          path: workspace/repositories/flz_ui_components
+      - name: flz_shortcode_redirect auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_shortcode_redirect
+          ref: ${{ steps.component-refs.outputs.flz_shortcode_redirect }}
+          path: workspace/repositories/flz_shortcode_redirect
+      - name: flz_elternsprechtag auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_elternsprechtag
+          ref: ${{ steps.component-refs.outputs.flz_elternsprechtag }}
+          path: workspace/repositories/flz_elternsprechtag
+      - name: flz_probeunterricht auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_probeunterricht
+          ref: ${{ steps.component-refs.outputs.flz_probeunterricht }}
+          path: workspace/repositories/flz_probeunterricht
+      - name: flz_ags auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_ags
+          ref: ${{ steps.component-refs.outputs.flz_ags }}
+          path: workspace/repositories/flz_ags
+      - name: flz-tagore auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz-tagore
+          ref: ${{ steps.component-refs.outputs['flz-tagore'] }}
+          path: workspace/repositories/flz-tagore
+      - name: flz_ibf_anmeldung auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/flz_ibf_anmeldung
+          ref: ${{ steps.component-refs.outputs.flz_ibf_anmeldung }}
+          path: workspace/repositories/flz_ibf_anmeldung
+      - name: PHP einrichten
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          extensions: mbstring, mysqli
+          tools: composer:v2
+      - name: Dev-Abhängigkeiten der Plugins installieren (PHPCS/WPCS)
+        run: |
+          for repository in workspace/repositories/flz_*; do
+            [[ -f "$repository/composer.json" ]] || continue
+            composer install --working-dir="$repository" --no-interaction --no-progress --prefer-dist
+          done
+      - name: WP-CLI und Plugin Check installieren (gepinnt + SHA-256)
+        working-directory: workspace
+        run: ./scripts/install-wordpress-org-tools
+      - name: WordPress.org-Pipeline für alle Plugins
+        working-directory: workspace
+        env:
+          TAGORE_CLEAN_INSTALL_DB_HOST: 127.0.0.1:3306
+          TAGORE_CLEAN_INSTALL_DB_USER: root
+          TAGORE_CLEAN_INSTALL_DB_PASS: root
+        run: ./scripts/check-wordpress-org-pipeline --require-clean-install

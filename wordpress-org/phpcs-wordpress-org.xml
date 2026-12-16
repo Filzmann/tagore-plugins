@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<ruleset name="Tagore WordPress.org Pipeline Baseline">
+	<description>Kanonisches PHPCS/WPCS-Ruleset der Workspace-Pipeline. Wird von scripts/check-wordpress-org-pipeline fuer jedes in config/workspace-components.tsv registrierte Plugin ausgefuehrt; gilt damit automatisch auch fuer kuenftige Plugins. Deckt die Security-Basislinie ab; die uebrigen wordpress.org-Regeln (PrefixAllGlobals, I18n, Plugin-Header) prueft Plugin Check in derselben Pipeline.</description>
+	<arg name="basepath" value="."/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="4"/>
+	<file>.</file>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/.git/*</exclude-pattern>
+	<rule ref="WordPress.Security.ValidatedSanitizedInput"/>
+	<rule ref="WordPress.Security.NonceVerification">
+		<exclude name="WordPress.Security.NonceVerification.Recommended"/>
+	</rule>
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<property name="customEscapingFunctions" type="array">
+				<element value="flzlib_ui_components_kses_html"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.DB.PreparedSQL"/>
+</ruleset>

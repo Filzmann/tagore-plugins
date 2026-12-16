@@ -110,7 +110,23 @@ Prüfpfade:
 ./scripts/check-quality-gates --policy
 ./scripts/check-quality-gates --commit <slug>
 ./scripts/check-quality-gates --release <slug>
+./scripts/check-wordpress-org-pipeline [--require-clean-install] # PHPCS/WPCS + Plugin Check + Clean Install
 ```
+
+`scripts/check-wordpress-org-pipeline` ist die WordPress.org-Pipeline für alle
+in `config/workspace-components.tsv` registrierten Plugins — einschließlich
+künftiger Plugins ab ihrer Registrierung. Stufe 1 prüft jedes Plugin mit dem
+kanonischen PHPCS/WPCS-Ruleset `wordpress-org/phpcs-wordpress-org.xml`.
+Stufe 2 installiert jedes Plugin in einer frischen WordPress-Installation
+mit `WP_DEBUG=true`, aktiviert es unter dem wordpress.org-Slug und bricht bei
+Fehlern oder Ausgaben ab; danach läuft Plugin Check
+(`wp plugin check --format=json`, ausgewertet über
+`scripts/pcp-json-error-count.php`). Die gepinnten Werkzeuge (WP-CLI,
+Plugin Check) liegen in `wordpress-org/cli-tools.tsv` und werden per
+`scripts/install-wordpress-org-tools` SHA-256-geprüft installiert. Stufe 2
+braucht eine erreichbare MySQL-Datenbank (`TAGORE_CLEAN_INSTALL_DB_*`) und
+WP-CLI; in CI ist sie als Job `wordpress-org-pipeline` mit
+`--require-clean-install` Pflicht, lokal genügt Stufe 1.
 
 Der lokale Integrationscheck setzt laufendes DDEV voraus. Ein erfolgreicher
 Schnellcheck ersetzt keine Browser-, Accessibility- oder echte

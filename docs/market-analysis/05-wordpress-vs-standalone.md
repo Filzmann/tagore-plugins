@@ -6,10 +6,10 @@ Stand: 2026-12-06, Codebasis Workspace `ef1430f5`. Maschinenlesbar: `data/wordpr
 
 | Schicht | Umsetzung im Portfolio | Portierungsaufwand ohne WordPress |
 | --- | --- | --- |
-| Datenhaltung | eigene Custom Tables via `FlzDbObject` (`dbDelta`, `$wpdb->prepare`, Transaktionen via `FlzDbTransaction`) — **keine CPTs, keine Post-Meta, keine WP-User als Eltern** (Eltern sind eigene Datensätze in `flz_est_parents`/`flz_pu_participants`) | gering–mittel: DB-Layer hinter `FlzDbObject` austauschbar (z. B. PDO/Doctrine); Schema-Migrationen bereits versioniert/idempotent |
+| Datenhaltung | eigene Custom Tables via `FlzlibDbObject` (`dbDelta`, `$wpdb->prepare`, Transaktionen via `FlzlibDbTransaction`) — **keine CPTs, keine Post-Meta, keine WP-User als Eltern** (Eltern sind eigene Datensätze in `flz_est_parents`/`flz_pu_participants`) | gering–mittel: DB-Layer hinter `FlzlibDbObject` austauschbar (z. B. PDO/Doctrine); Schema-Migrationen bereits versioniert/idempotent |
 | Fachlogik | Services/Controller (`FlzPuRegistrationService`, `FLZ_AGS_Plugin`, EST-`includes/`) rufen WP-APIs punktuell (`wp_mail`, `sanitize_text_field`, Cron-Hooks) | mittel: Mail/Cron/Sanitizing müssten ersetzt werden; fachliche Regeln (Kapazität, Tokens, Freigabe) sind großteils WP-frei |
 | Benutzer & Berechtigungen | WP-Rollen/Capabilities nur für **Admins** (`flz_est_editor`, `flz_pu_editor`, AG-Rollen); öffentliche Akteure (Eltern/Schüler) sind **keine WP-User** — eigene Token-Auth | gering für öffentliche Flows (schon entkoppelt); mittel für Admin (Roles/Caps müssten nachgebaut werden) |
-| Darstellung | Shortcodes + Gutenberg-Blöcke via `flz_ui_register_shortcode_block()`, Templates mit `flz_ui()`-Renderer | hoch: komplettes Frontend-Rendering müsste ersetzt werden (oder headless via REST — haben wir nicht) |
+| Darstellung | Shortcodes + Gutenberg-Blöcke via `flzlib_ui_register_shortcode_block()`, Templates mit `flzlib_ui()`-Renderer | hoch: komplettes Frontend-Rendering müsste ersetzt werden (oder headless via REST — haben wir nicht) |
 | REST/API | **keine REST-Routen** in allen drei Fachplugins [REPO: grep] | Standalone/SaaS bräuchte API — heute nicht vorhanden, also Zusatzaufwand |
 | E-Mail | `wp_mail()` + `phpmailer_init` (multipart) | gering (eigene Mailer-Schicht) |
 | Cron/Automatisierung | WP-Cron (`flzest_hourly_…`, `flzpu_hourly_…`, `flz_ags_hourly_…`, Retention-Crons) | gering (System-Cron) |
