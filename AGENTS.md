@@ -78,7 +78,14 @@ Rolle, Modell und Denkstufe sind beim Start zu prüfen.
   registrierten, eigenständigen Git-Repositories unter `repositories/`.
 - Neue Plugins verwenden `flz_<name>`, neue Themes `flz-<name>` als Slug.
   Hooks, Optionen, Tabellen, REST-Routen, Nonce-Actions, Handles, PHP-Symbole
-  und Textdomains erhalten einen daraus eindeutig abgeleiteten Präfix.
+  und Textdomains erhalten einen daraus eindeutig abgeleiteten Präfix. Dieser
+  Präfix muss wegen der wordpress.org-Regel „Generic function/class/define/
+  namespace/option names" mindestens 4 Zeichen lang sein und darf nicht `wp_`,
+  `_` oder `__` sein (Slug und Textdomain bleiben davon unberührt; die Textdomain
+  entspricht dem Slug). Ableitung: `flz_ags` → `flzags_`/`Flzags`/`FLZAGS_`,
+  `flz_elternsprechtag` → `flzest_`/`Flzest`/`FLZEST_`. Erzwungen durch
+  `scripts/scan-wordpress-org-prefixes.php` als Stufe 0 der
+  wordpress.org-Pipeline.
 - Eigene Komponenten werden in `../tagore-local/public/wp-content/plugins`
   beziehungsweise `themes` ausschließlich per Symlink bereitgestellt. Im
   Laufzeitverzeichnis wird kein eigener Quellcode direkt bearbeitet.
@@ -109,6 +116,12 @@ Rolle, Modell und Denkstufe sind beim Start zu prüfen.
   WordPress-Funktionen sanitizen. Ausgaben spät und kontextbezogen escapen.
   Schreibende Browser-Requests brauchen Capability-Prüfung und Nonce; REST
   braucht einen echten `permission_callback`.
+- Öffentliche Schreibpfade speichern ausschließlich neu aus validierten
+  Requestdaten erzeugte Datensätze. Ein per Request-ID aus der Datenbank
+  geladenes, bereits persistiertes Objekt darf nicht per Request-Daten mutiert
+  und danach per `save()` (UPDATE) geschrieben werden — stets Kopie
+  (`new_record_copy()`) oder INSERT verwenden. Sicherheitsgrenzen belegen
+  mindestens einen erlaubten und einen verweigerten Fall (Allow/Deny-Test).
 - SQL-Werte werden über `$wpdb->prepare()` oder kontrollierte Helper aus
   `flzlib_db_objects` gebunden. Tabellen- und Spaltennamen stammen niemals aus
   ungeprüften Requestdaten.

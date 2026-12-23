@@ -364,3 +364,107 @@ aus dem Tag erzeugt.
 - [ ] Datenschutzerklärung/Impressum auf der eigenen Vertriebsseite verlinkt
       (Templates: `docs/legal-templates/`)
 - [ ] Freigabe des Betreibers für den SVN-Commit liegt vor (separate Freigabe-Grenze)
+
+## Review-Runde 2026-12 (flz_elternsprechtag 1.2.6) — Funde, Fixes, Prävention
+
+Zwei Fundklassen aus dem Review (R flz-elternsprechtag/filzmann/9Dec26/T3):
+
+1. **Sicherheitslücke (AI-Scan „Other possible issues"):** Der Wartelisten-Pfad
+   konnte über eine gebuchte Termin-ID das persistierte Eltern-Objekt per UPDATE
+   überschreiben. Fix: `flzest_set_parent()` übernimmt keine persistierten
+   Eltern-Objekte mehr, `flzest_join_waitlist()` speichert nur nach
+   `FlzestParent::new_record_copy()` (immer INSERT). Regressionstest:
+   `tests/test-waitlist-parent-isolationTest.php` in `flz_elternsprechtag`.
+2. **Präfix-Regel (>= 4 Zeichen, nicht `wp_`/`_`/`__`):** workspace-weiter Rename
+   `flz_*`/`Flz*` -> slug-abgeleitet `flzest_`/`flzpu_`/`flzags_`/`flzibf_`/`flzsr_`/
+   `flztagore_` bzw. `flzlib*` in den Shared-Libs. Slugs und Textdomains bleiben
+   unverändert (Textdomain = Slug ist Pflicht). Erzwungen durch
+   `scripts/scan-wordpress-org-prefixes.php` als **Stufe 0** der
+   wordpress.org-Pipeline (lokal + CI) — inklusive Klassenkonstanten mit
+   String-Werten (dort sitzen Caps/Rollen/Hook-Namen häufig); Vertrag in
+   `tests/check-wordpress-org-pipeline-contract.sh`. Langfristig zusätzlich
+   PHPCS `PrefixAllGlobals` mit konfiguriertem Präfix im kanonischen Ruleset.
+
+**Migration für Bestandsinstallationen** (die Plugins laufen produktiv an einer
+Schule): Jede betroffene Komponente benennt ihre persistenten Legacy-Identifier
+einmalig und idempotent um (Flag-Option pro Komponente):
+
+- Tabellen per `RENAME TABLE` (nur wenn Ziel fehlt), **vor** `create_table()`.
+- Optionen per LIKE-Rename unter Erhalt des Autoload-Werts (Ziel existiert -> nur Alt löschen).
+- Cron-Hooks im `cron`-Array umbenennen (alte Namen entfernt).
+- Rollen + Capabilities in `wp_options user_roles` **und** in `wp_usermeta`
+  (`{prefix}capabilities` pro User) umbenennen — sonst verlieren User die Rolle.
+- ibf zusätzlich: Post-Types in `wp_posts`, Meta-Keys in `wp_postmeta`, Shortcode
+  per `REPLACE` in `post_content` plus einmalig `flush_rewrite_rules()`.
+- Uninstall löscht die Flag-Option mit.
+
+**Pflicht-Checkliste für jeden Präfix-/Slug-Rename** (aus den Review-Funden
+2026-12 abgeleitet, verbindlich anzuwenden):
+
+1. Persistente Identifier vollständig inventarisieren: Tabellen, Optionen
+   (Autoload-Wert erhalten), Cron-Hooks, Rollen/Caps in `user_roles` **und**
+   `usermeta capabilities`, CPTs, Meta-Keys, Shortcode-/Content-Vorkommen,
+   Rewrite-Regeln (`flush_rewrite_rules()`), Uninstall der Flag-Option.
+2. Nie vorhandene Zielwerte überschreiben; Flag-gesteuert genau einmal,
+   idempotent wiederholbar.
+3. Tabellennamen aus der Ableitungsregel bestimmen
+   (`class_to_table_base() . 's'`), nie raten; alle Klassennamen auf
+   konsistentes CamelCase-Präfix prüfen (Case-Rreste wie `flzEst…` sind
+   funktional unsichtbar, aber unsauber).
+4. JS-Globals der Admin-Oberfläche mit umbenennen (PHP-Seite der
+   `wp_localize_script`-Übergabe und JS-Konsument konsistent halten).
+5. Nach der Migration gegen die Live-Instanz verifizieren:
+   `SHOW TABLES LIKE '%alt%'`, Optionen/Rollen per WP-CLI, Restbestand
+   dokumentieren.
+
+### Verifikation 2026-12 (DDEV-Live-Check gegen tagore-local)
+
+- Upgrade-Pfad simuliert (`flzest_db_version` auf 2.7.0 gesetzt, `FlzestSchemaMigrator::maybe_upgrade()` twice): idempotent, Version danach 2.8.0.
+- `flz_est_waitlists` wurde korrekt auf `flzest_waitlists` umbenannt (1 Datensatz erhalten); Rolle `flzest_editor` und Capability `flzest` in `user_roles` vorhanden, Alt-Namen entfernt. Restbestand: leere `flz_est_appointments` (Ziel existierte bereits — Designentscheidung: vorhandene Zieltabelle wird nie überschrieben).
+- AGS/IBF/Theme: Flag-Optionen gesetzt, Optionen/Rollen auf `flzags_*`/`flzibf_*`/`flztagore_*` migriert; Cron-Hooks nur noch `flzibf_erinnerung_cron`.
+- Sicherheitsregression live gegen die DDEV-DB: Wartelisten-Eintrag mit persistierter Fremd-Eltern-ID legt neuen Eltern-Datensatz an, Original bleibt unverändert (`tests/test-waitlist-parent-isolationTest.php` + Live-Skript).
+- Live-Registrierung: Shortcode `flzest`, CPTs `flzibf_anmeldung`/`flzibf_fortbildung`, Rollen `flzest_editor`/`flzags_*`/`flzibf_verwalter`/`flzpu_editor` aktiv.
+- Neu gefunden und behoben bei der Live-Verifikation: Rename-Mapping der Wartelisten-Tabelle (`flz_est_waitlists`, abgeleitet aus `class_to_table_base().'s'`) korrigiert, `FlzestWaitlist::create_table()` idempotent bei jedem Upgrade; Klassen-Camelcase vereinheitlicht (`FlzestAppointment`); JS-Global `flzAgsAdmin` konsistent auf `FlzagsAdmin` umgestellt.
+
+### Clean Install + Plugin Check (PCP) 2026-12, lokal gegen DDEV ausgefuehrt
+
+Stufe 2 der Pipeline lokal nachgestellt (ZIP aus dem Arbeitsbaum, da der
+Releasebau ein sauberes Repo verlangt; frische WP-Installation je Plugin,
+WP_DEBUG=true, `wp plugin check`): **alle 7 Plugins 0 ERRORs** —
+`flz_elternsprechtag` zusaetzlich **0 WARNINGs** (Einreichung Kandidat #1).
+
+Dabei neu gefunden und gefixt:
+- `flz_ui_components`: Textdomain in Uebersetzungen war `flz_ui_components`
+  statt slug-konformer `flz-ui-components` (26 PCP-Errors) — korrigiert;
+  `scripts/sync-vendored-libs` rewritten, damit die Textdomain-Umschreibung der
+  vendored Kopien auch die Hyphen-Form trifft (sonst TextDomainMismatch im
+  Fachplugin-ZIP).
+- `flz_ibf_anmeldung` (8 PCP-Errors): zwei fehlende `translators:`-Kommentare,
+  unescaped `$nc_url` im Admin (jetzt `esc_attr` am Output), CSV-Download per
+  `echo` (jetzt mit Begruendung per `phpcs:ignore`, CSV-Kontext), Template-Echo
+  zusaetzlich per `wp_kses` abgesichert.
+- Slow-Query-Warnings (`meta_value`) in den Migrations-Routinen
+  (est/pu/ags) per `phpcs:ignore` mit Begruendung versehen; `error_log`-Fallback
+  in `flz_shortcode_redirect` ebenfalls.
+
+Bekannte, akzeptierte WARNINGs (keine Blocker): `PrefixAllGlobals.
+NonPrefixedVariableFound` fuer template-lokale Variablen (ags/ibf) sowie in ibf
+`NonceVerification.*`-Hinweise auf Dispatcher-Zeilen, deren Handler die Nonce
+je Aktion verifizieren (wp_verify_nonce in handle_*), und `InputNotSanitized`-
+Hinweise auf wp_unslash-Lesezugriffe hinter verifizierten Nonces.
+
+### Warning-Bereinigung 2026-12 (PCP, nach Clean-Install-Runde)
+
+PCP-Stand nach Bereinigung (Clean Install, WP_DEBUG=true, ZIP aus Arbeitsbaum):
+**alle 7 Plugins 0 ERRORs**; 6 von 7 auch **0 WARNINGs**. Nur `flz_ibf_anmeldung`
+hat noch 32 WARNINGs, alles `NonceVerification.Recommended` (read-only GET-Parameter
+auf Capability-geprueften Admin-Seiten — Nonce dort nicht erforderlich).
+
+Weggekratzt u. a.: 163 `PrefixAllGlobals`-Warnungen auf Template-Variablen (per
+begruendeter file-scoped `phpcs:disable`, da Templates per extract() im Funktions-Scope
+laufen), 15 `NonceVerification.Missing` (Dispatcher verifizieren Nonce jetzt vor dem
+Lesen der POST-Flags; Handler verifizieren erneut), 40 `InputNotSanitized` (Sanitizer
+jetzt an der Read-Site; Arrays mit begruendetem phpcs:ignore, Handler validiert),
+Core-Polyfills `is_wp_error`/`WP_Error` entfernt (Review-Anti-Pattern), readme-Name
+an Header angeglichen, manuelles `load_plugin_textdomain` entfernt (WP >= 4.6 auto), Domain
+Path entfernt, `error_log`-Fallbacks mit Begruendung versehen.

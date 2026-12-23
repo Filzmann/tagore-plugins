@@ -22,7 +22,7 @@ fail() {
 }
 
 # Fachplugins, die die Shared-Libraries als vendored Kopie unter lib/ mitführen.
-consumers=(flz_elternsprechtag flz_probeunterricht flz_ags)
+consumers=(flz_elternsprechtag flz_probeunterricht flz_ags flz_ibf_anmeldung)
 libs=(flz_db_objects flz_ui_components)
 
 for consumer in "${consumers[@]}"; do
@@ -102,7 +102,7 @@ build_lib_tree() {
 	cp "$lib_repo/LICENSE" "$target/LICENSE"
 	if [[ "$lib_slug" == "flz_db_objects" ]]; then
 		local f
-		for f in FlzDbObject.php FlzDbObjectsException.php FlzDbTransaction.php FlzCsvImportStage.php FlzPerson.php FlzZeitraum.php; do
+		for f in FlzDbObject.php FlzDbObjectsException.php FlzDbTransaction.php FlzlibCsvImportStage.php FlzlibPerson.php FlzlibZeitraum.php; do
 			[[ -f "$lib_repo/$f" ]] || fail "Lib-Datei fehlt: repositories/$lib_slug/$f"
 			cp "$lib_repo/$f" "$target/$f"
 		done
@@ -116,7 +116,7 @@ build_lib_tree() {
 	# Textdomain der vendored Kopie auf die Consumer-Domain umschreiben (nur
 	# einfache Anfuehrungszeichen; Funktions-/Konstanten-Namen bleiben stehen).
 	find "$target" -type f -name '*.php' -print0 \
-		| xargs -0 -r sed -i "s/'${lib_slug}'/'${consumer_domain}'/g"
+		| xargs -0 -r sed -i "s/'${lib_slug}'/'${consumer_domain}'/g; s/'${lib_slug//_/-}'/'${consumer_domain}'/g"
 }
 
 # write_loader <consumer> <out_root>: Generiert lib/loader.php für genau einen Consumer.

@@ -41,6 +41,10 @@ grep -Fq 'config/workspace-components.tsv' "$pipeline" \
 	|| fail 'Pipeline leitet die Plugin-Menge nicht aus dem kanonischen Inventar ab.'
 grep -Fq 'pcp-json-error-count.php' "$pipeline" \
 	|| fail 'Pipeline wertet Plugin-Check-Ergebnisse nicht ueber pcp-json-error-count.php aus.'
+grep -Fq 'scan-wordpress-org-prefixes.php' "$pipeline" \
+	|| fail 'Pipeline prueft die wordpress.org-Praefix-Regel nicht ueber scan-wordpress-org-prefixes.php.'
+[[ -f "$workspace/scripts/scan-wordpress-org-prefixes.php" ]] \
+	|| fail 'Praefix-Skript fehlt: scripts/scan-wordpress-org-prefixes.php'
 grep -Fq 'WP_DEBUG' "$pipeline" \
 	|| fail 'Clean-Install-Stufe aktiviert WP_DEBUG nicht.'
 grep -Fq 'plugin activate' "$pipeline" \

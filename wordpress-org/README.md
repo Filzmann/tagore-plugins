@@ -14,8 +14,16 @@ im Inventar stehen:
   `scripts/install-wordpress-org-tools` installiert die Artefakte
   pruefsummengeprueft in einen lokalen Cache.
 
-Die Pipeline selbst besteht aus zwei Stufen:
+Die Pipeline selbst besteht aus drei Stufen:
 
+0. **Präfix-Regel** (`scripts/scan-wordpress-org-prefixes.php`, statisch):
+   Bildet die Review-Regel „Generic function/class/define/namespace/option
+   names" lokal ab. Jedes eigene globale Symbol (Funktionen, Klassen,
+   Konstanten, Namespaces, defines) sowie Hook-/Options-/Handle-Strings muss
+   ein Präfix mit mindestens 4 Zeichen tragen; `wp_`, `_` und `__` als Präfix
+   sind reserviert. Core-Hooks von WordPress (z. B. `wp_enqueue_scripts`,
+   `the_content`) sind ausgenommen. So werden Präfix-Befunde des Review-Teams
+   vor dem Upload lokal sichtbar.
 1. **PHPCS + WPCS** (statisch, ohne Datenbank) gegen jedes Plugin.
 2. **Clean Install + Plugin Check** (WP-CLI gegen frische WordPress-Installation
    mit `WP_DEBUG=true`): Das Plugin wird unter seinem wordpress.org-Slug

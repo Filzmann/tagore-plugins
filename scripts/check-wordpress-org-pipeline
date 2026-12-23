@@ -41,6 +41,15 @@ if [[ ${#only_slugs[@]} -gt 0 ]]; then
 	plugins=("${filtered[@]}")
 fi
 
+echo "=== Stufe 0: wordpress.org-Praefix-Regel (>= 4 Zeichen, keine reservierten Praefixe) ==="
+plugin_dirs=()
+for row in "${plugins[@]}"; do
+	IFS=$'\t' read -r path _slug <<<"$row"
+	plugin_dirs+=("$root/$path")
+done
+php "$root/scripts/scan-wordpress-org-prefixes.php" "${plugin_dirs[@]}"
+
+echo
 echo "=== Stufe 1: PHPCS + WPCS (kanonisches Ruleset) ==="
 for row in "${plugins[@]}"; do
 	IFS=$'\t' read -r path slug <<<"$row"
