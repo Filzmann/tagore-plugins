@@ -136,6 +136,8 @@ if [[ "$mode" == '--commit' ]]; then
 	git -C "$repo" diff --name-only
 	"$repo/scripts/check-fast"
 	git -C "$repo" diff --check
+	# wordpress.org Review 2026-12: Präfix-Regel (>=4 Zeichen) lokal vorab enforced.
+	php "$workspace/scripts/scan-wordpress-org-prefixes.php" "$repo"
 	echo "Commit-Gate: OK ($requested_slug)"
 	exit 0
 fi
@@ -160,5 +162,10 @@ for path in "$workspace" "${component_paths[@]/#/$workspace/}"; do
 		exit 1
 	fi
 done
+# wordpress.org Review 2026-12: neue Anforderungen als Release-Pflicht verankert —
+# Präfix-Scan (>=4 Zeichen) und Pipeline-Vertrag (PHPCS/Clean-Install/PCP/ZIP)
+# muessen zusammen mit dem Release-Gate gruen sein.
+php "$workspace/scripts/scan-wordpress-org-prefixes.php" "$repo"
+bash "$workspace/tests/check-wordpress-org-pipeline-contract.sh"
 "$workspace/scripts/check-fast"
 echo "Release-Gate: OK ($requested_slug)"
