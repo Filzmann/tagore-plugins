@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Misst die PHP-Line-Coverage aller registrierten Komponenten, fasst sie in
+# build/coverage/php-summary.tsv (inkl. TOTAL-Zeile) zusammen und prüft die
+# workspace-weiten Baselines aus config/quality-gates.tsv. Orientiert sich am
+# Gate-Modell von br-nextcloud-apps: pro Komponente ohne Ausgleich über andere
+# Komponenten, plus workspace-weiter Gesamt-Floor (MIN_TOTAL_PHP_COVERAGE).
+
+export LC_ALL=C
+
+workspace="$(cd "$(dirname "$0")/.." && pwd)"
+inventory="$workspace/config/workspace-components.tsv"
+quality_config="$workspace/config/quality-gates.tsv"
+min_total="${MIN_TOTAL_PHP_COVERAGE:-0}"
+
+fail() {
+	echo "ERROR: $*" >&2
+	exit 1
+}
+
+[[ $# -eq 1 ]] || fail 'Aufruf: scripts/measure-workspace-php-coverage <phpcov>'
+phpcov="$(realpath "$1")"
+[[ -x "$phpcov" ]] || fail "phpcov ist nicht ausführbar: $phpcov"
+php -r 'exit(extension_loaded("xdebug") ? 0 : 1);' \
+	|| fail 'PHP-Coverage benötigt Xdebug; die Messung wurde nicht als bestanden markiert.'
+
+output="$workspace/build/coverage"
+summary="$output/php-summary.tsv"
+rm -rf "$output"
+mkdir -p "$output"
+printf 'slug\texecutable_lines\tcovered_lines\tline_coverage_percent\n' > "$summary"
+
+while IFS=$'\t' read -r path kind slug _runtime_link; do
+	[[ "$path" == "path" ]] && continue
+	[[ "$kind" == "plugin" || "$kind" == "theme" ]] || continue
+	phase="$(awk -F '\t' -v slug="$slug" '$1 == slug { print $2; exit }' "$quality_config")"
+	# Coverage wird erst ab Übernahmephase 1 erhoben.
+	[[ "$phase" =~ ^[0-9]+$ ]] && (( phase >= 1 )) || continue
+	echo "== $slug: PHP-Coverage =="
+	line="$("$workspace/scripts/measure-component-php-coverage" \
+		"$slug" "$workspace/$path" "$phpcov" "$output/$slug" | tail -1)"
+	printf '%s\n' "$line" >> "$summary"
+done < "$inventory"
+
+awk -F '\t' '
+	NR > 1 { executable += $2; covered += $3 }
+	END {
+		percent = executable == 0 ? 0 : covered / executable * 100;
+		printf "TOTAL\t%d\t%d\t%.2f\n", executable, covered, percent;
+	}
+' "$summary" >> "$summary"
+
+total_percent="$(awk -F '\t' '$1 == "TOTAL" { print $4 }' "$summary")"
+if ! awk -v actual="$total_percent" -v minimum="$min_total" 'BEGIN { exit(actual + 0 >= minimum + 0 ? 0 : 1) }'; then
+	fail "Gesamt-PHP-Line-Coverage ${total_percent} % liegt unter dem Mindestwert ${min_total} %."
+fi
+
+"$workspace/scripts/check-php-coverage-baseline" "$summary"
+
+echo "Coverage-Bericht: $summary"
+column -t -s $'\t' "$summary" 2>/dev/null || cat "$summary"

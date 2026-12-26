@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Gleitkomma-Vergleiche (Coverage-Prozente wie 54.05) müssen locale-unabhängig
+# bleiben; unter LC_NUMERIC=de_DE schlägt awk/printf sonst fehl.
+export LC_ALL=C
+
+workspace="$(cd "$(dirname "$0")/.." && pwd)"
+quality_config="$workspace/config/quality-gates.tsv"
+
+fail() {
+	echo "ERROR: $*" >&2
+	exit 1
+}
+
+[[ $# -eq 1 ]] || fail 'Aufruf: scripts/check-php-coverage-baseline <Coverage-Zusammenfassung.tsv>'
+summary="$1"
+[[ -f "$summary" ]] || fail "Coverage-Zusammenfassung fehlt: $summary"
+[[ -f "$quality_config" ]] || fail "config/quality-gates.tsv fehlt."
+
+# Gesamt-Mindestwert für die workspace-weite PHP-Line-Coverage (TOTAL-Zeile).
+# Vor der ersten reproduzierbaren Gesamtmessung ist der Default 0; danach wird
+# der gemessene Wert als Floor eingetragen und nur angehoben.
+min_total="${MIN_TOTAL_PHP_COVERAGE:-0}"
+awk -v value="$min_total" 'BEGIN { exit !(value >= 0 && value <= 100) }' \
+	|| fail "MIN_TOTAL_PHP_COVERAGE liegt außerhalb 0 bis 100: $min_total"
+
+awk -F '\t' -v summary="$summary" -v min_total="$min_total" '
+	function report(message) {
+		print message > "/dev/stderr";
+		errors++;
+	}
+
+	NR == FNR {
+		if (FNR == 1) {
+			if ($1 != "slug" || $2 != "adoption_phase" || $6 != "php_baseline_percent") {
+				report("Ungültiger quality-gates.tsv-Header.");
+			}
+			next;
+		}
+		if ($6 == "pending" || $6 == "n/a") next;
+		if ($6 !~ /^[0-9]+([.][0-9]+)?$/) {
+			report("Ungültige PHP-Baseline für " $1 ": " $6);
+			next;
+		}
+		if ($1 in baseline) {
+			report("Doppelte Baseline-Zeile: " $1);
+			next;
+		}
+		order[++baselineCount] = $1;
+		baseline[$1] = $6 + 0;
+		baselineText[$1] = $6;
+		next;
+	}
+
+	FNR == 1 {
+		if ($1 != "slug" || $2 != "executable_lines" || $3 != "covered_lines" || $4 != "line_coverage_percent") {
+			report("Ungültiger Coverage-Header in " summary ".");
+		}
+		next;
+	}
+
+	{
+		if ($1 == "" || $4 !~ /^[0-9]+([.][0-9]+)?$/) {
+			report("Ungültige Coverage-Zeile: " $0);
+			next;
+		}
+		if ($1 == "TOTAL") {
+			totalText = $4;
+			total = $4 + 0;
+			next;
+		}
+		if ($1 in actual) {
+			report("Doppelte Coverage-Zeile: " $1);
+			next;
+		}
+		actual[$1] = $4 + 0;
+		actualText[$1] = $4;
+	}
+
+	END {
+		if (total == "") {
+			report("Coverage-Zeile TOTAL fehlt in " summary ".");
+		}
+		for (i = 1; i <= baselineCount; i++) {
+			slug = order[i];
+			if (!(slug in actual)) {
+				report("Coverage-Zeile fehlt: " slug);
+				continue;
+			}
+			# Kein Ausgleich über Komponenten hinweg: ein Rückgang einer
+			# einzelnen Komponente wird auch dann abgelehnt, wenn eine andere
+			# Komponente den Gesamtwert ausgleicht.
+			if (actual[slug] + 0.000001 < baseline[slug]) {
+				report(slug ": " actualText[slug] " % liegt unter der Baseline " baselineText[slug] " %.");
+			}
+		}
+		for (slug in actual) {
+			if (!(slug in baseline)) {
+				report("Coverage-Zeile ohne konfigurierte Baseline: " slug);
+			}
+		}
+		if (total != "" && total + 0.000001 < min_total + 0) {
+			report("Gesamt-PHP-Coverage " totalText " % liegt unter dem Mindestwert " min_total " %.");
+		}
+		if (errors > 0) exit 1;
+		print "PHP-Coverage-Baseline (workspace-weit): OK";
+	}
+' "$quality_config" "$summary"

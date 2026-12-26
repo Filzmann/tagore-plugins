@@ -76,6 +76,17 @@ normalen Rollout-Regeln erhöht werden dürfen.
   Rückgang blockiert CI und Commit-Gate.
 - Baselines werden nur angehoben. Eine Absenkung braucht eine ausdrückliche,
   dokumentierte Entscheidung mit Ursache und Rückgewinnungsplan.
+- Die verbindlichen PHP-Baselines liegen pro Komponente in
+  `config/quality-gates.tsv` (`php_baseline_percent`). Zusätzlich wird die
+  workspace-weite Gesamt-Coverage gegen einen Gesamt-Floor geprüft
+  (`MIN_TOTAL_PHP_COVERAGE`, bis zur ersten reproduzierbaren Gesamtmessung 0).
+  Das Gate-Modell orientiert sich an br-nextcloud-apps: `scripts/measure-workspace-php-coverage`
+  fasst alle Komponenten in `build/coverage/php-summary.tsv` (inkl.
+  `TOTAL`-Zeile) zusammen, `scripts/check-php-coverage-baseline` vergleicht
+  die Zusammenfassung mit den Baselines. Ein Rückgang einer einzelnen
+  Komponente wird auch dann abgelehnt, wenn eine andere Komponente den
+  Gesamtwert ausgleicht (kein Ausgleich über Komponenten hinweg); fehlende
+  Komponenten-Zeilen werden ebenfalls abgelehnt.
 - Ziel sind mindestens 85 Prozent Line-Coverage je Sprache und Komponente.
   Die Baseline-Ratsche erlaubt die schrittweise Sanierung von Altcode, senkt
   aber nicht die 85-Prozent-Anforderung für neuen oder wesentlich geänderten

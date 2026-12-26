@@ -29,7 +29,9 @@ for required in \
 	"$workspace/tests/coverage/execute-component-smoke.php" \
 	"$workspace/scripts/measure-component-php-coverage" \
 	"$workspace/scripts/measure-component-js-coverage" \
-	"$workspace/scripts/check-coverage-baseline"; do
+	"$workspace/scripts/measure-workspace-php-coverage" \
+	"$workspace/scripts/check-coverage-baseline" \
+	"$workspace/scripts/check-php-coverage-baseline"; do
 	[[ -f "$required" ]] || fail "Coverage-Pflichtdatei fehlt: ${required#"$workspace/"}"
 done
 
@@ -39,7 +41,9 @@ require_text "$workspace/.gitignore" 'node_modules/'
 for executable in \
 	"$workspace/scripts/measure-component-php-coverage" \
 	"$workspace/scripts/measure-component-js-coverage" \
-	"$workspace/scripts/check-coverage-baseline"; do
+	"$workspace/scripts/measure-workspace-php-coverage" \
+	"$workspace/scripts/check-coverage-baseline" \
+	"$workspace/scripts/check-php-coverage-baseline"; do
 	[[ -x "$executable" ]] || fail "Coverage-Skript ist nicht ausführbar: ${executable#"$workspace/"}"
 done
 php -l "$workspace/tests/coverage/merge-clover.php" >/dev/null
@@ -122,5 +126,38 @@ for slug in flz_db_objects flz_shortcode_redirect flz_elternsprechtag flz_probeu
 		fail "Komponente ohne Produkt-JavaScript hat einen künstlichen JS-Coverage-Runner: $slug"
 	fi
 done
+
+# Workspace-weite PHP-Coverage-Baseline (orientiert an br-nextcloud-apps):
+# Zusammenfassung mit TOTAL-Zeile, pro Komponente ohne Ausgleich, plus
+# workspace-weiter Gesamt-Floor über MIN_TOTAL_PHP_COVERAGE.
+workspace_summary="$(mktemp -d)/php-summary.tsv"
+{
+	printf 'slug\texecutable_lines\tcovered_lines\tline_coverage_percent\n'
+	while IFS=$'\t' read -r slug _phase _commit _ci _pt php_baseline _pg _jt _jb _jg _acc _arch _rel; do
+		[[ "$slug" == 'slug' ]] && continue
+		[[ "$php_baseline" =~ ^[0-9]+([.][0-9]+)?$ ]] || continue
+		printf '%s\t100\t100\t%s\n' "$slug" "$php_baseline"
+	done < "$quality_config"
+	printf 'TOTAL\t100\t100\t100.00\n'
+} > "$workspace_summary"
+"$workspace/scripts/check-php-coverage-baseline" "$workspace_summary" >/dev/null \
+	|| fail 'Workspace-PHP-Coverage-Baseline akzeptiert exakt erreichte Baselines nicht.'
+regress_summary="$(mktemp -d)/php-summary.tsv"
+awk -F '\t' -v slug="flz_db_objects" 'BEGIN { OFS = "\t" } $1 == slug { $4 = "0.00"; print; next } { print }' \
+	"$workspace_summary" > "$regress_summary"
+if "$workspace/scripts/check-php-coverage-baseline" "$regress_summary" >/dev/null 2>&1; then
+	fail 'Workspace-PHP-Coverage-Rückgang einer Komponente wird nicht blockiert.'
+fi
+low_total_summary="$(mktemp -d)/php-summary.tsv"
+awk -F '\t' 'BEGIN { OFS = "\t" } $1 == "TOTAL" { $2 = 800; $3 = 292; $4 = "36.50"; print; next } { print }' \
+	"$workspace_summary" > "$low_total_summary"
+if MIN_TOTAL_PHP_COVERAGE=40 "$workspace/scripts/check-php-coverage-baseline" "$low_total_summary" >/dev/null 2>&1; then
+	fail 'Workspace-PHP-Gesamt-Floor (MIN_TOTAL_PHP_COVERAGE) wird nicht durchgesetzt.'
+fi
+missing_summary="$(mktemp -d)/php-summary.tsv"
+grep -v '^flz_db_objects' "$workspace_summary" > "$missing_summary"
+if "$workspace/scripts/check-php-coverage-baseline" "$missing_summary" >/dev/null 2>&1; then
+	fail 'Fehlende Komponente in der Coverage-Zusammenfassung wird nicht blockiert.'
+fi
 
 echo 'Coverage-Tooling-Vertrag: OK'
