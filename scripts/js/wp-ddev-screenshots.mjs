@@ -70,8 +70,18 @@ export function makeApi(cdp) {
         await waitFor('document.readyState === "complete"', `Navigation nach ${url}`);
         await sleep(400);
     };
-    const screenshot = async path => {
-        const { data } = await cdp.call('Page.captureScreenshot', { format: 'png' });
+    const screenshot = async (path, fullPage = false) => {
+        const params = { format: 'png' };
+        if (fullPage) {
+            const { result } = await cdp.call('Runtime.evaluate', {
+                expression: 'JSON.stringify({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight })',
+                returnByValue: true,
+            });
+            const { w, h } = JSON.parse(result.value);
+            params.captureBeyondViewport = true;
+            params.clip = { x: 0, y: 0, width: w, height: h, scale: 1 };
+        }
+        const { data } = await cdp.call('Page.captureScreenshot', params);
         const { writeFile } = await import('node:fs/promises');
         await writeFile(path, Buffer.from(data, 'base64'));
     };

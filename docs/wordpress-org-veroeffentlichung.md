@@ -537,6 +537,12 @@ Fremd-Plugins, nur die eigenen Symlink-Plugins, WP_DEBUG an, sauberes
 Debug-Log). Aufnahme weiterhin über `scripts/wp-ddev-screenshot.sh` mit
 `FLZ_WP_BASE_URL` der frischen Instanz.
 
+Mehrstufige Prozesse (z. B. EST-Buchung, AGS-Anmeldung) werden Schritt für
+Schritt aufgenommen: Pro Shot sind in der JSON-Shotlist `actions`
+(`click`/`fill`/`select`/`check`/`eval`/`waitFor`/`sleep`) und optional
+`fullPage: true` möglich, sodass jeder Buchungsschritt als eigener Screenshot
+in Handbuch und readme landet.
+
 PDF-Render: `scripts/render-manual-pdf.sh repositories/<repo>` (pandoc +
 pdflatex, Template `scripts/assets/manual-template.tex`). Prüfung aller
 Handbücher: `tests/check-manuals.sh`, verdrahtet in `scripts/check-fast`.
