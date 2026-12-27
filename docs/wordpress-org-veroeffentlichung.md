@@ -484,3 +484,15 @@ veröffentlicht (Commit nur mit Betreiberkonto, Passwort danach rotiert):
   Download https://downloads.wordpress.org/plugin/flz-elternsprechtag.1.2.8.zip HTTP 200;
   heruntergeladenes ZIP hat exakt die 85 Dateien des Release-ZIP (Wurzel von wordpress.org
   auf den Slug `flz-elternsprechtag/` umbenannt), Header-Version und `Stable tag: 1.2.8` passen.
+
+## Deutsche readme-Übersetzungen (2026-12-27)
+
+Jedes Plugin-Repository enthält jetzt eine vollständige deutsche Fassung der
+`readme.txt` als `readme.de.txt` (Header-Felder und `Stable tag` unverändert,
+Abschnittsmarker und Fließtext auf Deutsch — GlotPress-konform). Die `README.md`
+der Repos sind bereits deutsch.
+
+Aktivierung der deutschen Plugin-Seiten: Auf
+`https://translate.wordpress.org/projects/wp-plugins/<slug>/` die de_DE-Übersetzung
+der readme importieren (bzw. die Strings aus `readme.de.txt` übertragen) und als
+PTE freigeben. Danach sehen de_DE-Nutzer automatisch die deutsche Plugin-Seite.
