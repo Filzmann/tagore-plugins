@@ -468,3 +468,19 @@ jetzt an der Read-Site; Arrays mit begruendetem phpcs:ignore, Handler validiert)
 Core-Polyfills `is_wp_error`/`WP_Error` entfernt (Review-Anti-Pattern), readme-Name
 an Header angeglichen, manuelles `load_plugin_textdomain` entfernt (WP >= 4.6 auto), Domain
 Path entfernt, `error_log`-Fallbacks mit Begruendung versehen.
+
+## Freigabe und Erstveröffentlichung 2026-12-26/27 — flz-elternsprechtag 1.2.8
+
+Nach positivem Review (Approval-Mail 2026-12-26 09:35) wurde das Plugin per SVN
+veröffentlicht (Commit nur mit Betreiberkonto, Passwort danach rotiert):
+
+- `trunk/` befüllt aus dem verifizierten Release-ZIP
+  `build/pub-ready-20261226/flz_elternsprechtag/first/flz_elternsprechtag-1.2.8.zip`
+  (Commit `70bba6d12d40276ceaed1a1c2d0d5bb801abdde7`, SHA-256
+  `f18cb253478cc1e1239107282ab2fa4074200c643be10772bb5f8943a003d689`) → **r3895931**
+- `assets/` (Banner/Icons aus `build/wordpress-org-assets/flz-elternsprechtag/`) → selbe Revision
+- Tag `tags/1.2.8` per `svn cp` → **r3895932**
+- Verifiziert: Plugin-Seite https://wordpress.org/plugins/flz-elternsprechtag/ HTTP 200;
+  Download https://downloads.wordpress.org/plugin/flz-elternsprechtag.1.2.8.zip HTTP 200;
+  heruntergeladenes ZIP hat exakt die 85 Dateien des Release-ZIP (Wurzel von wordpress.org
+  auf den Slug `flz-elternsprechtag/` umbenannt), Header-Version und `Stable tag: 1.2.8` passen.
