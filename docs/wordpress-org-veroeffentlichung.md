@@ -518,3 +518,25 @@ Backend-Seiten + Frontend:
 - flz-ibf-anmeldung: Fortbildungen (CPT), Anmeldungen, Einstellungen + `[flzibf_anmeldung]`-Seite
 - flz-shortcode-redirect: `[redirect]`-Seite (kein Admin-Menü vorhanden)
 - flz-ui-components: Komponenten-Demo `admin.php?page=flz-ui-components`
+
+## Handbücher (docs/manual je App mit UI, 2026-12-27)
+
+Vorbild: `br-nextcloud-apps/docs/contracts/app-manual-v1.md`. Pro Plugin mit
+Oberfläche liegt im Repo unter `docs/manual/`: `HANDBUCH.md` (deutsch, einfache
+Sprache, Abschnitte „Für Anwenderinnen und Anwender“ + „Für Administratorinnen
+und Administratoren“, eingebettete Screenshots, Satz zu synthetischen
+Demo-Daten), `screenshots/` (nur synthetische Demo-Daten), `screenshots.tsv`
+(Manifest, Kopfzeile `id\tkategorie\tzielgruppe\tdatei\tbeschreibung\tsynthetische_daten`,
+`synthetische_daten` immer `ja`) und das gerenderte `HANDBUCH.pdf`.
+`flz_db_objects` hat keine Oberfläche und begründet das per
+`docs/manual/KEIN-MANUAL.md`.
+
+Screenshots entstehen in einer frischen, neutralen WordPress-Installation
+(eigene DDEV-Instanz `tagore-shots`: WP-Core + Twenty Twenty-Five, keine
+Fremd-Plugins, nur die eigenen Symlink-Plugins, WP_DEBUG an, sauberes
+Debug-Log). Aufnahme weiterhin über `scripts/wp-ddev-screenshot.sh` mit
+`FLZ_WP_BASE_URL` der frischen Instanz.
+
+PDF-Render: `scripts/render-manual-pdf.sh repositories/<repo>` (pandoc +
+pdflatex, Template `scripts/assets/manual-template.tex`). Prüfung aller
+Handbücher: `tests/check-manuals.sh`, verdrahtet in `scripts/check-fast`.

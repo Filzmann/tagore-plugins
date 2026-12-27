@@ -35,6 +35,10 @@ echo "=== WordPress.org pipeline contract ==="
 bash tests/check-wordpress-org-pipeline-contract.sh
 
 echo
+echo "=== Manuals contract ==="
+bash tests/check-manuals.sh
+
+echo
 echo "=== Document references ==="
 scripts/check-document-references
 
