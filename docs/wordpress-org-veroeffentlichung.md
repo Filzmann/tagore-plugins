@@ -496,3 +496,25 @@ Aktivierung der deutschen Plugin-Seiten: Auf
 `https://translate.wordpress.org/projects/wp-plugins/<slug>/` die de_DE-Übersetzung
 der readme importieren (bzw. die Strings aus `readme.de.txt` übertragen) und als
 PTE freigeben. Danach sehen de_DE-Nutzer automatisch die deutsche Plugin-Seite.
+
+## Synthetische Screenshots (2026-12-27)
+
+Pro App per DDEV + headless Chrome (Host-Binary, CDP) erstellt — Vorbild:
+`br-nextcloud-apps/scripts/browser-ddev-smoke.sh` + `scripts/js/cdp-browser.mjs`.
+Eigenes Tooling im Workspace: `scripts/wp-ddev-screenshot.sh` +
+`scripts/js/wp-ddev-screenshots{,-run}.mjs` (WordPress-Login via wp-login.php,
+Shotlist als JSON, Env: FLZ_WP_USER/FLZ_WP_PASSWORD). Nur synthetische Daten
+(Demo-Seed bzw. `example.test`), keine echten Personen.
+
+Ablage: `build/wordpress-org-assets/<slug>/screenshot-N.png` (gitignored,
+beim SVN-Upload nach `assets/` kopieren). Verlinkt per `== Screenshots ==` in
+`readme.txt` und `readme.de.txt` der sechs Apps mit UI (EST, PU, AGS, IBF, SR,
+UI Components; `flz_db_objects` hat keine Oberfläche). Je App alle
+Backend-Seiten + Frontend:
+
+- flz-elternsprechtag: Termine, Lehrkräfte, Einstellungen + `[flzest]`-Seite
+- flz-probeunterricht: Teilnehmende, Schulen, Einstellungen + `[flzpu]`-Seite
+- flz-ags: AGs, Anmeldungen, Einstellungen + `[flzags_liste]`-Seite
+- flz-ibf-anmeldung: Fortbildungen (CPT), Anmeldungen, Einstellungen + `[flzibf_anmeldung]`-Seite
+- flz-shortcode-redirect: `[redirect]`-Seite (kein Admin-Menü vorhanden)
+- flz-ui-components: Komponenten-Demo `admin.php?page=flz-ui-components`
