@@ -42,26 +42,42 @@ Alle vier Kandidaten wurden am 2026-12 entschieden und übernommen:
 
 ## Kandidat 2026-12-28: Coverage-Wrapper definiert ABSPATH nicht — Smoke-Tests laufen im CI-Coverage-Job heimlich nicht
 
-- Status: beobachtet, nicht entschieden
-- Evidenz: CI-Run 52326482995 (flz_elternsprechtag, Commit 8332e09) und
-  52326514861 (flz_ags, Commit ae39fbc): Im PHP-Coverage-Job laufen
-  `tests/*-smoke.php` über `tests/coverage/execute-component-smoke.php`, das
-  weder `ABSPATH` definiert noch `tests/bootstrap.php` lädt. Plugin-Dateien mit
-  dem WordPress-Guard `defined('ABSPATH') || exit;` beendet den Prozess dann
-  lautlos mit Exit-Code 0 — der Test läuft nicht, phpcov schreibt keinen
-  Clover-Report, und `set -e` greift nicht. Betroffen z. B. in
-  flz_elternsprechtag: appointment-slots-, booking-concurrency-,
-  csv-roundtrip-contract-, neutral-demo-, parent-validation-,
-  portable-record-id-contract-, settings-date-smoke (Coverage 2.69 % statt
-  Baseline 11.35 %); in flz_ags analog (10.28 % statt 16.47 %).
-  Lokal ohne ABSPATH reproduzierbar: `php tests/appointment-slots-smoke.php`
-  endet mit Exit 0 ohne Ausgabe; mit `ABSPATH` definiert läuft der Test
-  („OK: ..."). Gegenprobe flz_probeunterricht: 8.41 % >= Baseline 8.16 %, CI
-  grün (Run 52326094022).
-- Grund: Der Guard schützt Produktivcode, macht im Test-Wrapper aber
-  bestandene Tests zu No-Ops; die Coverage-Ratsche vergleicht dann gegen eine
-  Baseline, die mit tatsächlich laufenden Tests gemessen wurde.
-- Vorgeschlagener Inhalt: Vertrag „Coverage-Wrapper definiert ABSPATH (und die
-  minimalen WP-Stubs aus tests/bootstrap.php), bevor er den Smoke-Test lädt;
-  jeder Smoke-Test muss mindestens eine assert-artige Ausgabe liefern“ plus
-  ein Harness-Check, der Smoke-Tests ohne Output als Fehler wertet.
+Mögliches Learning:
+- Ebene: Workspace (betrifft jedes Komponenten-Repository mit
+  `defined('ABSPATH') || exit;`-Guard und `tests/*-smoke.php`)
+- Ziel: Workspace-Skript — `tests/coverage/execute-component-smoke.php` und
+  `scripts/measure-component-php-coverage` (mechanisch erzwingbar); nur
+  ergänzend ein kurzer Vertrag im root `AGENTS.md`
+- Status: verifiziert
+- Evidenz: (1) `tests/coverage/execute-component-smoke.php` lädt den Test per
+  `require` ohne `ABSPATH` und ohne Bootstrap — Wortlaut geprüft am
+  2026-12-28. (2) Lokal reproduziert: `TAGORE_COVERAGE_TEST=<test> php
+  tests/coverage/execute-component-smoke.php` mit einem Test, der eine
+  Datei mit `defined('ABSPATH') || exit;` lädt, endet lautlos mit Exit-Code
+  0 und ohne jede Ausgabe; mit `ABSPATH` definiert läuft derselbe Test und
+  gibt „OK: ..." aus. (3) `scripts/measure-component-php-coverage` führt
+  jeden Smoke-Test einzeln über phpcov aus und `tests/coverage/merge-clover.php`
+  merged per `glob('*.xml')` — ein fehlender Clover-Report (Test lief nicht)
+  wird weder erkannt noch gemeldet. (4) CI-Runs 52326482995
+  (flz_elternsprechtag, 8332e09) und 52326514861 (flz_ags, ae39fbc): Coverage
+  fiel unter die Baseline (2.69 % statt 11.35 % bzw. 10.28 % statt 16.47 %),
+  weil mehrere Smoke-Tests am Guard zu No-Ops wurden. (5) flz_probeunterricht
+  Commit 751e080: `activation-link-execution-smoke.php` lieferte vor dem
+  expliziten `define('ABSPATH', ...)` keine Coverage, weil der Test am Guard
+  mit Exit 0 abbrach („lief bisher nie“); danach stieg die CI-Coverage von
+  8.41 % (Run 52326094022, noch mit No-Op-Test) kontinuierlich auf 86.48 %
+  (Run 52340888879, cfd738d), nachdem alle 30 guard-relevanten Smoke-Tests
+  ABSPATH selbst definieren (8 von 38 sind reine Source-Contract-Tests ohne
+  require von Plugin-Dateien).
+- Grund: Der ABSPATH-Guard schützt Produktivcode, macht im Test-Wrapper aber
+  bestandene Tests zu lautlosen No-Ops; die Coverage-Ratsche vergleicht dann
+  gegen eine Baseline, die mit tatsächlich laufenden Tests gemessen wurde,
+  und ein Sicherheitsrelevanter Test kann unbemerkt komplett ausfallen.
+- Vorgeschlagener Inhalt: (a) `tests/coverage/execute-component-smoke.php`
+  definiert `ABSPATH` (auf das Komponenten-Verzeichnis) vor dem `require`,
+  sofern der Test es nicht selbst tut — dann ist das explizite `define` im Test
+  redundant aber harmlos. (b) `scripts/measure-component-php-coverage` wertet
+  jeden Lauf als Fehler, wenn nach dem phpcov-Lauf kein Clover-Report existiert
+  oder der Lauf keine `OK:`-Zeile ausgegeben hat (Output-Log des Laufs
+  mitloggen). Damit schlägt derselbe Silent-No-Op sowohl lokal als auch in CI
+  fehl, unabhängig davon, ob ein Test ABSPATH definiert.
