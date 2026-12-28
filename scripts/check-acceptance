@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Automatisierte Abnahme (DDEV): führt die Prüffälle aller Plugins aus
+# tests/acceptance/cases.php in der lokalen DDEV-Instanz tagore-local aus.
+#
+# Aufruf: scripts/check-acceptance [--only <slug>] [--generate-docs]
+#
+# Jeder Prüffall läuft in einem eigenen DDEV-PHP-Prozess (Isolation gegen
+# wp_die()/exit in Handlern). Alle Fälle arbeiten mit synthetischen Daten
+# und räumen ihre Artefakte auf. Exit-Code 1, sobald ein Fall fehlschlägt.
+set -uo pipefail
+
+workspace="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+local_dir="${FLZ_LOCAL_DIR:-$workspace/../tagore-local}"
+only=''
+generate_docs=0
+for arg in "$@"; do
+	case "$arg" in
+		--only) shift_marker=1 ;;
+		--generate-docs) generate_docs=1 ;;
+		*) if [[ "${shift_marker:-0}" == 1 ]]; then only="$arg"; shift_marker=0; fi ;;
+	esac
+done
+
+if [[ "$generate_docs" == 1 ]]; then
+	if [[ -n "$only" ]]; then
+		php "$workspace/scripts/acceptance/generate-docs.php" --only "$only"
+	else
+		php "$workspace/scripts/acceptance/generate-docs.php"
+	fi
+	exit $?
+fi
+
+if [[ ! -d "$local_dir" ]]; then
+	echo "Lokale DDEV-Instanz nicht gefunden: $local_dir" >&2
+	exit 2
+fi
+
+runner="/home/filzmann/projects/tagore-plugins/scripts/acceptance/run.php"
+[[ -f "$runner" ]] || runner="$workspace/scripts/acceptance/run.php"
+
+total_pass=0
+total_fail=0
+failed_cases=()
+
+while IFS=$'\t' read -r path kind slug link; do
+	[[ -z "$path" || "$path" == path* || "$path" == \#* ]] && continue
+	[[ "$kind" == "plugin" ]] || continue
+	[[ -n "$only" && "$slug" != "$only" ]] && continue
+	cases_file="$workspace/$path/tests/acceptance/cases.php"
+	if [[ ! -f "$cases_file" ]]; then
+		echo "SKIP  $slug (keine tests/acceptance/cases.php)"
+		continue
+	fi
+	cases_file_container="$cases_file"
+	echo "== $slug"
+	ids=$(cd "$local_dir" && ddev exec --dir "/var/www/html/public/wp-content/$link" \
+		env FLZ_ACCEPTANCE_CASES="$cases_file_container" FLZ_ACCEPTANCE_LIST=1 \
+		php "$runner" 2>/dev/null </dev/null) || { echo "FAIL $slug (Fall-Liste nicht ladbar)"; total_fail=$((total_fail+1)); continue; }
+	for id in $ids; do
+		out=$(cd "$local_dir" && ddev exec --dir "/var/www/html/public/wp-content/$link" \
+			env FLZ_ACCEPTANCE_CASES="$cases_file_container" FLZ_ACCEPTANCE_CASE="$id" \
+			php "$runner" 2>/dev/null </dev/null | grep -E '^(OK|FAIL)\b')
+		if [[ "$out" == OK* ]]; then
+			total_pass=$((total_pass+1))
+			echo "  $out"
+		else
+			total_fail=$((total_fail+1))
+			failed_cases+=("$slug $out")
+			echo "  $out"
+		fi
+	done
+done < "$workspace/config/workspace-components.tsv"
+
+echo
+echo "GESAMT: pass=$total_pass fail=$total_fail"
+if [[ $total_fail -gt 0 ]]; then
+	echo "Fehlgeschlagene Fälle:"
+	for f in "${failed_cases[@]}"; do echo "  $f"; done
+	exit 1
+fi
+exit 0

@@ -102,7 +102,7 @@ build_lib_tree() {
 	cp "$lib_repo/LICENSE" "$target/LICENSE"
 	if [[ "$lib_slug" == "flz_db_objects" ]]; then
 		local f
-		for f in FlzDbObject.php FlzDbObjectsException.php FlzDbTransaction.php FlzlibCsvImportStage.php FlzlibPerson.php FlzlibZeitraum.php; do
+		for f in FlzDbObject.php FlzDbObjectsException.php FlzDbTransaction.php FlzlibCsvImportStage.php FlzlibPerson.php FlzlibPrefixMigration.php FlzlibKeyValueSetting.php FlzlibZeitraum.php; do
 			[[ -f "$lib_repo/$f" ]] || fail "Lib-Datei fehlt: repositories/$lib_slug/$f"
 			cp "$lib_repo/$f" "$target/$f"
 		done
