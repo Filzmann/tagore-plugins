@@ -39,3 +39,29 @@ Alle vier Kandidaten wurden am 2026-12 entschieden und übernommen:
    `PrefixAllGlobals` als langfristiger Ausblick in derselben Doku.
 4. Tabellen-Mappings aus Ableitungsregel + Live-Verifikation (`SHOW TABLES`-
    Restbestand) -> in dieselbe Rename-Checkliste (Punkt 3 und 5) überführt.
+
+## Kandidat 2026-12-28: Coverage-Wrapper definiert ABSPATH nicht — Smoke-Tests laufen im CI-Coverage-Job heimlich nicht
+
+- Status: beobachtet, nicht entschieden
+- Evidenz: CI-Run 52326482995 (flz_elternsprechtag, Commit 8332e09) und
+  52326514861 (flz_ags, Commit ae39fbc): Im PHP-Coverage-Job laufen
+  `tests/*-smoke.php` über `tests/coverage/execute-component-smoke.php`, das
+  weder `ABSPATH` definiert noch `tests/bootstrap.php` lädt. Plugin-Dateien mit
+  dem WordPress-Guard `defined('ABSPATH') || exit;` beendet den Prozess dann
+  lautlos mit Exit-Code 0 — der Test läuft nicht, phpcov schreibt keinen
+  Clover-Report, und `set -e` greift nicht. Betroffen z. B. in
+  flz_elternsprechtag: appointment-slots-, booking-concurrency-,
+  csv-roundtrip-contract-, neutral-demo-, parent-validation-,
+  portable-record-id-contract-, settings-date-smoke (Coverage 2.69 % statt
+  Baseline 11.35 %); in flz_ags analog (10.28 % statt 16.47 %).
+  Lokal ohne ABSPATH reproduzierbar: `php tests/appointment-slots-smoke.php`
+  endet mit Exit 0 ohne Ausgabe; mit `ABSPATH` definiert läuft der Test
+  („OK: ..."). Gegenprobe flz_probeunterricht: 8.41 % >= Baseline 8.16 %, CI
+  grün (Run 52326094022).
+- Grund: Der Guard schützt Produktivcode, macht im Test-Wrapper aber
+  bestandene Tests zu No-Ops; die Coverage-Ratsche vergleicht dann gegen eine
+  Baseline, die mit tatsächlich laufenden Tests gemessen wurde.
+- Vorgeschlagener Inhalt: Vertrag „Coverage-Wrapper definiert ABSPATH (und die
+  minimalen WP-Stubs aus tests/bootstrap.php), bevor er den Smoke-Test lädt;
+  jeder Smoke-Test muss mindestens eine assert-artige Ausgabe liefern“ plus
+  ein Harness-Check, der Smoke-Tests ohne Output als Fehler wertet.
