@@ -485,6 +485,20 @@ veröffentlicht (Commit nur mit Betreiberkonto, Passwort danach rotiert):
   heruntergeladenes ZIP hat exakt die 85 Dateien des Release-ZIP (Wurzel von wordpress.org
   auf den Slug `flz-elternsprechtag/` umbenannt), Header-Version und `Stable tag: 1.2.8` passen.
 
+## Store-Ready-Vorbereitung 2026-12-28 — flz-probeunterricht 1.1.7 (nächste Einreichung)
+
+Gemäß der beschlossenen sequentiellen Reihenfolge (Abschnitt 0b) ist nach
+`flz-elternsprechtag` nun `flz_probeunterricht` an der Reihe. Verifiziertes
+Release-Artefakt für die aktuelle Version:
+
+- `build/pub-ready-20261228/flz_probeunterricht/first/flz_probeunterricht-1.1.7.zip`
+  (SHA-256 `ddbc364c1bee500fc2a6e827ed680e36a916afabf7918efdf80cf79cab8adb59`,
+  Manifest + SHA256SUMS daneben; zwei Bauten bytegleich, siehe
+  `scripts/verify-component-release`)
+- Release-Gate `scripts/check-quality-gates --release flz_probeunterricht` auf dem
+  sauberen Workspace grün; Einreichung als Nächstes über das ZIP-Upload-Formular
+  (Slug `flz-probeunterricht`).
+
 ## Deutsche readme-Übersetzungen (2026-12-27)
 
 Jedes Plugin-Repository enthält jetzt eine vollständige deutsche Fassung der
