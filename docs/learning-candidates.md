@@ -119,3 +119,37 @@ Mögliches Learning:
   Zieltabelle beide befüllt) per Test. (b) Review-Checkliste: Header
   `Description:` und readme-Kurzbeschreibung müssen denselben Grad an
   Schul-/Organisationsbezug beanspruchen; Differenzen vor Einreichung klären.
+
+## Kandidat 2027-01-02 (Upload-Scan-Fehler flz_probeunterricht 1.1.8): Kandidatenerstellung braucht komplettes Testen inkl. Fresh Install, WP-Tests und Full-Scan über lib/
+
+Mögliches Learning:
+- Ebene: Workspace (gilt für jede Komponente mit wordpress.org-Einreichung)
+- Ziel: Release-/Kandidaten-Checkliste — `docs/wordpress-org-veroeffentlichung.md`
+  und/oder `scripts/build-release`/`scripts/verify-component-release` als
+  mechanisch erzwingbarer Schritt; ergänzend root `AGENTS.md` (Quality-Gates)
+- Status: verifiziert
+- Evidenz: (1) wordpress.org-Upload-Scan von `flz_probeunterricht-1.1.8.zip`
+  meldete 3 ERRORs `WordPress.WP.I18n.NonSingularStringLiteralDomain` in
+  `lib/flz_ui_components/includes/admin-guard.php` (Domain-Parameter `$textdomain`).
+  (2) Lokal reproduzierbar mit
+  `vendor/bin/phpcs --standard=WordPress-Extra --sniffs=WordPress.WP.I18n` —
+  exakt 3 ERRORs auf Zeilen 18/35/52. (3) Das lokale Gate (`phpcs.xml.dist`)
+  prüft nur 4 Security-Sniffs + Präfix-Scan; `WordPress.WP.I18n` war nicht Teil
+  der Fast-Baseline, der behauptete "PCP 0 Errors" stammte aus einem CI-Lauf mit
+  anderer Severity-Konfiguration — die Upload-Ruleset ist strenger. Nach Fix
+  (Literal `'flz-ui-components'`, `$textdomain`-Parameter entfernt, alle
+  Aufrufer/Stubs aktualisiert, vendored libs resynct): NonSingularLiteral = 0 in
+  allen 7 Repos, alle check-fast + DDEV-Abnahme (70 Fälle) grün. (4) Bisher
+  fehlte außerdem ein Fresh-Install-Nachweis (leere WP-Instanz, erstmalige
+  Aktivierung) und die WP-Testsuite (wp-tests) pro Kandidat — lokal lief nur
+  die bestehende DDEV-Instanz.
+- Grund: Das Fast-Gate ist eine Security-Subset, nicht die Upload-Ruleset;
+  vendored lib/-Kopien landen im ZIP und werden vom Upload-Scan mitgeprüft.
+  Kandidaten dürfen nur gebaut werden, wenn die komplette Kette bestanden ist.
+- Vorgeschlagener Inhalt: Kandidaten-Checkliste (vor jedem Upload): (a) full
+  PCP/WordPress-Extra-Scan inkl. `WordPress.WP.I18n` über das Plugin inkl.
+  `lib/` mit 0 Errors; (b) `scripts/check-fast` + PHPUnit/wp-tests der
+  Komponente; (c) DDEV-Abnahme aller Fälle; (d) Fresh Install auf leerer
+  WP-Instanz (Aktivierung ohne Fehler, Schema steht, Deaktivierung/Reaktivierung
+  erhält Daten); (e) reproduzierbares ZIP via `build-release` +
+  `verify-component-release` (byte-identical, Manifest, SHA-256).
