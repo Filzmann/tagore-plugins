@@ -81,3 +81,41 @@ Mögliches Learning:
   oder der Lauf keine `OK:`-Zeile ausgegeben hat (Output-Log des Laufs
   mitloggen). Damit schlägt derselbe Silent-No-Op sowohl lokal als auch in CI
   fehl, unabhängig davon, ob ein Test ABSPATH definiert.
+
+## Kandidat 2026-12-28 (nach Review-Runde flz_probeunterricht 1.1.7): Schema-Migrator liest Version vor Legacy-Rename + Header/Readme-Konsistenz generell prüfen
+
+Mögliches Learning:
+- Ebene: Workspace (betrifft jedes Komponenten-Repository mit Schema-Migrator
+  bzw. Legacy-Präfix-Rename und wordpress.org-Einreichung)
+- Ziel: root `AGENTS.md` (Checkliste „Persistenz, Updates“) bzw.
+  `docs/wordpress-org-veroeffentlichung.md` als Review-Checkliste; mechanisch
+  ergänzbar um einen Contract-Test je Komponente
+- Status: verifiziert (flz_probeunterricht), plausibel für alle Migratoren
+- Evidenz: (1) wordpress.org Review AUTOPREREVIEW flz-probeunterricht 1.1.7:
+  "On reactivation after an upgrade, FlzpuSchemaMigrator reads the new version
+  option before renaming the old one … causing an uncaught exception during
+  plugin loading." (2) Reproduziert in
+  `repositories/flz_probeunterricht/tests/schema-migrator-execution-smoke.php`
+  Szenario 6: nur `flz_pu_db_version` = aktuell, retained Legacy-Tabelle +
+  befüllte aktuelle Tabelle -> uncaught RuntimeException aus
+  `migrate_legacy_tables()`; nach Fix (`current_db_version()` mit Fallback auf
+  den Legacy-Optionsnamen) Szenarien 6 und 7 grün. (3) Querschnitt über alle
+  Komponenten: flz_ags migrated Legacy-Präfix inkl. Optionen *vor* dem
+  Lesen von `flzags_db_version` (korrekt); flz_elternsprechtag liest
+  `flzest_db_version` zuerst, hat aber laut `git log --all -S` nie eine
+  Legacy-Versionoption unter `flz_est_` besessen (kein Bug, aber ungeprüftes
+  Muster); flz_ibf_anmeldung, flz_shortcode_redirect, flz_db_objects,
+  flz_ui_components, flz-tagore besitzen keinen DB-Version-/Migrator-Pfad.
+  (4) Zweiter Review-Befund derselben Mail: Plugin-Header-Description
+  schulgebunden („Probeunterricht am Tagore-Gymnasium“) vs. readme
+  organisationsunabhängig — Inkonsistenz erst beim Directory-Review aufgefallen.
+- Grund: Die Version muss vor jedem Legacy-Rename aus *allen* bekannten
+  Optionsnamen gelesen werden, sonst laufen Gates gegen '0' und Migrationen
+  erneut auf befüllten Tabellen. Header- vs. readme-Konsistenz (Claim:
+  schulisch/schulunabhängig) ist ein wiederkehrender Review-Befund und sollte
+  vor jeder Einreichung geprüft werden.
+- Vorgeschlagener Inhalt: (a) Migrator-Regel: effektive DB-Version vor dem
+  Rename aus neuem und Legacy-Optionsnamen auflösen; Deny-Fall (Legacy- und
+  Zieltabelle beide befüllt) per Test. (b) Review-Checkliste: Header
+  `Description:` und readme-Kurzbeschreibung müssen denselben Grad an
+  Schul-/Organisationsbezug beanspruchen; Differenzen vor Einreichung klären.
